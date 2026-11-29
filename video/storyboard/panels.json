@@ -61,8 +61,7 @@
   "dec": [
    3
   ],
-  "fact": "HORIZON ON THE GOLDEN LINE \u00b7 VANISHING POINT ON THE GOLDEN POINT",
-  "screen": "Freeze on the tunnel frame. Draw the golden lines on, one at a time: the horizon sits on the top line; the tunnel disappears on the top-right crossing. Hold.",
+  "screen": "The golden-ratio explainer over a real frame of the finished game in the tunnel (raw/demos-golden.mp4): a 1.618 : 1 bar, the four golden lines draw on; the horizon is traced in red and sits on the upper golden line; the tunnel's lines all run to one point, ringed, right on the golden point; a red NOT PLANNED stamp; then the four real tricks as four cards.",
   "vo": "Before we built anything, I wanted to know why this shot is so exciting. So here's a peek at where we ended up. I assumed some clever maths. The golden ratio, maybe. And look. The horizon sits on the golden line. The tunnel disappears right on the golden point. But nobody planned that. The real reasons are four simple tricks.",
   "snd": "Engine drops away under the freeze.",
   "tag": "FLASH FORWARD \u00b7 FROM THE FINISHED GAME"
@@ -95,14 +94,14 @@
   "box": "02",
   "title": "Trick two: a very wide lens",
   "im": "tunnel",
-  "fact": "92\u00b0 TALL = ABOUT 120\u00b0 WIDE \u00b7 GOPRO WIDE",
-  "screen": "One continuous shot in the tunnel (raw/camera/morph-lens): our 92\u00b0 lens; from 3 s it narrows to 60\u00b0, what most games use; it holds; then it snaps back. Gauge shows the lens angle, SAME CAR \u00b7 SAME SPEED pinned. Then the side-by-side as a recap.",
-  "vo": "Trick two. The lens. Same car, same speed, through the tunnel. Now I narrow it, to what most games use. The walls calm right down. A wide lens stretches the edges of the picture, and the edges of your eyes are what feel speed. Ours is about a hundred and twenty degrees across. Like a GoPro.",
+  "fact": "OURS: 92\u00b0 TALL, ABOUT 120\u00b0 ACROSS \u00b7 LIKE A GOPRO",
+  "screen": "One continuous shot down the Spa straight (raw/camera/morph-lens): our 92\u00b0 lens; from 3 s it narrows to 50\u00b0, a normal camera; the tyre and wheel swell to fill the frame and the trees stop rushing at the edges; it holds; then it snaps back wide. Gauge shows the lens angle, SAME CAR \u00b7 SAME SPEED pinned.",
+  "vo": "Trick two. The lens. Same car, same speed. Now I swap to a normal camera lens. Look at the edges. The trees and the kerbs stop rushing past. It feels slower, but it isn't. A wide lens stretches the edges of the picture, and the edges of your eyes are what feel speed. Ours is about a hundred and twenty degrees across. Like a GoPro.",
   "snd": "Tunnel echo on both.",
   "gauge": [
    "LENS",
    92,
-   60,
+   50,
    "\u00b0",
    0
   ]
@@ -170,8 +169,8 @@
   "box": "3D",
   "title": "How a web page draws 3D",
   "im": "wire",
-  "screen": "The explainer, made from real code (raw/demos-threejs.mp4): on the left the page grows a line at a time, on the right a browser shows the result. A heading. A canvas, a blank box you can paint on. One line loads three.js. A scene and a camera. A cube: a shape wearing paint. It spins, drawn 60 times a second. Then: Golden Lap is that, 2,210 lines long. One idea on screen at a time.",
-  "vo": "First, how do you even draw a world inside a web page? A web page is just words and boxes. So Claude added one special box, a canvas, which you can paint on. Then one line, to load three.js, the most popular way to draw 3D in a browser. Everything in three.js is the same few things. A scene to fill, and a camera to look at it. Then meshes. Each one is a shape, wearing paint. Then you draw the picture again, sixty times a second, and it moves. That's the whole idea. Golden Lap is just that, two thousand two hundred lines long.",
+  "screen": "The explainer, for people who don't code, with no code on screen (raw/demos-threejs.mp4): a plain web page, words and a picture, like a magazine. It slides away and becomes a tiny film set: an empty stage; a cube as bare lines (A SHAPE), then painted orange (WEARING PAINT); a light switches on; we pull back to see a little film camera on set, pointing at the cube. Then the flip book: a flash, a photo drops into a strip along the bottom, the cube turns a little, another photo, up to SIXTY PHOTOS A SECOND. Then Golden Lap the same way: the whole scene as bare shapes, then painted.",
+  "vo": "First, how do you draw a whole world inside a web page? Normally a web page is flat. Words and pictures, like a magazine. Claude used something called three.js. It's a free kit that lets a web page draw in 3D. Think of it as a tiny film set. First, an empty stage. Then you put things on it. Every object is a shape, wearing paint. Add a light, so you can see it. And a camera, to film it. Now the trick. Take a photo. Move everything a tiny bit. Take another. Sixty photos a second, and it moves, like a flip book. Golden Lap is exactly that. One stage, a camera on the car, and thousands of shapes, each one wearing paint.",
   "snd": "A soft tick on each building block; engine low."
  },
  {
@@ -260,7 +259,7 @@
   "dec": [
    6
   ],
-  "screen": "TO MAKE: four engine loops drawn as four lines at four pitches; a rev needle sweeps up and the sound slides from one loop to the next. Then the engine comes up to full volume and the shouted lines slam up on screen; then it cuts dead.",
+  "screen": "The engine explainer, with the game's real engine as its sound (raw/demos-engine.mp4): one thin wave; a rev line that wanders, YOUR REVS; four lanes appear, LOW 5,040 \u00b7 MIDDLE 6,130 \u00b7 HIGH 10,090 \u00b7 SCREAMING 11,500 RPM, each heard alone as it lights; a red rev needle sweeps 4,000 to 12,000 and the sound slides from lane to lane, each wave squeezing as it speeds up. Flat out, the shouted lines slam up; then black, and SORRY.",
   "vo": "Eleven o'clock. It looks right. But it sounds thin, and sound is half of speed. Here's the problem. A recording of a real car won't work, because you decide the revs. So Claude asked ElevenLabs for four short loops of an engine held steady: low revs, middle, high, and screaming. The game slides between them as you accelerate. (shouted) That engine isn't a real car! I described it in words! (engine cuts) Sorry.",
   "snd": "Engine up 6 dB, then dead silence.",
   "mile": "SOUND",
@@ -311,7 +310,7 @@
   "dec": [
    8
   ],
-  "screen": "The camera view: dots on each hand, a yellow line between the knuckles, its angle becoming the wheel angle, smoothly. Fists close: the brake lamp lights. You, in the helmet. TO SHOOT: your hands on the webcam (shot list C1).",
+  "screen": "The hands explainer (raw/demos-hands.mp4): two hands held up in a webcam frame; 21 dots appear on each, counting up; the two knuckle points light gold and a line joins them; the hands turn like a wheel, the angle readout and the car's wheel turning with them; fists close and the wheel's hub lights red, BRAKING. Then you, in the helmet. TO SHOOT: your real hands on the webcam (shot list C1).",
   "vo": "Quarter past twelve. So I gambled on a slightly silly idea. What if I just held my hands up, like a wheel? The webcam finds twenty-one points on each hand. Draw a line between your knuckles, and the angle of that line is the steering. Everything in between, at last. Squeeze your fists, and it brakes. If this didn't work, I'd just thrown away hours I didn't have.",
   "snd": "Ticking under; engine revving on the grid with the hands.",
   "grade": "mid"

@@ -1372,3 +1372,18 @@ The review, panel by panel, and what changed:
 - **The journey has to look like one.** Part one now uses the real first builds, filmed on autopilot (`raw/early`: v0.1 with and without the filter, v0.2, v0.3), in black and white. The colour comes in as the game comes together: half colour by the end of Part one, most of it in Part two, full colour only for the finished game in Part three. The science section is tagged as a flash-forward from the finished game.
 - The rewritten script lives in `video/storyboard/final.py`, applied last by `build.py`.
 - Storyboard: 34 panels. Animatic: about 11:35.
+
+### Four new explainers, a lens that shows, and three.js for non-techies: animatic v7 (29 Nov)
+James:
+- "make the pitch lines and hand graphics - also with this bit we're not showing the horizon points or anything in the graphics"
+- "the lens's dont seem to change very noticable"
+- "and why do the graphics have blur on / blur off when we're not talking about blur ?"
+- "we need to explain 3js - we're assuming too much - way too much - we need to explain it to non techies"
+
+What changed:
+- **Why is it so watchable?** The voice talked about the golden ratio while the picture showed the old blur side-by-side, left over from an earlier cut. Now it's its own explainer on a real frame of the finished game in the tunnel (`video/demos/golden.html`, rendered to `raw/demos-golden.mp4`). A 1.618 : 1 bar appears and the golden lines draw on. The horizon is traced and sits on the upper golden line, and the tunnel's lines run to one point, ringed, on the golden point. Then a NOT PLANNED stamp, and the four real tricks as four cards. The leftover side-by-sides are also gone from the three trick panels; each now follows its one-shot demonstration with plain footage.
+- **The lens.** The old one-shot barely changed. It's re-shot down the Spa straight, narrowing from our 92° to 50°, a normal camera. The tyre and wheel swell to fill the frame and the edges stop rushing. The gauge and the line now say 50°.
+- **three.js, for people who don't code.** No code on screen now. A plain web page ("flat, like a magazine") becomes a tiny film set: an empty stage, a shape, then the shape wearing paint, a light switching on, and a little film camera on set pointing at it. Then the flip book: a photo, move it a little, another photo, up to sixty photos a second. Then Golden Lap the same way, first as bare shapes, then painted. The voice line is rewritten to match.
+- **The engine** (`video/demos/engine.html`). Its sound is the game's real ElevenLabs loops, mixed offline with the game's own crossfade, so what you hear is what the picture shows. A thin wave, then a rev line that wanders ("you decide the revs"). Then four lanes at the pitches the game measured: LOW 5,040, MIDDLE 6,130, HIGH 10,090, SCREAMING 11,500 rpm, each heard alone as it lights. A rev needle sweeps from 4,000 to 12,000 and the sound slides from lane to lane. Flat out, the shouted lines slam up; then it cuts to black, and SORRY.
+- **Hands** (`video/demos/hands.html`). Two hands held up in a webcam frame. 21 points appear on each, counting up. The knuckle points light up gold; the game uses the middle of points 5 and 17 on each hand. A line joins them. The hands turn like a wheel, with the angle readout and the car's wheel turning too. Fists close and the wheel's hub lights red: BRAKING.
+- Animatic: about 12:07.

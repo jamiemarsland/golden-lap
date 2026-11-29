@@ -33,15 +33,15 @@ SHOTS = {
  'Playing it': [('film', 'lapgolden.mp4', 40, 1), ('stills', 'finish-board.png', 0, 0.4), ('film', 'laprain.mp4', 20, 1)],
  'Part one: art direction': [('tricks', 'layers.mp4', 9, 1)], 'Part two: game mechanics': [('film', 'laphud.mp4', 4, 1)], 'Part three: community': [('film', 'weather.mp4', 5, 1)],
  'You, to camera: the challenge': [],
- 'Trick one: a low eye': [('camera', 'morph-height.mp4', 0, 'abs', 11), ('camera', 'cmp-height.mp4', 0.3, 1)], 'Trick two: a very wide lens': [('camera', 'morph-lens.mp4', 0, 'abs', 11), ('camera', 'cmp-lens.mp4', 0.3, 1)],
- 'Trick three: blur that grows with speed': [('camera', 'morph-blur.mp4', 0, 'abs', 11), ('camera', 'cmp-blur.mp4', 0.3, 1)],
+ 'Trick one: a low eye': [('camera', 'morph-height.mp4', 0, 'abs', 11), ('film', 'lapgolden.mp4', 10, 1)], 'Trick two: a very wide lens': [('camera', 'morph-lens.mp4', 0, 'abs', 11), ('film', 'lap.mp4', 20, 1)],
+ 'Trick three: blur that grows with speed': [('camera', 'morph-blur.mp4', 0, 'abs', 11), ('film', 'swoop.mp4', 4, 1)],
  'Hook: Lights out': [('top', T, 0, 1)], '"That isn\'t footage"': [('film', 'fx.mp4', 3.5, 1)], 'Title card': [('film', 'lapgolden.mp4', 30, 1)], '8am: the footage': [('film', 'laphud.mp4', 30, 1)],
- 'Why is it so watchable?': [('camera', 'golden-lines.png', 0, 0.8), ('camera', 'cmp-height.mp4', 0.3, 1.2), ('camera', 'cmp-lens.mp4', 0.3, 1.2), ('camera', 'cmp-blur.mp4', 0.3, 1.2)],
+ 'Why is it so watchable?': [('raw', 'demos-golden.mp4', 0, 'abs', 25, {'grade': None})],
  'The box of tricks': [('tricks', 'tree-ball.mp4', 0.5, 1), ('tricks', 'forest-grows.mp4', 2, 1), ('tricks', 'car-apart-wire.mp4', 1, 1), ('tricks', 'textures-sheet.png', 0, 0.7)],
- 'Online, with a leaderboard': [('film', 'laphud.mp4', 55, 1)], 'The sound is the speed': [('film', 'lapdusk.mp4', 58, 1)], 'Rain, by taste': [('film', 'swooprain.mp4', 4, 1), ('tricks', 'puddle-compare.png', 0, 0.8), ('film', 'raintunnel.mp4', 6, 1)],
+ 'Online, with a leaderboard': [('film', 'laphud.mp4', 55, 1)], 'The sound is the speed': [('raw', 'demos-engine.mp4', 0, 'abs', 31, {'grade': None})], 'Rain, by taste': [('film', 'swooprain.mp4', 4, 1), ('tricks', 'puddle-compare.png', 0, 0.8), ('film', 'raintunnel.mp4', 6, 1)],
  'A different sky every day': [('stills', 'start-forecast.png', 0, 1), ('film', 'weather.mp4', 0.5, 1), ('stills', 'finish-board.png', 0, 1)],
  'But nobody can drive it': [('film', 'laphud.mp4', 6, 1)],
- 'So I raced with my bare hands': [('stills', 'helmet-live.png', 0, 1), ('film', 'gridrev.mp4', 1, 1.4)], 'And it drives': [('film', 'lapgolden.mp4', 60, 1)],
+ 'So I raced with my bare hands': [('raw', 'demos-hands.mp4', 0, 'abs', 28, {'grade': None}), ('stills', 'helmet-live.png', 0, 1)], 'And it drives': [('film', 'lapgolden.mp4', 60, 1)],
  'But then it breaks': [('film', 'newcorners.mp4', 4, 1)], 'So Claude built a black box': [('stills', 'diagnostics.png', 0, 1)], 'But then my brother tried it': [('stills', 'helmet-live.png', 0, 1)],
  'So your phone is the wheel': [('stills', 'start.png', 0, 1)], 'And the last hours: final notes': [('top', 'golden-lap-trailer-smudge.mp4', 2, 1), ('raw', 'nose-before.png', 0, 0.7), ('film', 'swoop.mp4', 4.6, 1)],
  'The clock runs out': [('film', 'lapgolden.mp4', 74, 1)], 'Payoff: back to the tape': [('stills', 'finish-board.png', 0, 0.8), ('top', T, 17.7, 1.2)],
@@ -80,7 +80,7 @@ for n, p in enumerate(P, 1):
         else:
             L = length(os.path.join(ROOT, SRC[where], f)); left, ms = slot, min(m0, max(0, L - 1)); a2 = at
             vol = 1 if not line else 0.22
-            while left > 0.05:
+            while left > 0.1:
                 seg = min(left, L - ms - 0.05)
                 snd = 'data-has-audio="true" data-volume="' + str(vol) + '"' if has_audio(os.path.join(ROOT, SRC[where], f)) else 'muted'
                 vids.append(f'      <video id="v{vi}" class="clip" src="{src}" {snd} playsinline data-start="{a2:.2f}" data-duration="{seg:.2f}" data-media-start="{ms:.2f}" data-track-index="0"></video>'); vi += 1

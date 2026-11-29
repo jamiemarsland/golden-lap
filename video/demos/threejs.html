@@ -1,79 +1,122 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <title>How three.js works</title>
-<!-- Explainer for the film: a web page grows one line at a time, and the result appears beside it. Deterministic: render(t) draws second t. -->
+<!-- Explainer for the film, for people who don't code: a flat web page becomes a tiny film set (stage, shape, paint, light, camera),
+     then a flip book of photos, then Golden Lap itself. No code on screen. Deterministic: render(t) draws second t. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@500;700&family=Inter:wght@500;700&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { width: 1920px; height: 1080px; overflow: hidden; background: #140d09; color: #f3e6c8; font-family: Inter, sans-serif; }
-  #cap { position: absolute; left: 100px; top: 110px; width: 1720px; font: 400 60px 'Archivo Black', sans-serif; transform: skewX(-6deg); }
-  #cap small { display: block; font: 700 24px 'JetBrains Mono', monospace; letter-spacing: .18em; color: #f0b53a; transform: skewX(6deg); margin-bottom: 8px; }
-  #code { position: absolute; left: 100px; top: 280px; width: 820px; height: 720px; background: #1f1510; border-radius: 12px; padding: 34px 36px; font: 500 27px/1.55 'JetBrains Mono', monospace; color: #b5a58a; white-space: pre; overflow: hidden; }
-  #code .ln { opacity: .35; } #code .ln.on { opacity: 1; } #code .ln.new { color: #1c110b; background: #f0b53a; opacity: 1; border-radius: 4px; }
-  #code .tag { color: #e2562b; } #code .js { color: #2f9b96; }
-  #win { position: absolute; left: 980px; top: 280px; width: 840px; height: 720px; background: #f4f1e6; border-radius: 12px; overflow: hidden; }
-  #bar { height: 46px; background: #ddd6c4; display: flex; align-items: center; gap: 9px; padding: 0 18px; }
+  #cap { position: absolute; left: 0; width: 1920px; top: 70px; text-align: center; font: 400 58px 'Archivo Black', sans-serif; }
+  #cap small { display: block; font: 700 24px 'JetBrains Mono', monospace; letter-spacing: .18em; color: #f0b53a; margin-bottom: 10px; }
+  #win { position: absolute; left: 260px; top: 230px; width: 1400px; height: 788px; background: #f4f1e6; border-radius: 14px; overflow: hidden; }
+  #bar { height: 48px; background: #ddd6c4; display: flex; align-items: center; gap: 9px; padding: 0 18px; }
   #bar i { width: 14px; height: 14px; border-radius: 50%; background: #b9ae95; }
-  #bar span { margin-left: 16px; font: 500 18px 'JetBrains Mono', monospace; color: #6b604c; }
-  #page { position: relative; padding: 30px 36px; }
-  #h1 { font: 700 46px Inter, sans-serif; color: #1c110b; }
-  #cv { display: block; margin-top: 22px; width: 768px; height: 540px; background: #0b0705; border-radius: 4px; opacity: 0; }
-  #lbl { position: absolute; left: 1004px; top: 900px; width: 792px; font: 700 22px 'JetBrains Mono', monospace; letter-spacing: .1em; color: #f0b53a; text-align: right; opacity: 0; }
+  #bar span { margin-left: 16px; font: 500 19px 'JetBrains Mono', monospace; color: #6b604c; }
+  #flat { position: absolute; left: 0; top: 48px; width: 1400px; height: 740px; padding: 56px 80px; }
+  #flat h1 { font: 700 64px Inter, sans-serif; color: #1c110b; margin-bottom: 30px; }
+  #flat .row { display: flex; gap: 50px; }
+  #flat .txt { flex: 1; } #flat .txt i { display: block; height: 18px; background: #cfc6b1; border-radius: 9px; margin: 0 0 22px; }
+  #flat .pic { width: 520px; height: 360px; border-radius: 6px; background: linear-gradient(#bcd3d6 0 55%, #7f9a6a 55%); position: relative; overflow: hidden; }
+  #flat .pic::after { content: ''; position: absolute; left: 330px; top: 60px; width: 90px; height: 90px; border-radius: 50%; background: #f0c25a; }
+  #cv { position: absolute; left: 0; top: 48px; width: 1400px; height: 740px; opacity: 0; }
+  .tag { position: absolute; font: 700 30px 'JetBrains Mono', monospace; letter-spacing: .14em; color: #1c110b; background: #f0b53a; padding: 6px 16px; border-radius: 6px; opacity: 0; white-space: nowrap; transform: translate(-50%, -50%); }
+  #strip { position: absolute; left: 260px; top: 850px; width: 1400px; display: flex; gap: 14px; justify-content: center; }
+  #strip canvas { width: 160px; height: 90px; border: 3px solid #f3e6c8; border-radius: 4px; background: #0b0705; opacity: 0; }
+  #count { position: absolute; right: 290px; top: 262px; font: 700 34px 'JetBrains Mono', monospace; color: #f0b53a; background: rgba(11,7,5,.8); padding: 10px 18px; border-radius: 6px; opacity: 0; }
+  #game { position: absolute; left: 0; top: 48px; width: 1400px; height: 740px; opacity: 0; }
+  #game img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 </style></head><body>
-<div id="cap"><small>HOW A WEB PAGE DRAWS 3D</small><span id="capt"></span></div>
-<div id="code"></div>
-<div id="win"><div id="bar"><i></i><i></i><i></i><span>golden-lap.html</span></div><div id="page"><div id="h1">Golden Lap</div><canvas id="cv" width="768" height="540"></canvas></div></div>
-<div id="lbl">THREE.JS READY</div>
+<div id="cap"><small id="caps">HOW A WEB PAGE DRAWS 3D</small><span id="capt"></span></div>
+<div id="win"><div id="bar"><i></i><i></i><i></i><span id="url">a-web-page.html</span></div>
+  <div id="flat"><h1>Golden Lap</h1><div class="row"><div class="txt"><i style="width:96%"></i><i style="width:88%"></i><i style="width:92%"></i><i style="width:70%"></i><i style="width:94%"></i><i style="width:84%"></i><i style="width:60%"></i></div><div class="pic"></div></div></div>
+  <canvas id="cv" width="1400" height="740"></canvas>
+  <div id="game"><img id="gw" src="../raw/tricks/still-wire.png"><img id="gt" src="../raw/tricks/still-tape.png"></div>
+</div>
+<div id="tStage" class="tag">THE STAGE</div><div id="tShape" class="tag">A SHAPE</div><div id="tPaint" class="tag">WEARING PAINT</div>
+<div id="tLight" class="tag">A LIGHT</div><div id="tCam" class="tag">A CAMERA</div>
+<div id="count"></div>
+<div id="strip"></div>
 <script>
-const LINES = [
-  ['<span class="tag">&lt;h1&gt;</span>Golden Lap<span class="tag">&lt;/h1&gt;</span>', 0],
-  ['<span class="tag">&lt;canvas&gt;&lt;/canvas&gt;</span>', 1],
-  ['<span class="tag">&lt;script</span> src="three.js"<span class="tag">&gt;</span>', 2],
-  ['', 99],
-  ['<span class="js">scene</span>  = new Scene()', 3],
-  ['<span class="js">camera</span> = new Camera(92)', 3],
-  ['', 99],
-  ['<span class="js">cube</span> = new Mesh(', 4],
-  ['  new BoxGeometry(),     <span class="ln on">// shape</span>', 4],
-  ['  new Material(orange))  <span class="ln on">// paint</span>', 4],
-  ['scene.add(<span class="js">cube</span>)', 4],
-  ['', 99],
-  ['function frame() {', 5],
-  ['  <span class="js">cube</span>.rotation.y += 0.02', 5],
-  ['  draw(scene, camera)', 5],
-  ['}   <span class="ln on">// 60 times a second</span>', 5],
+const STEPS = [  // [start second, small heading, caption]
+  [0,    'HOW A WEB PAGE DRAWS 3D', 'How do you draw a world in a web page?'],
+  [4.5,  'A NORMAL WEB PAGE',       'Flat. Words and pictures, like a magazine.'],
+  [11,   'THREE.JS',                'A free kit for drawing 3D. A tiny film set.'],
+  [14,   'THE FILM SET',            'First, an empty stage.'],
+  [17.5, 'THE FILM SET',            'Every object is a shape…'],
+  [19.5, 'THE FILM SET',            '…wearing paint.'],
+  [22.5, 'THE FILM SET',            'A light, so you can see it.'],
+  [25.5, 'THE FILM SET',            'And a camera, to film it.'],
+  [29,   'THE TRICK',               'Take a photo. Move it a little. Again.'],
+  [35,   'THE TRICK',               'Sixty photos a second, and it moves.'],
+  [38,   'GOLDEN LAP',              'Same trick. Thousands of shapes…'],
+  [42,   'GOLDEN LAP',              '…each one wearing paint.'],
 ];
-const STEPS = [  // [start second, caption]
-  [0, 'A web page is just words and boxes.'],
-  [4, 'Add a canvas: a box you can paint on.'],
-  [8, 'One line loads three.js into the page.'],
-  [12, 'A scene to fill, and a camera to look at it.'],
-  [17, 'A mesh: a shape, wearing paint.'],
-  [23, 'Draw it again, sixty times a second.'],
-  [29, 'Golden Lap is that, 2,210 lines long.'],
-];
-const code = document.getElementById('code'), cv = document.getElementById('cv');
-code.innerHTML = LINES.map((l, i) => `<div class="ln" id="l${i}">${l[0] || '&nbsp;'}</div>`).join('');
-const R = new THREE.WebGLRenderer({ canvas: cv, antialias: true }); R.setSize(768, 540, false); R.setClearColor(0x0b0705);
-const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(60, 768 / 540, 0.1, 100); cam.position.set(0, 1.6, 4.2); cam.lookAt(0, 0.2, 0);
-const grid = new THREE.GridHelper(10, 20, 0x5e2414, 0x3a2a1f); scene.add(grid);
-scene.add(new THREE.HemisphereLight(0xfff4d6, 0x2a1a10, 0.9)); const sun = new THREE.DirectionalLight(0xffffff, 0.8); sun.position.set(2, 4, 3); scene.add(sun);
-const cube = new THREE.Mesh(new THREE.BoxGeometry(1.3, 1.3, 1.3), new THREE.MeshLambertMaterial({ color: 0xe2562b })); cube.position.y = 0.65; scene.add(cube);
-const ss = x => Math.max(0, Math.min(1, x)) ** 2 * (3 - 2 * Math.max(0, Math.min(1, x)));
+const $ = id => document.getElementById(id), cv = $('cv');
+const ss = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+const R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: true }); R.setSize(1400, 740, false); R.setClearColor(0x0b0705);
+const scene = new THREE.Scene();
+const view = new THREE.PerspectiveCamera(50, 1400 / 740, 0.1, 100);       // the camera the viewer looks through
+const side = new THREE.PerspectiveCamera(50, 1400 / 740, 0.1, 100);       // a second camera, pulled back, to show the first one on set
+side.position.set(7.5, 3.8, 6.5); side.lookAt(0, 0.9, 2.2);
+const grid = new THREE.GridHelper(12, 24, 0xa04a24, 0x4a3426); scene.add(grid);
+const amb = new THREE.AmbientLight(0xffffff, 0.12); scene.add(amb);
+const sun = new THREE.DirectionalLight(0xfff1d0, 0); sun.position.set(-3, 4, 3); scene.add(sun);
+const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.22, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffe9a8 })); bulb.position.set(-2.4, 2.0, 0.4); scene.add(bulb);
+const geo = new THREE.BoxGeometry(1.4, 1.4, 1.4);
+const wire = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: 0xf3e6c8 }));
+const paint = new THREE.MeshLambertMaterial({ color: 0xe2562b }), cube = new THREE.Mesh(geo, paint); cube.position.y = 0.7; wire.position.y = 0.7; scene.add(cube, wire);
+// a little film camera on a stand, for the shot where we see the camera itself
+const rig = new THREE.Group(), dark = new THREE.MeshLambertMaterial({ color: 0x2b2b2b });
+const body = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.4, 0.7), dark); rig.add(body);
+const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 0.3, 16), dark); lens.rotation.x = Math.PI / 2; lens.position.z = 0.48; rig.add(lens);
+for (const z of [-0.12, 0.2]) { const reel = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.08, 20), dark); reel.rotation.z = Math.PI / 2; reel.position.set(0, 0.36, z); rig.add(reel); }
+const fr = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints([0,0,0, -1,.6,-2.4, 0,0,0, 1,.6,-2.4, 0,0,0, -1,-.6,-2.4, 0,0,0, 1,-.6,-2.4, -1,.6,-2.4, 1,.6,-2.4, 1,.6,-2.4, 1,-.6,-2.4, 1,-.6,-2.4, -1,-.6,-2.4, -1,-.6,-2.4, -1,.6,-2.4].reduce((a, v, i, arr) => (i % 3 === 0 && a.push(new THREE.Vector3(arr[i], arr[i + 1], arr[i + 2])), a), [])), new THREE.LineBasicMaterial({ color: 0xf0b53a }));
+fr.position.z = 0.6; fr.scale.z = -1; rig.add(fr);
+const CAMPOS = new THREE.Vector3(0, 1.9, 4.6); rig.position.copy(CAMPOS); rig.lookAt(0, 0.7, 0); scene.add(rig);
+view.position.copy(CAMPOS); view.lookAt(0, 0.7, 0);
+// the flip book: five little photos along the bottom
+const THUMBS = []; for (let i = 0; i < 7; i++) { const c = document.createElement('canvas'); c.width = 320; c.height = 180; $('strip').appendChild(c); THUMBS.push(c); }
+const PHOTO = [29.6, 30.4, 31.2, 32.0, 32.8, 33.6, 34.4];
+const spin = t => 0.6 + Math.max(0, t - 29) * 0.9;
+function tagAt(id, v3, cam, o) { const p = v3.clone().project(cam), el = $(id); el.style.left = (260 + (p.x + 1) / 2 * 1400) + 'px'; el.style.top = (278 + (1 - p.y) / 2 * 740) + 'px'; el.style.opacity = o; }
 window.render = t => {
   let s = 0; STEPS.forEach((st, i) => { if (t >= st[0]) s = i; });
   const into = t - STEPS[s][0];
-  document.getElementById('capt').textContent = STEPS[s][1];
-  document.getElementById('cap').style.opacity = ss(into / 0.4);
-  LINES.forEach((l, i) => { const el = document.getElementById('l' + i); el.className = 'ln' + (l[1] < s ? ' on' : l[1] === s ? (into < 2.5 ? ' new' : ' on') : ''); if (l[1] === 99) el.className = 'ln'; });
-  cv.style.opacity = s >= 1 ? ss((t - 4) / 0.6) : 0;
-  document.getElementById('lbl').style.opacity = s === 2 ? ss(into / 0.4) : 0;
-  grid.visible = s >= 3; cube.visible = s >= 4;
-  cube.scale.setScalar(s === 4 ? 0.2 + 0.8 * ss(into / 0.6) : 1);
-  cube.rotation.set(0.35, s >= 5 ? (t - 23) * 1.2 + 0.6 : 0.6, 0);
-  cam.position.set(0, 1.6, 4.2 + (s === 3 ? 1 - ss(into / 2) : 0));
+  $('caps').textContent = STEPS[s][1]; $('capt').textContent = STEPS[s][2];
+  $('cap').style.opacity = ss(into / 0.35);
+  $('flat').style.opacity = 1 - ss((t - 11) / 0.8); $('flat').style.transform = `translateY(${-60 * ss((t - 11) / 0.8)}px)`;
+  $('url').textContent = t < 11 ? 'a-web-page.html' : 'a-web-page.html  +  three.js';
+  cv.style.opacity = ss((t - 11.3) / 0.8);
+  grid.visible = t >= 14; grid.scale.setScalar(0.3 + 0.7 * ss((t - 14) / 1));
+  const shape = t >= 17.5, painted = ss((t - 19.5) / 0.8);
+  cube.visible = shape && painted > 0; wire.visible = shape && painted < 1;
+  const pop = 0.2 + 0.8 * ss((t - 17.5) / 0.5); cube.scale.setScalar(pop); wire.scale.setScalar(pop * 1.002);
+  paint.transparent = true; paint.opacity = painted;
+  // before the light: a dim ambient only, so the painted cube is a dark shape. The light switches on at 22.5.
+  const lit = ss((t - 22.5) / 0.6); sun.intensity = 1.1 * lit; amb.intensity = 0.28 + 0.17 * lit; bulb.visible = t >= 22.5 && t < 29;
+  cube.rotation.set(0.35, spin(t), 0); wire.rotation.copy(cube.rotation);
+  const showRig = t >= 25.5 && t < 29; rig.visible = showRig;
+  const cam = showRig ? side : view;
   R.render(scene, cam);
+  // flip book: each photo is the frame the camera saw at that instant
+  THUMBS.forEach((c, i) => { const on = t >= PHOTO[i] && t < 38; c.style.opacity = on ? 1 : 0;
+    if (on && !c.done) { rig.visible = false; const keep = cube.rotation.y; cube.rotation.y = wire.rotation.y = spin(PHOTO[i]); R.render(scene, view); c.getContext('2d').drawImage(cv, 0, 0, 320, 180); cube.rotation.y = wire.rotation.y = keep; R.render(scene, cam); c.done = true; }
+    if (!on) c.done = false;
+    c.style.transform = on ? `translateY(${-12 * (1 - ss((t - PHOTO[i]) / 0.25))}px)` : ''; });
+  const flash = PHOTO.some(p => t >= p && t < p + 0.12); cv.style.filter = flash ? 'brightness(1.8)' : 'none';
+  const n = t < 29.6 ? 0 : t < 35 ? PHOTO.filter(p => t >= p).length : Math.min(60, 7 + Math.floor((t - 35) * 40));
+  $('count').textContent = t < 35 ? `PHOTO ${n}` : `${n} PHOTOS A SECOND`; $('count').style.opacity = t >= 29.6 && t < 38 ? 1 : 0;
+  // labels on the set
+  tagAt('tStage', new THREE.Vector3(-1.9, 0, 1.3), view, t >= 14 && t < 25.5 ? ss((t - 14.3) / 0.4) : 0);
+  tagAt('tShape', new THREE.Vector3(1.7, 1.6, 0), view, t >= 17.5 && t < 19.5 ? ss((t - 17.7) / 0.3) : 0);
+  tagAt('tPaint', new THREE.Vector3(1.7, 1.6, 0), view, t >= 19.5 && t < 25.5 ? ss((t - 19.7) / 0.3) : 0);
+  tagAt('tLight', bulb.position.clone().add(new THREE.Vector3(0, -0.55, 0)), view, t >= 22.5 && t < 25.5 ? ss((t - 22.7) / 0.3) : 0);
+  tagAt('tCam', CAMPOS.clone().add(new THREE.Vector3(0, 0.9, 0)), side, showRig ? ss((t - 25.8) / 0.3) : 0);
+  // Golden Lap: the same idea, first as bare shapes, then painted
+  $('game').style.opacity = ss((t - 38) / 0.7); $('gt').style.opacity = ss((t - 42) / 0.8);
+  $('game').style.transform = `scale(${1 + 0.03 * Math.max(0, t - 38) / 8})`;
 };
 window.render(0);
 </script></body></html>

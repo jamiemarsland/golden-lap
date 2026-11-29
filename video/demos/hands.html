@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Hands as a wheel</title>
+<!-- Explainer for the film: steering with your bare hands. The webcam's 21 points per hand (MediaPipe's layout), the line between the
+     knuckle rows (the game uses the middle of points 5 and 17 on each hand), its tilt turning a wheel, then fists lighting the brake.
+     Deterministic: render(t) draws second t. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #140d09; color: #f3e6c8; }
+  #cap { position: absolute; left: 0; width: 1920px; top: 70px; text-align: center; font: 400 58px 'Archivo Black', sans-serif; }
+  #cap small { display: block; font: 700 24px 'JetBrains Mono', monospace; letter-spacing: .18em; color: #f0b53a; margin-bottom: 10px; }
+  canvas { position: absolute; left: 0; top: 0; }
+</style></head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<div id="cap"><small id="caps"></small><span id="capt"></span></div>
+<script>
+const STEPS = [
+  [0,    'A SLIGHTLY SILLY IDEA', 'What if your hands were the wheel?'],
+  [4.5,  'WHAT THE WEBCAM SEES',  '21 points on each hand.'],
+  [10,   'THE TRICK',             'A line between your knuckles…'],
+  [13.5, 'THE TRICK',             '…its tilt is the steering.'],
+  [18,   'THE TRICK',             'Everything in between, at last.'],
+  [21.5, 'THE BRAKE',             'Squeeze your fists: it brakes.'],
+];
+const $ = id => document.getElementById(id), c = $('c'), g = c.getContext('2d');
+const ss = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+// one hand, palm to camera, fingers up, thumb pointing in (+x). Units: hand lengths. curl 0 = open, 1 = fist.
+const BASE = [[0.24, -0.55, 0.95], [0.08, -0.6, 1.0], [-0.08, -0.57, 0.93], [-0.22, -0.5, 0.76]];   // index, middle, ring, pinky knuckles
+const SEG = [0.3, 0.19, 0.15];
+function hand(curl) {
+  const p = [[0, 0]];
+  const th = [[0.17, -0.1], [0.3, -0.22], [0.4, -0.34], [0.47, -0.46]], tf = [[0.17, -0.1], [0.27, -0.25], [0.2, -0.36], [0.1, -0.4]];
+  th.forEach((q, i) => p.push([q[0] + (tf[i][0] - q[0]) * curl, q[1] + (tf[i][1] - q[1]) * curl]));
+  for (const [bx, by, k] of BASE) { p.push([bx, by]); let x = bx, y = by, a = 0;
+    [1.5, 1.6, 1.2].forEach((da, j) => { a += da * curl; y -= SEG[j] * k * Math.cos(a); x += SEG[j] * k * Math.sin(a) * 0.08; p.push([x, y]); }); }
+  return p;
+}
+const BONES = [[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
+const CX = 960, CY = 640, RAD = 360, SIZE = 300;
+function place(pts, side, tilt) {      // side -1 = the left hand (mirrored), +1 = the right
+  const ang = (side < 0 ? Math.PI : 0) + tilt, hx = CX + RAD * Math.cos(ang), hy = CY + RAD * Math.sin(ang) + 120;
+  return pts.map(([x, y]) => { const X = -side * x * SIZE, Y = y * SIZE; return [hx + X * Math.cos(tilt) - Y * Math.sin(tilt), hy + X * Math.sin(tilt) + Y * Math.cos(tilt)]; });
+}
+function tiltAt(t) { if (t < 13.5) return 0; if (t < 21.5) return 0.5 * Math.sin((t - 13.8) * 1.25) * ss((t - 13.5) / 0.6) * (1 - ss((t - 20.6) / 0.8)); return 0; }
+function curlAt(t) { return t < 21.8 ? 0.12 : 0.12 + 0.88 * ss((t - 21.8) / 0.7) * (1 - ss((t - 26) / 0.6)); }
+function wheel(x, y, r, a, brake) {
+  g.save(); g.translate(x, y); g.rotate(a);
+  g.strokeStyle = '#f3e6c8'; g.lineWidth = r * 0.16; g.beginPath(); g.arc(0, 0, r, 0, 7); g.stroke();
+  g.lineWidth = r * 0.12; for (const s of [Math.PI / 2, Math.PI * 7 / 6, -Math.PI / 6]) { g.beginPath(); g.moveTo(0, 0); g.lineTo(r * Math.cos(s), r * Math.sin(s)); g.stroke(); }
+  g.fillStyle = '#e0412a'; g.fillRect(-r * 0.05, -r * 1.09, r * 0.1, r * 0.18);      // the top mark
+  g.fillStyle = brake > 0.02 ? `rgba(255,${60 - 30 * brake},${40 - 20 * brake},${0.35 + 0.65 * brake})` : '#3a2a1f'; g.beginPath(); g.arc(0, 0, r * 0.24, 0, 7); g.fill();
+  if (brake > 0.02) { g.shadowColor = '#ff3020'; g.shadowBlur = 50 * brake; g.beginPath(); g.arc(0, 0, r * 0.24, 0, 7); g.fill(); }
+  g.restore();
+}
+window.render = t => {
+  let s = 0; STEPS.forEach((q, i) => { if (t >= q[0]) s = i; }); const into = t - STEPS[s][0];
+  $('caps').textContent = STEPS[s][1]; $('capt').textContent = STEPS[s][2]; $('cap').style.opacity = ss(into / 0.35);
+  g.clearRect(0, 0, 1920, 1080);
+  // the webcam picture
+  g.fillStyle = '#1d1712'; g.fillRect(250, 230, 1420, 800); g.strokeStyle = '#3a2a1f'; g.lineWidth = 3; g.strokeRect(250, 230, 1420, 800);
+  g.fillStyle = '#e0412a'; g.beginPath(); g.arc(290, 268, 10, 0, 7); g.fill(); g.fillStyle = '#8a7a62'; g.font = "700 22px 'JetBrains Mono'"; g.fillText('WEBCAM', 312, 276);
+  const tilt = tiltAt(t), curl = curlAt(t), brake = ss((curl - 0.5) / 0.4);
+  const H = [place(hand(curl), -1, tilt), place(hand(curl), 1, tilt)];
+  // the hands as soft shapes first, then the points the camera finds
+  const pts = t < 4.5 ? 0 : Math.min(21, Math.floor((t - 4.7) * 6));
+  for (const P of H) {
+    g.strokeStyle = t < 4.5 ? '#c99e78' : '#54453a'; g.lineCap = 'round'; g.lineJoin = 'round';
+    g.lineWidth = 46; g.beginPath(); for (const [a, b] of BONES) { g.moveTo(...P[a]); g.lineTo(...P[b]); } g.stroke();
+    g.fillStyle = g.strokeStyle; g.beginPath(); [0, 1, 2, 5, 9, 13, 17].forEach((i, j) => j ? g.lineTo(...P[i]) : g.moveTo(...P[i])); g.closePath(); g.fill(); g.lineWidth = 46; g.stroke();
+    g.lineWidth = 3; g.strokeStyle = '#2f9b96'; g.beginPath(); for (const [a, b] of BONES) if (a < pts && b < pts) { g.moveTo(...P[a]); g.lineTo(...P[b]); } g.stroke();
+    for (let i = 0; i < pts; i++) { const big = i === 5 || i === 17; g.fillStyle = big && t >= 10 ? '#f0b53a' : '#f3e6c8'; g.beginPath(); g.arc(...P[i], big && t >= 10 ? 13 : 8, 0, 7); g.fill(); }
+  }
+  if (t >= 4.5 && t < 10) { g.fillStyle = '#f0b53a'; g.font = "400 64px 'Archivo Black'"; g.textAlign = 'center'; g.fillText(String(pts), 960, 330); g.textAlign = 'left'; }
+  // the knuckle line: the middle of points 5 and 17 on each hand, joined
+  if (t >= 10) {
+    const k = H.map(P => [(P[5][0] + P[17][0]) / 2, (P[5][1] + P[17][1]) / 2]), d = ss((t - 10.2) / 0.8);
+    g.strokeStyle = '#f0b53a'; g.lineWidth = 9; g.beginPath(); g.moveTo(...k[0]); g.lineTo(k[0][0] + (k[1][0] - k[0][0]) * d, k[0][1] + (k[1][1] - k[0][1]) * d); g.stroke();
+    for (const q of k) { g.fillStyle = '#f0b53a'; g.beginPath(); g.arc(...q, 16, 0, 7); g.fill(); }
+    if (t >= 13.5) {      // a level reference line, and the angle between
+      const mx = (k[0][0] + k[1][0]) / 2, my = (k[0][1] + k[1][1]) / 2;
+      g.setLineDash([14, 10]); g.strokeStyle = 'rgba(243,230,200,.45)'; g.lineWidth = 3; g.beginPath(); g.moveTo(mx - 420, my); g.lineTo(mx + 420, my); g.stroke(); g.setLineDash([]);
+      const deg = Math.round(-tilt * 180 / Math.PI);
+      g.fillStyle = '#f3e6c8'; g.font = "400 50px 'Archivo Black'"; g.textAlign = 'center'; g.fillText(Math.abs(deg) < 1 ? 'STRAIGHT' : `${Math.abs(deg)}° ${deg > 0 ? 'LEFT' : 'RIGHT'}`, mx, my - 60); g.textAlign = 'left';
+    }
+  }
+  // the car's wheel, following the tilt; its hub is the brake lamp
+  if (t >= 13.5) { const a = ss((t - 13.5) / 0.4); g.globalAlpha = a; wheel(960, 850, 78, tilt * 1.6, brake);
+    g.fillStyle = '#8a7a62'; g.font = "700 22px 'JetBrains Mono'"; g.textAlign = 'center'; g.fillText(brake > 0.3 ? 'BRAKING' : 'THE CAR\'S WHEEL', 960, 955); g.textAlign = 'left'; g.globalAlpha = 1; }
+};
+window.render(0);
+</script></body></html>

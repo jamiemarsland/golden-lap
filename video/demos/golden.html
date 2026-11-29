@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Golden lines</title>
+<!-- Explainer for the film: is the shot built on the golden ratio? Lines drawn on a real frame from the finished game (the tunnel):
+     the golden lines, the horizon on the upper one, the vanishing point on the golden point, "nobody planned it", then the four real tricks.
+     Deterministic: render(t) draws second t. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0b0705; color: #f3e6c8; }
+  #bg { position: absolute; inset: 0; width: 1920px; height: 1080px; transform-origin: 1130px 400px; }
+  #dim { position: absolute; inset: 0; background: #0b0705; opacity: 0; }
+  svg { position: absolute; inset: 0; }
+  #cap { position: absolute; left: 0; width: 1920px; top: 60px; text-align: center; font: 400 60px 'Archivo Black', sans-serif; text-shadow: 0 3px 18px rgba(0,0,0,.85); }
+  #cap small { display: block; font: 700 24px 'JetBrains Mono', monospace; letter-spacing: .18em; color: #f0b53a; margin-bottom: 8px; }
+  .tag { position: absolute; font: 700 28px 'JetBrains Mono', monospace; letter-spacing: .12em; color: #1c110b; background: #f0b53a; padding: 6px 14px; border-radius: 6px; opacity: 0; white-space: nowrap; }
+  #stamp { position: absolute; left: 960px; top: 470px; transform: translate(-50%, -50%) rotate(-7deg); font: 400 110px 'Archivo Black', sans-serif; color: #e0412a; border: 10px solid #e0412a; padding: 4px 34px; border-radius: 12px; opacity: 0; letter-spacing: .03em; }
+  #tricks { position: absolute; left: 260px; top: 300px; width: 1400px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  #tricks div { background: rgba(20,13,9,.92); border: 3px solid #f0b53a; border-radius: 10px; padding: 26px 30px; font: 400 44px 'Archivo Black', sans-serif; opacity: 0; display: flex; gap: 22px; align-items: center; }
+  #tricks b { font: 400 76px 'Archivo Black', sans-serif; color: #f0b53a; width: 60px; }
+  #ratio { position: absolute; left: 0; top: 240px; width: 1920px; height: 40px; opacity: 0; }
+  #ratio i { position: absolute; top: 0; height: 40px; display: flex; align-items: center; justify-content: center; font: 700 26px 'JetBrains Mono', monospace; color: #1c110b; }
+</style></head><body>
+<img id="bg" src="../raw/camera/golden-clean.png">
+<div id="dim"></div>
+<div id="shade" style="position:absolute;left:0;top:0;width:1920px;height:300px;background:linear-gradient(rgba(11,7,5,.94) 45%,rgba(11,7,5,0))"></div>
+<svg width="1920" height="1080" viewBox="0 0 1920 1080">
+  <g id="gl" stroke="#f0b53a" stroke-width="5" stroke-dasharray="22 14" fill="none">
+    <line id="v1" x1="733" y1="0" x2="733" y2="1080"/><line id="v2" x1="1187" y1="0" x2="1187" y2="1080"/>
+    <line id="h1" x1="0" y1="412" x2="1920" y2="412"/><line id="h2" x1="0" y1="668" x2="1920" y2="668"/>
+  </g>
+  <polyline id="hz" points="20,432 400,420 800,410 1130,402 1500,410 1900,428" stroke="#e0412a" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <g id="persp" stroke="#e0412a" stroke-width="6" fill="none" stroke-linecap="round">
+    <line x1="230" y1="20" x2="1130" y2="398"/><line x1="20" y1="520" x2="1130" y2="398"/><line x1="1880" y1="455" x2="1130" y2="398"/><line x1="1450" y1="30" x2="1130" y2="398"/>
+  </g>
+  <circle id="ring" cx="1187" cy="412" r="40" stroke="#f0b53a" stroke-width="8" fill="none"/>
+  <circle id="vp" cx="1130" cy="398" r="14" fill="#e0412a"/>
+</svg>
+<div id="ratio"><i id="ra" style="left:0;width:1187px;background:#f0b53a">1.618</i><i id="rb" style="left:1187px;width:733px;background:#e2562b">1</i></div>
+<div id="tHz" class="tag" style="left:70px;top:340px">THE HORIZON</div>
+<div id="tGl" class="tag" style="left:70px;top:430px">THE GOLDEN LINE</div>
+<div id="tVp" class="tag" style="left:1230px;top:450px">WHERE THE TUNNEL DISAPPEARS</div>
+<div id="stamp">NOT PLANNED</div>
+<div id="tricks"><div><b>1</b>A low eye</div><div><b>2</b>A very wide lens</div><div><b>3</b>Blur that grows with speed</div><div><b>4</b>Things that never move</div></div>
+<div id="cap"><small id="caps"></small><span id="capt"></span></div>
+<script>
+const STEPS = [
+  [0,    'FLASH FORWARD · THE FINISHED GAME', 'Why is this shot so exciting?'],
+  [4.5,  'THE GOLDEN RATIO?',                 'Clever maths, maybe?'],
+  [9,    'THE GOLDEN RATIO?',                 'The horizon sits on the golden line.'],
+  [13,   'THE GOLDEN RATIO?',                 'The tunnel vanishes on the golden point.'],
+  [17.5, 'THE GOLDEN RATIO?',                 'But nobody planned it.'],
+  [20.5, 'THE REAL REASONS',                  'Four simple tricks.'],
+];
+const $ = id => document.getElementById(id);
+const ss = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+const draw = (el, k) => { const L = el.getTotalLength ? el.getTotalLength() : 2000; el.style.strokeDasharray = `${L}`; el.style.strokeDashoffset = `${L * (1 - k)}`; };
+const LINES = ['v1', 'v2', 'h1', 'h2'].map($);
+window.render = t => {
+  let s = 0; STEPS.forEach((st, i) => { if (t >= st[0]) s = i; });
+  const into = t - STEPS[s][0];
+  $('caps').textContent = STEPS[s][1]; $('capt').textContent = STEPS[s][2]; $('cap').style.opacity = ss(into / 0.35);
+  $('bg').style.transform = `scale(${1 + 0.035 * ss(t / 20)})`;
+  // the ratio bar, then the four golden lines draw on (dashed, so they are drawn by revealing with a mask of their own length)
+  $('ratio').style.opacity = t >= 4.5 && t < 9 ? ss((t - 4.6) / 0.4) : 0;
+  $('ra').style.width = (1187 * ss((t - 4.6) / 1)) + 'px'; $('rb').style.left = (1187 * ss((t - 4.6) / 1)) + 'px';
+  const fadeAll = 1 - ss((t - 17.6) / 1.2) * 0.75;
+  LINES.forEach((l, i) => { const k = ss((t - 5.6 - i * 0.35) / 0.9); l.setAttribute('x2', l.id[0] === 'v' ? l.getAttribute('x1') : 1920 * k); l.setAttribute('y2', l.id[0] === 'v' ? 1080 * k : l.getAttribute('y1'));
+    l.style.opacity = (t < 20.5 ? (l.id === 'h1' && t >= 9 && t < 17.5 ? 1 : t >= 9 && t < 17.5 ? 0.35 : 1) : 1 - ss((t - 20.5) / 0.5)) * fadeAll; });
+  // the horizon, traced, then it lands on the golden line
+  draw($('hz'), ss((t - 9.2) / 1.2)); $('hz').style.opacity = (t >= 9 ? 1 : 0) * (t < 20.5 ? fadeAll : 0);
+  const snap = ss((t - 10.8) / 0.7); $('hz').setAttribute('transform', `translate(0, ${-8 * snap})`);
+  $('tHz').style.opacity = t >= 9.4 && t < 17.5 ? ss((t - 9.4) / 0.3) : 0; $('tGl').style.opacity = t >= 10.8 && t < 17.5 ? ss((t - 10.8) / 0.3) : 0;
+  // the lines of the tunnel all run to one point, and it sits on the golden point
+  [...$('persp').children].forEach((l, i) => draw(l, ss((t - 13.2 - i * 0.2) / 0.9)));
+  $('persp').style.opacity = (t >= 13 ? 1 : 0) * (t < 20.5 ? fadeAll : 0);
+  $('vp').style.opacity = t >= 14.4 && t < 20.5 ? ss((t - 14.4) / 0.3) * fadeAll : 0;
+  const pulse = t >= 14.8 && t < 17.5 ? 1 + 0.25 * Math.sin((t - 14.8) * 7) : 1;
+  $('ring').setAttribute('r', 40 * pulse); $('ring').style.opacity = t >= 14.8 && t < 20.5 ? ss((t - 14.8) / 0.3) * fadeAll : 0;
+  $('tVp').style.opacity = t >= 15 && t < 17.5 ? ss((t - 15) / 0.3) : 0;
+  // nobody planned it
+  const st = t >= 17.8 && t < 20.5 ? ss((t - 17.8) / 0.15) : 0; $('stamp').style.opacity = st;
+  $('stamp').style.transform = `translate(-50%, -50%) rotate(-7deg) scale(${1.4 - 0.4 * st})`;
+  // the four real reasons
+  $('dim').style.opacity = 0.62 * ss((t - 20.5) / 0.6);
+  [...$('tricks').children].forEach((d, i) => { const k = ss((t - 21.2 - i * 0.7) / 0.35); d.style.opacity = k; d.style.transform = `translateY(${20 * (1 - k)}px)`; });
+};
+window.render(0);
+</script></body></html>
