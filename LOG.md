@@ -1310,3 +1310,24 @@ What changed:
 - **The clock is a story clock.** The real work took under a day, spread over several evenings, and the order follows the three parts rather than the log. The closing caption says so plainly.
 - Storyboard: 32 panels. Animatic: 10:37 with the guide voice.
 - The footage map in `build_animatic.py` is now keyed by panel title, so reordering the storyboard no longer breaks it.
+
+### Animatic v4: the opening, three.js, and playing it (29 Nov)
+James:
+- "the first bit is just me to camera - i set myself the challenge... then at the end i go and its incredible (i point) then we show the trailer (no voiceover) - then we show the intro slide - then we go into the main bit of the video"
+- "we should explain how claude built the world with just html and 3js (if it did) - this is an opp to beautifully explain how 3js works"
+- "it should end with a video of me actually playing the game - maybe shot from the side, with cuts to the actual gameplay - i might get my daughters in on the action... same camera angle"
+
+What changed:
+- **Opening.** Just James, to camera, setting the challenge and ending on "And honestly? It's incredible", pointing at the screen. Then the trailer with no voiceover, then the title card over the game, then the film proper, where the clock starts at Saturday 08:00. "That isn't footage" is gone.
+- **"One web page: how three.js works",** opening Part one. It really is just HTML and three.js: `index.html` is one file of 2,210 lines and 213 KB, with three.js r128 loaded by one script line. The explainer covers the four building blocks: scene, camera, meshes (geometry plus material, shown with the one tree and the car flying apart) and the renderer, 60 times a second. Then the twist: two scenes every frame, the world and the cockpit, run through the tape. To shoot: `index.html` scrolling in an editor with the one line circled, and a four-blocks graphic.
+- **"Playing it"** comes after time's up, with no voiceover. James side-on at the projector with the phone wheel, cut against his gameplay; then his daughters, same angle and framing, cut against theirs. The payoff line runs over the end of it, with their times on the board, then the end card.
+- The milestone strip now follows the three parts: LOOK, TRACK, SOUND, DRIVABLE, PHONE, ONLINE, WEATHER, DAILY, FINISHED.
+- Storyboard: 33 panels. Animatic: 11:43, `golden-lap-animatic.mp4`.
+- To shoot, all marked on the panels:
+  1. James to camera.
+  2. James with the YouTube Short.
+  3. The editor scroll.
+  4. The steering dying.
+  5. The brother's test.
+  6. The phone wheel.
+  7. James and the daughters playing.

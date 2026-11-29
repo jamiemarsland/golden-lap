@@ -89,7 +89,7 @@ P = [
   vo='Then I wondered, should the leaderboard start again every day? So now there\'s today\'s lap. The same circuit, under a different sky every day, the same for everyone in the world, with its own board. And because the weather is worked out from the date, the game knows what\'s coming. So I asked for a forecast, like the telly. Then I trimmed it, because it said dusk. Nobody says dusk. Just the weather.',
   snd='Music lifts; engine low.'),
  dict(t='0', d=24, clock='12:00:00', k='loop', loop='open2', beat='But', title='But nobody can drive it', im='hud', dec=[7],
-  screen='The clock flashes red at 12:00:00. Over a twitchy keyboard lap: the first time on the board, 1:44.066. Four attempts at the steering, struck out one by one in red marker.',
+  screen='The clock flashes red: SAT 13:00, 19 hours left. Over a twitchy keyboard lap: the first time on the board, 1:44.066. Four attempts at the steering, struck out one by one in red marker.',
   vo='It looks incredible. It sounds incredible. But nobody can drive it. On a keyboard the car twitches like it\'s scared of the road. Four goes at fixing the steering, and it still feels wrong. A racing game you can\'t drive is a screensaver. My notes had made it beautiful. They couldn\'t make it drivable.',
   snd='Music drops to a ticking pulse that stays until loop 2 closes.'),
  dict(t='0', d=25, clock='10:40:00', k='box', box='06', beat='So', title='So I raced with my bare hands', note="I've seen some music apps where folks control sound by their hands, I kinda feel like something like this would be amazing, so I didn't have to click little keys on my keyboard", im='helmet-live', dec=[8],
@@ -101,7 +101,7 @@ P = [
   vo='And it worked. One minute forty-four on the keyboard. One minute, point three four, with my hands. It was so clever. For about an hour.',
   snd='Ticking fades low; engine and music up.'),
  dict(t='0', d=12, clock='05:00:00', k='loop', loop='open3', beat='But', title='But then it breaks', im='grid',
-  screen='Clock at 05:00:00, red. Mid-lap the wheel goes level, the label reads COASTING, the car runs on without the driver and slides off into the barrier.',
+  screen='The clock goes red: SAT 23:10, 9 hours left. Mid-lap the wheel goes level, the label reads COASTING, the car runs on without the driver and slides off into the barrier.',
   vo='But then the steering started dying. Every few laps, the car just carried on without me.',
   snd='Engine, then a dull thud. Silence.'),
  dict(t='0', d=28, clock='04:20:00', k='box', box='07', loop='close3', beat='So', title='So Claude built a black box', im='diagnostics',
@@ -118,15 +118,15 @@ P = [
   snd='Ticking stops dead on the first tilt.'),
  dict(t='0', d=26, clock='00:50:00', k='action', beat='And', title='And the last fifty minutes: final notes', im='golden', dec=[12],
   notes=["those smudges are great, lets add to the game", "on eau rouge the front left tyre kinda looks like its floating in mid air", "we cant really read it, so im minded to remove it"],
-  screen='The clock spins down from 00:50:00, red. Three last note cards over full-speed footage, each answered: lens smudges in the game; the front tyre pinned to the road at Eau Rouge (before and after); the Spacefast banner going by as a blur, then gone.',
+  screen='The clock runs on from SUN 07:00, red, the time left ticking under it. Three last note cards over full-speed footage, each answered: lens smudges in the game; the front tyre pinned to the road at Eau Rouge (before and after); the Spacefast banner going by as a blur, then gone.',
   vo='Fifty minutes left, and the notes kept coming. Those smudges on the lens in the trailer? Put them in the game. At Eau Rouge, the front tyre looks like it\'s floating. Pin it to the road. And a sponsor banner, which I cut, because at two hundred and eighty, nobody can read it.',
   snd='Engine and music together, the loudest moment, with the ticking on top.'),
  dict(t='0', d=24, clock='00:00:00', k='loop', loop='close1', title='The clock runs out', im='raintun',
-  screen='The clock hits 00:00:00 and freezes. Over action, ticked off: one day of work · online · world leaderboard · steer with your phone, or your hands · rain · challenge a friend. Small caption: 24 hours of work, over a few evenings.',
+  screen='The clock hits SUN 08:00, TIME\'S UP, and freezes. Over action, ticked off: one day of work · online · world leaderboard · steer with your phone, or your hands · rain · challenge a friend. Small caption: 24 hours of work, over a few evenings.',
   vo='One day of work. A Formula One game that looks like old tape, that you drive with your phone, or your bare hands, online, with a leaderboard for the whole world. Is it pro? I\'ll let you judge that.',
   snd='Music resolves; a beat of silence after "judge that".'),
  dict(t='0', d=25, clock=None, k='hook', title='Payoff: back to the tape', im='endcard',
-  screen='The opening frame again. Filter off, then on. End card from the trailer, with the Claude and Spacefast logos and the address.',
+  screen='Over the last of the playing footage: your daughters\' times on the board beside yours. Then the end card from the trailer, with the Claude and Spacefast logos and the address.',
   vo='None of it needed me to write code. My job was taste. Claude\'s was code. It needed an eye, the patience to keep saying not quite, and a brother willing to crash a lot. The link\'s below. My time\'s on the board. Come and beat it.',
   snd='Engine fades into the distance.'),
 ]
@@ -161,26 +161,44 @@ ACTS = [('Part one: art direction', 'ART DIRECTION', 'THE LOOK · THE TRACK · T
 for i, (t, name, sub, vo, im) in enumerate(ACTS):
     P.append(dict(t='0', d=7, clock=None, k='story', title=t, im=im, act=['PART ONE', 'PART TWO', 'PART THREE'][i], actname=name, actsub=sub,
                   screen=f'Part card over the game, darkened: {["PART ONE", "PART TWO", "PART THREE"][i]} · {name}, and under it {sub}. Every step in this part runs problem, failure, fix.', vo=vo, snd='A single low beep, like the start lights.'))
+P.append(dict(t='0', d=34, clock=None, k='box', box='3D', title='One web page: how three.js works', im='wire',
+  fact='SCENE + CAMERA + MESHES + RENDERER · 60 TIMES A SECOND',
+  screen='TO MAKE: the four building blocks of three.js, drawn one at a time over the wire world: a SCENE (an empty box), a CAMERA (the onboard camera, its view cone), a MESH (the one tree: its wire shape is the GEOMETRY, then it gets its MATERIAL, raw/tricks/tree-ball), and the RENDERER (frames ticking at 60 a second). Then the car flying apart into its meshes (raw/tricks/car-apart-wire). TO SHOOT: index.html scrolling in an editor, with the single script line at the top circled in red: three.js r128, one line.',
+  vo='So how do you build a world inside a web page? Claude used three.js, the most popular way to draw 3D in a browser. It\'s one line at the top of one file. And then everything is just four things. A scene, which is an empty world. A camera, which is where you look from. Meshes: every object is a shape, called a geometry, wearing a material, which is its paint. And a renderer, which draws what the camera sees, sixty times a second. That\'s it. The trees, the track, the car. Shapes and paint. This game draws two scenes every frame, the world, and the cockpit on top, then runs the whole picture through the tape. The entire game is one file. Two thousand, two hundred lines.',
+  snd='A soft tick on each building block; engine low.'))
+P.append(dict(t='0', d=30, clock=None, k='action', title='Playing it', im='golden',
+  screen='TO SHOOT: you, shot from the side at the projector, phone in hand as the wheel, cut against the actual gameplay on screen (the same lap, recorded). Then your daughters, same camera angle and framing, one after the other, cut against their laps. Let their reactions run: the launch, the swoop, a crash, a laugh. Their times go up on the board at the end.',
+  vo='(none)', snd='Engine at full volume, the room\'s real sound under it: laughing, shouting, the phone buzzing.'))
 ORDER = ['You, to camera: the question', 'Hook: Lights out', '"That isn\'t footage"', 'Title card',
  '8am: this video', 'Why is it so watchable?', 'Trick one: a low eye', 'Trick two: a very wide lens', 'Trick three: blur that grows with speed', 'Trick four: the things that never move',
- 'Part one: art direction', "Underneath, it's wire", 'Action break: the tunnel', 'Looking: not quite', 'Sixty dots make a circuit', 'The box of tricks', 'The sound is the speed',
+ 'Part one: art direction', 'One web page: how three.js works', "Underneath, it's wire", 'Action break: the tunnel', 'Looking: not quite', 'Sixty dots make a circuit', 'The box of tricks', 'The sound is the speed',
  'Part two: game mechanics', 'But nobody can drive it', 'So I raced with my bare hands', 'And it drives', 'But then my brother tried it', 'But then it breaks', 'So Claude built a black box', 'So your phone is the wheel',
  'Part three: community', 'Online, with a leaderboard', 'Rain, by taste', 'A different sky every day',
- 'And the last hours: final notes', 'The clock runs out', 'Payoff: back to the tape']
+ 'And the last hours: final notes', 'The clock runs out', 'Playing it', 'Payoff: back to the tape']
 assert sorted(ORDER) == sorted(p['title'] for p in P), set(ORDER) ^ set(p['title'] for p in P)
 P.sort(key=lambda p: ORDER.index(p['title']))
-CLOCK = {'You, to camera: the question': 'SAT 08:00', '"That isn\'t footage"': 'SAT 08:00', 'Title card': 'SAT 08:00', '8am: this video': 'SAT 08:02',
+# ---- the opening: James to camera, then the trailer with no words, then the title, then the film ----
+_o = P[_find('You, to camera: the question')]
+_o.update(title='You, to camera: the challenge', loop='open1', fact='CAN I BUILD A WORLD-CLASS F1 GAME IN ONE DAY?',
+  screen='TO SHOOT: just you, to camera, as in the Golden Hour film. No game footage until the last line. On "it\'s incredible" you point at the screen, and it cuts straight to the trailer.',
+  vo='This weekend, I set myself a challenge. Can I build a world-class Formula One game, in one day, using Claude? No code. No game engine. I\'m the art director. Claude is the coder. Eight o\'clock Saturday morning, the clock starts. Stay to the end and you can race it yourself. And honestly? It\'s incredible.',
+  snd='Room tone only. Hard cut to the trailer\'s first beep on the point.')
+P.pop(_find('"That isn\'t footage"'))
+P[_find('Hook: Lights out')].update(screen='The coming-soon trailer, end card removed, straight off your point. No voiceover. Five lights, three beeps, launch, six cuts flat out.', vo='(none)')
+ORDER.remove('"That isn\'t footage"'); ORDER[0] = 'You, to camera: the challenge'
+P.sort(key=lambda p: ORDER.index(p['title']))
+CLOCK = {'8am: this video': 'SAT 08:00',
  'Why is it so watchable?': 'SAT 08:05', 'Trick one: a low eye': 'SAT 08:10', 'Trick two: a very wide lens': 'SAT 08:15', 'Trick three: blur that grows with speed': 'SAT 08:20', 'Trick four: the things that never move': 'SAT 08:25',
- 'Part one: art direction': 'SAT 08:35', "Underneath, it's wire": 'SAT 08:40', 'Action break: the tunnel': 'SAT 08:50', 'Looking: not quite': 'SAT 09:10', 'Sixty dots make a circuit': 'SAT 09:30',
+ 'Part one: art direction': 'SAT 08:33', 'One web page: how three.js works': 'SAT 08:35', "Underneath, it's wire": 'SAT 08:40', 'Action break: the tunnel': 'SAT 08:50', 'Looking: not quite': 'SAT 09:10', 'Sixty dots make a circuit': 'SAT 09:30',
  'The box of tricks': 'SAT 10:00', 'The sound is the speed': 'SAT 11:30',
  'Part two: game mechanics': 'SAT 12:55', 'But nobody can drive it': 'SAT 13:00', 'So I raced with my bare hands': 'SAT 14:00', 'And it drives': 'SAT 17:45', 'But then my brother tried it': 'SAT 19:30',
  'But then it breaks': 'SAT 23:10', 'So Claude built a black box': 'SUN 00:30', 'So your phone is the wheel': 'SUN 03:00',
  'Part three: community': 'SUN 03:55', 'Online, with a leaderboard': 'SUN 04:00', 'Rain, by taste': 'SUN 05:00', 'A different sky every day': 'SUN 06:00',
- 'And the last hours: final notes': 'SUN 07:00', 'The clock runs out': 'SUN 08:00', 'Payoff: back to the tape': 'SUN 08:00'}
+ 'And the last hours: final notes': 'SUN 07:00', 'The clock runs out': 'SUN 08:00', 'Playing it': None, 'Payoff: back to the tape': None}
 for p in P: p['clock'] = CLOCK.get(p['title'])
-P[_find('Hook: Lights out')]['tag'] = 'FLASH FORWARD · SUNDAY 07:52 · THE FINISHED GAME'
 SAY = {   # the time, and what's at stake, said out loud at the start of every step
- '8am: this video': 'Two minutes past eight.',
+ '8am: this video': 'Eight o\'clock, Saturday morning. Twenty-four hours.',
+ 'One web page: how three.js works': 'Eight thirty-five.',
  "Underneath, it's wire": 'Twenty to nine. Twenty-three hours left, and all I have is a toy.',
  'Looking: not quite': 'Ten past nine. It looks like footage. But it doesn\'t look right.',
  'Sixty dots make a circuit': 'Half nine, and there\'s still no track.',
@@ -202,9 +220,6 @@ for p in P:
     if SAY.get(p['title']) and p['vo'] != '(none)': p['vo'] = SAY[p['title']] + ' ' + p['vo']
 def _vo(t, a, b):
     p = P[_find(t)]; assert a in p['vo'], (t, a); p['vo'] = p['vo'].replace(a, b)
-_vo('You, to camera: the question', 'Can I build', 'It\'s eight o\'clock on a Saturday morning. Can I build')
-_vo('"That isn\'t footage"', 'That isn\'t onboard footage.', 'That\'s the finished game. And that isn\'t onboard footage.')
-_vo('"That isn\'t footage"', 'The clock\'s running.', 'But at eight o\'clock this morning, none of it existed.')
 _vo('8am: this video', 'To explain, we go back to a Tuesday evening, and this.', 'It started with this.')
 P[_find('Online, with a leaderboard')]['vo'] = SAY['Online, with a leaderboard'] + ' My note, from the very first hour: one lap, about a minute, a leaderboard for the whole world, and call it the Golden Lap. So that\'s what it became. Published by Spacefast, with one board for everyone, and a ghost of your best lap to chase.'
 _vo('And the last hours: final notes', 'Fifty minutes left, and the notes kept coming.', 'And the notes kept coming.')

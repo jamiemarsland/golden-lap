@@ -14,8 +14,10 @@ def length(path): return float(subprocess.check_output(['ffprobe', '-v', 'error'
 # footage per panel: (where, file, media start, weight). Images take no media start.
 T = 'golden-lap-trailer-soon.mp4'
 SHOTS = {
+ 'Playing it': [('film', 'lapgolden.mp4', 40, 1), ('stills', 'finish-board.png', 0, 0.4), ('film', 'laprain.mp4', 20, 1)],
+ 'One web page: how three.js works': [('tricks', 'still-wire.png', 0, 0.6), ('tricks', 'tree-ball.mp4', 0.3, 1.2), ('tricks', 'car-apart-wire.mp4', 1, 1.2), ('tricks', 'climb-wire.mp4', 2, 0.8)],
  'Part one: art direction': [('tricks', 'layers.mp4', 9, 1)], 'Part two: game mechanics': [('film', 'laphud.mp4', 4, 1)], 'Part three: community': [('film', 'weather.mp4', 5, 1)],
- 'You, to camera: the question': [('film', 'lapgolden.mp4', 19.8, 1)],
+ 'You, to camera: the challenge': [],
  'Trick one: a low eye': [('camera', 'cmp-height.mp4', 0.3, 1)], 'Trick two: a very wide lens': [('camera', 'cmp-lens.mp4', 0.3, 1)],
  'Trick three: blur that grows with speed': [('camera', 'cmp-blur.mp4', 0.3, 1)], 'Trick four: the things that never move': [('camera', 'locked.mp4', 0.3, 1), ('film', 'tunfast.mp4', 0.15, 0.8)],
  'Hook: Lights out': [('top', T, 0, 1)], '"That isn\'t footage"': [('film', 'fx.mp4', 3.5, 1)], 'Title card': [('film', 'lapgolden.mp4', 30, 1)], '8am: this video': [('film', 'laphud.mp4', 30, 1)],
@@ -30,10 +32,10 @@ SHOTS = {
  'So I raced with my bare hands': [('stills', 'helmet-live.png', 0, 1), ('film', 'gridrev.mp4', 1, 1.4)], 'And it drives': [('film', 'lapgolden.mp4', 60, 1)],
  'But then it breaks': [('film', 'newcorners.mp4', 4, 1)], 'So Claude built a black box': [('stills', 'diagnostics.png', 0, 1)], 'But then my brother tried it': [('stills', 'helmet-live.png', 0, 1)],
  'So your phone is the wheel': [('stills', 'start.png', 0, 1)], 'And the last hours: final notes': [('top', 'golden-lap-trailer-smudge.mp4', 2, 1), ('raw', 'nose-before.png', 0, 0.7), ('film', 'swoop.mp4', 4.6, 1)],
- 'The clock runs out': [('film', 'lapgolden.mp4', 74, 1)], 'Payoff: back to the tape': [('film', 'fx.mp4', 3.5, 1), ('top', T, 17.7, 1.2)],
+ 'The clock runs out': [('film', 'lapgolden.mp4', 74, 1)], 'Payoff: back to the tape': [('stills', 'finish-board.png', 0, 0.8), ('top', T, 17.7, 1.2)],
 }
 FIXED = {'Hook: Lights out': 17.7, 'Title card': 6.5}                     # the trailer runs its own length; the title card is short
-TOSHOOT = {'You, to camera: the question': 'You to camera with the main hook, as in the Golden Hour film', '8am: this video': 'You on camera, the original YouTube Short beside you, pointing at it', 'But then it breaks': 'The steering dying mid-lap: COASTING, the car runs on into the barrier',
+TOSHOOT = {'Playing it': 'You side-on at the projector with the phone wheel, then your daughters, same angle; cut against their gameplay', 'One web page: how three.js works': 'index.html scrolling in an editor; circle the one three.js line at the top. Plus the four-blocks graphic', 'You, to camera: the challenge': 'Just you, to camera: the challenge. Point at the screen on \'it\'s incredible\'', '8am: this video': 'You on camera, the original YouTube Short beside you, pointing at it', 'But then it breaks': 'The steering dying mid-lap: COASTING, the car runs on into the barrier',
            'But then my brother tried it': 'Your brother at the laptop, hands up, crashing. Or you telling it to camera', 'So your phone is the wheel': 'Scanning the code; the phone becomes the wheel; driving on the projector'}
 VOICE, RATE = 'Daniel', 182
 def clean(vo): return re.sub(r'\s+', ' ', re.sub(r'\([^)]*\)', ' ', vo)).strip()

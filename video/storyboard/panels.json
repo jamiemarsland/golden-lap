@@ -2,14 +2,15 @@
  {
   "t": "0:00",
   "d": 22,
-  "clock": "SAT 08:00",
+  "clock": null,
   "k": "hook",
-  "title": "You, to camera: the question",
+  "title": "You, to camera: the challenge",
   "im": "helmet-live",
   "fact": "CAN I BUILD A WORLD-CLASS F1 GAME IN ONE DAY?",
-  "screen": "TO SHOOT: you to camera, as in the Golden Hour film, game footage cut in on the key words. The question goes up big in red marker, thumbnail style.",
-  "vo": "It's eight o'clock on a Saturday morning. Can I build a world-class Formula One game, in one day, using Claude? No game engine. No code. Just me, saying what looks wrong, and Claude building it. Twenty-four hours, starting now. And at the end, I'll give you the link, so you can race me.",
-  "snd": "Room tone, then a beep that cues the trailer."
+  "screen": "TO SHOOT: just you, to camera, as in the Golden Hour film. No game footage until the last line. On \"it's incredible\" you point at the screen, and it cuts straight to the trailer.",
+  "vo": "This weekend, I set myself a challenge. Can I build a world-class Formula One game, in one day, using Claude? No code. No game engine. I'm the art director. Claude is the coder. Eight o'clock Saturday morning, the clock starts. Stay to the end and you can race it yourself. And honestly? It's incredible.",
+  "snd": "Room tone only. Hard cut to the trailer's first beep on the point.",
+  "loop": "open1"
  },
  {
   "t": "0:22",
@@ -18,27 +19,14 @@
   "k": "hook",
   "title": "Hook: Lights out",
   "im": "hook1",
-  "screen": "The coming-soon trailer, end card removed. Five lights, three beeps, launch, six cuts flat out: swoop, rain coming up the hill, tunnel, golden hour, dusk, banking. HUD in every shot.",
-  "vo": "Nothing. Engine only.",
-  "snd": "Beeps, then the engine at full volume. No music.",
-  "tag": "FLASH FORWARD \u00b7 SUNDAY 07:52 \u00b7 THE FINISHED GAME"
+  "screen": "The coming-soon trailer, end card removed, straight off your point. No voiceover. Five lights, three beeps, launch, six cuts flat out.",
+  "vo": "(none)",
+  "snd": "Beeps, then the engine at full volume. No music."
  },
  {
   "t": "0:42",
-  "d": 18,
-  "clock": "SAT 08:00",
-  "k": "loop",
-  "loop": "open1",
-  "title": "\"That isn't footage\"",
-  "im": "fxoff",
-  "screen": "Freeze on a tape frame. The filter drops away to the flat world underneath, then snaps back. A 24-hour clock appears in the corner and starts counting down.",
-  "vo": "That's the finished game. And that isn't onboard footage. There's no car. No track. No camera. Claude typed it. I just kept saying what looked wrong. But at eight o'clock this morning, none of it existed.",
-  "snd": "Engine cuts dead on \"I typed it\"."
- },
- {
-  "t": "1:00",
   "d": 8,
-  "clock": "SAT 08:00",
+  "clock": null,
   "k": "story",
   "title": "Title card",
   "im": null,
@@ -48,9 +36,9 @@
   "snd": "Music starts here, as in the Golden Hour film."
  },
  {
-  "t": "1:08",
+  "t": "0:50",
   "d": 40,
-  "clock": "SAT 08:02",
+  "clock": "SAT 08:00",
   "k": "story",
   "title": "8am: this video",
   "im": "start",
@@ -59,11 +47,11 @@
   ],
   "note": "do you think we could make a browser based racing sim that looked like this?",
   "screen": "James on camera, the original YouTube Short playing on a screen beside him. He points at it as he talks: the helmet, the front tyre, the hands. Keep the Short brief and credit it on screen; it is someone else's footage. Then a cut to the chat with the one line typed. Caption: TUE 24 NOV \u00b7 17:05. The clock starts. TO SHOOT.",
-  "vo": "Two minutes past eight. It started with this. Old Formula One onboard footage. Look where the camera is, on the driver's shoulder. The helmet. That front tyre. Two hands sawing at the wheel. And the picture, soft and washed out, like a tape that's been played too many times. So I asked Claude one question: could we make a racing game in a browser that looks like this? Not in a game engine. One web page. And from then on, we had a deal. I'm the art director. Claude is the coder. I never write a line. My job is taste: look at it, and say what's wrong. Its job is to build it. Then we test it, and go again.",
+  "vo": "Eight o'clock, Saturday morning. Twenty-four hours. It started with this. Old Formula One onboard footage. Look where the camera is, on the driver's shoulder. The helmet. That front tyre. Two hands sawing at the wheel. And the picture, soft and washed out, like a tape that's been played too many times. So I asked Claude one question: could we make a racing game in a browser that looks like this? Not in a game engine. One web page. And from then on, we had a deal. I'm the art director. Claude is the coder. I never write a line. My job is taste: look at it, and say what's wrong. Its job is to build it. Then we test it, and go again.",
   "snd": "Music under; engine bed low."
  },
  {
-  "t": "1:48",
+  "t": "1:30",
   "d": 24,
   "clock": "SAT 08:05",
   "k": "box",
@@ -79,7 +67,7 @@
   "snd": "Engine drops away under the freeze."
  },
  {
-  "t": "2:12",
+  "t": "1:54",
   "d": 24,
   "clock": "SAT 08:10",
   "k": "box",
@@ -92,7 +80,7 @@
   "snd": "Both sides play with engine sound."
  },
  {
-  "t": "2:36",
+  "t": "2:18",
   "d": 24,
   "clock": "SAT 08:15",
   "k": "box",
@@ -105,7 +93,7 @@
   "snd": "Tunnel echo on both."
  },
  {
-  "t": "3:00",
+  "t": "2:42",
   "d": 22,
   "clock": "SAT 08:20",
   "k": "box",
@@ -118,7 +106,7 @@
   "snd": "Engine at full volume."
  },
  {
-  "t": "3:22",
+  "t": "3:04",
   "d": 22,
   "clock": "SAT 08:25",
   "k": "box",
@@ -131,9 +119,9 @@
   "snd": "Tunnel lights ticking, in time with the engine."
  },
  {
-  "t": "3:44",
+  "t": "3:26",
   "d": 7,
-  "clock": "SAT 08:35",
+  "clock": "SAT 08:33",
   "k": "story",
   "title": "Part one: art direction",
   "im": "wire",
@@ -145,7 +133,20 @@
   "snd": "A single low beep, like the start lights."
  },
  {
-  "t": "3:51",
+  "t": "3:33",
+  "d": 34,
+  "clock": "SAT 08:35",
+  "k": "box",
+  "box": "3D",
+  "title": "One web page: how three.js works",
+  "im": "wire",
+  "fact": "SCENE + CAMERA + MESHES + RENDERER \u00b7 60 TIMES A SECOND",
+  "screen": "TO MAKE: the four building blocks of three.js, drawn one at a time over the wire world: a SCENE (an empty box), a CAMERA (the onboard camera, its view cone), a MESH (the one tree: its wire shape is the GEOMETRY, then it gets its MATERIAL, raw/tricks/tree-ball), and the RENDERER (frames ticking at 60 a second). Then the car flying apart into its meshes (raw/tricks/car-apart-wire). TO SHOOT: index.html scrolling in an editor, with the single script line at the top circled in red: three.js r128, one line.",
+  "vo": "Eight thirty-five. So how do you build a world inside a web page? Claude used three.js, the most popular way to draw 3D in a browser. It's one line at the top of one file. And then everything is just four things. A scene, which is an empty world. A camera, which is where you look from. Meshes: every object is a shape, called a geometry, wearing a material, which is its paint. And a renderer, which draws what the camera sees, sixty times a second. That's it. The trees, the track, the car. Shapes and paint. This game draws two scenes every frame, the world, and the cockpit on top, then runs the whole picture through the tape. The entire game is one file. Two thousand, two hundred lines.",
+  "snd": "A soft tick on each building block; engine low."
+ },
+ {
+  "t": "4:07",
   "d": 35,
   "clock": "SAT 08:40",
   "k": "box",
@@ -162,7 +163,7 @@
   "mile": "LOOK"
  },
  {
-  "t": "4:26",
+  "t": "4:42",
   "d": 8,
   "clock": "SAT 08:50",
   "k": "action",
@@ -173,7 +174,7 @@
   "snd": "Engine at full volume, tunnel echo."
  },
  {
-  "t": "4:34",
+  "t": "4:50",
   "d": 22,
   "clock": "SAT 09:10",
   "k": "story",
@@ -185,7 +186,7 @@
   "snd": "Music, engine low."
  },
  {
-  "t": "4:56",
+  "t": "5:12",
   "d": 30,
   "clock": "SAT 09:30",
   "k": "box",
@@ -202,7 +203,7 @@
   "mile": "TRACK"
  },
  {
-  "t": "5:26",
+  "t": "5:42",
   "d": 28,
   "clock": "SAT 10:00",
   "k": "box",
@@ -214,7 +215,7 @@
   "snd": "A tick on each trick; engine up between."
  },
  {
-  "t": "5:54",
+  "t": "6:10",
   "d": 30,
   "clock": "SAT 11:30",
   "k": "box",
@@ -231,7 +232,7 @@
   "mile": "SOUND"
  },
  {
-  "t": "6:24",
+  "t": "6:40",
   "d": 7,
   "clock": "SAT 12:55",
   "k": "story",
@@ -245,7 +246,7 @@
   "snd": "A single low beep, like the start lights."
  },
  {
-  "t": "6:31",
+  "t": "6:47",
   "d": 24,
   "clock": "SAT 13:00",
   "k": "loop",
@@ -256,12 +257,12 @@
   "dec": [
    7
   ],
-  "screen": "The clock flashes red at 12:00:00. Over a twitchy keyboard lap: the first time on the board, 1:44.066. Four attempts at the steering, struck out one by one in red marker.",
+  "screen": "The clock flashes red: SAT 13:00, 19 hours left. Over a twitchy keyboard lap: the first time on the board, 1:44.066. Four attempts at the steering, struck out one by one in red marker.",
   "vo": "One o'clock. Nineteen hours left. It looks incredible. It sounds incredible. But nobody can drive it. On a keyboard the car twitches like it's scared of the road. Four goes at fixing the steering, and it still feels wrong. A racing game you can't drive is a screensaver. My notes had made it beautiful. They couldn't make it drivable.",
   "snd": "Music drops to a ticking pulse that stays until loop 2 closes."
  },
  {
-  "t": "6:55",
+  "t": "7:11",
   "d": 25,
   "clock": "SAT 14:00",
   "k": "box",
@@ -278,7 +279,7 @@
   "snd": "Ticking under; engine revving on the grid with the hands."
  },
  {
-  "t": "7:20",
+  "t": "7:36",
   "d": 16,
   "clock": "SAT 17:45",
   "k": "action",
@@ -291,7 +292,7 @@
   "mile": "DRIVABLE"
  },
  {
-  "t": "7:36",
+  "t": "7:52",
   "d": 26,
   "clock": "SAT 19:30",
   "k": "story",
@@ -309,7 +310,7 @@
   "snd": "Engine stuttering and crashing; ticking loud."
  },
  {
-  "t": "8:02",
+  "t": "8:18",
   "d": 12,
   "clock": "SAT 23:10",
   "k": "loop",
@@ -317,12 +318,12 @@
   "beat": "But",
   "title": "But then it breaks",
   "im": "grid",
-  "screen": "Clock at 05:00:00, red. Mid-lap the wheel goes level, the label reads COASTING, the car runs on without the driver and slides off into the barrier.",
+  "screen": "The clock goes red: SAT 23:10, 9 hours left. Mid-lap the wheel goes level, the label reads COASTING, the car runs on without the driver and slides off into the barrier.",
   "vo": "Ten past eleven at night. Nine hours left. But then the steering started dying. Every few laps, the car just carried on without me.",
   "snd": "Engine, then a dull thud. Silence."
  },
  {
-  "t": "8:14",
+  "t": "8:30",
   "d": 28,
   "clock": "SUN 00:30",
   "k": "box",
@@ -336,7 +337,7 @@
   "snd": "Ticking returns."
  },
  {
-  "t": "8:42",
+  "t": "8:58",
   "d": 24,
   "clock": "SUN 03:00",
   "k": "loop",
@@ -354,7 +355,7 @@
   "mile": "PHONE"
  },
  {
-  "t": "9:06",
+  "t": "9:22",
   "d": 7,
   "clock": "SUN 03:55",
   "k": "story",
@@ -368,7 +369,7 @@
   "snd": "A single low beep, like the start lights."
  },
  {
-  "t": "9:13",
+  "t": "9:29",
   "d": 20,
   "clock": "SUN 04:00",
   "k": "story",
@@ -384,7 +385,7 @@
   "mile": "ONLINE"
  },
  {
-  "t": "9:33",
+  "t": "9:49",
   "d": 34,
   "clock": "SUN 05:00",
   "k": "story",
@@ -407,7 +408,7 @@
   "mile": "WEATHER"
  },
  {
-  "t": "10:07",
+  "t": "10:23",
   "d": 26,
   "clock": "SUN 06:00",
   "k": "story",
@@ -428,7 +429,7 @@
   "mile": "DAILY"
  },
  {
-  "t": "10:33",
+  "t": "10:49",
   "d": 26,
   "clock": "SUN 07:00",
   "k": "action",
@@ -443,31 +444,42 @@
    "on eau rouge the front left tyre kinda looks like its floating in mid air",
    "we cant really read it, so im minded to remove it"
   ],
-  "screen": "The clock spins down from 00:50:00, red. Three last note cards over full-speed footage, each answered: lens smudges in the game; the front tyre pinned to the road at Eau Rouge (before and after); the Spacefast banner going by as a blur, then gone.",
+  "screen": "The clock runs on from SUN 07:00, red, the time left ticking under it. Three last note cards over full-speed footage, each answered: lens smudges in the game; the front tyre pinned to the road at Eau Rouge (before and after); the Spacefast banner going by as a blur, then gone.",
   "vo": "Seven o'clock. One hour left. And the notes kept coming. Those smudges on the lens in the trailer? Put them in the game. At Eau Rouge, the front tyre looks like it's floating. Pin it to the road. And a sponsor banner, which I cut, because at two hundred and eighty, nobody can read it.",
   "snd": "Engine and music together, the loudest moment, with the ticking on top."
  },
  {
-  "t": "10:59",
+  "t": "11:15",
   "d": 24,
   "clock": "SUN 08:00",
   "k": "loop",
   "loop": "close1",
   "title": "The clock runs out",
   "im": "raintun",
-  "screen": "The clock hits 00:00:00 and freezes. Over action, ticked off: one day of work \u00b7 online \u00b7 world leaderboard \u00b7 steer with your phone, or your hands \u00b7 rain \u00b7 challenge a friend. Small caption: 24 hours of work, over a few evenings.",
+  "screen": "The clock hits SUN 08:00, TIME'S UP, and freezes. Over action, ticked off: one day of work \u00b7 online \u00b7 world leaderboard \u00b7 steer with your phone, or your hands \u00b7 rain \u00b7 challenge a friend. Small caption: 24 hours of work, over a few evenings.",
   "vo": "Eight o'clock, Sunday morning. Time's up. Twenty-four hours. A Formula One game that looks like old tape, that you drive with your phone, or your bare hands, online, with a leaderboard for the whole world. Is it pro? I'll let you judge that.",
   "snd": "Music resolves; a beat of silence after \"judge that\".",
   "mile": "FINISHED"
  },
  {
-  "t": "11:23",
+  "t": "11:39",
+  "d": 30,
+  "clock": null,
+  "k": "action",
+  "title": "Playing it",
+  "im": "golden",
+  "screen": "TO SHOOT: you, shot from the side at the projector, phone in hand as the wheel, cut against the actual gameplay on screen (the same lap, recorded). Then your daughters, same camera angle and framing, one after the other, cut against their laps. Let their reactions run: the launch, the swoop, a crash, a laugh. Their times go up on the board at the end.",
+  "vo": "(none)",
+  "snd": "Engine at full volume, the room's real sound under it: laughing, shouting, the phone buzzing."
+ },
+ {
+  "t": "12:09",
   "d": 25,
-  "clock": "SUN 08:00",
+  "clock": null,
   "k": "hook",
   "title": "Payoff: back to the tape",
   "im": "endcard",
-  "screen": "The opening frame again. Filter off, then on. End card from the trailer, with the Claude and Spacefast logos and the address.",
+  "screen": "Over the last of the playing footage: your daughters' times on the board beside yours. Then the end card from the trailer, with the Claude and Spacefast logos and the address.",
   "vo": "None of it needed me to write code. My job was taste. Claude's was code. It needed an eye, the patience to keep saying not quite, and a brother willing to crash a lot. The link's below. My time's on the board. Come and beat it.",
   "snd": "Engine fades into the distance."
  }
