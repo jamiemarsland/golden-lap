@@ -100,7 +100,7 @@ for n, p in enumerate(P, 1):
         for k, s in enumerate(sents):
             sd = vlen * len(s) / tot
             overlays.append(f'      <div id="c{n}_{k}" class="clip cap" data-start="{c0:.2f}" data-duration="{sd:.2f}" data-track-index="4"><span>{e(s)}</span></div>'); c0 += sd
-    if p['title'] not in ('Hook: Lights out', 'Title card') and not p.get('act'):
+    if p['title'] not in ('Hook: Lights out', 'Title card') and not p.get('act') and not any('demos-' in s[1] for s in SHOTS[p['title']]):      # the explainers carry their own titles
         tag = {'box': f'INSIDE THE BLACK BOX · {p.get("box", "")}', 'action': 'ACTION', 'loop': 'LOOP', 'hook': 'HOOK', 'story': 'STORY'}[p['k']]
         overlays.append(f'      <div id="lb{n}" class="clip label k-{p["k"]}" data-start="{t:.2f}" data-duration="{dur:.2f}" data-track-index="2"><b>{n:02d}</b> {e(p["title"])}<i>{tag}</i></div>')
     if p.get('clock'):
