@@ -176,6 +176,19 @@ P.append(dict(t='0', d=34, clock=None, k='story', title='So I asked for a paper,
   screen='The real papers, scrolling (raw/papers): "What would make Golden Lap better", nine ideas with mockups drawn in the game\'s colours and a build order. Each mockup dissolves into the feature as it was built: the ghost, the daily lap, challenge links, the phone wheel. Then the second paper, "A start screen that says pick up your phone", dissolving into today\'s scan screen.',
   vo='And when I ran out of ideas, I did what I\'d do with a design team. I asked for a paper. What else could we do? Write it up, with mockups. Ten minutes later: nine ideas, every one drawn in the game\'s colours, and an order to build them in. A ghost of your best lap. A lap that changes every day. Challenge links, to send to a friend. Your phone as the wheel. I read it, said love it, let\'s go, and it built them, one by one. Later, a second paper: redesign the start screen, so everyone picks up their phone. That\'s the collaboration. I don\'t write code. I ask for options, and I choose.',
   snd='Page turns; engine low under it.'))
+# ---- the camera tricks as one-shot demonstrations: same car, same speed, one setting slides, then snaps back ----
+_t = P[_find('Trick one: a low eye')]
+_t.update(gauge=['CAMERA HEIGHT', 0.95, 1.70, ' M', 2], im='height',
+  screen='One continuous shot, full screen (raw/camera/morph-height): our view at speed; from 3 s the camera rises to head height, 1.70 m, as the car keeps going; it holds; then it drops back to 0.95 m. A gauge on screen shows the height moving, with SAME CAR · SAME SPEED pinned under it. After it, the side-by-side as a two-second recap.',
+  vo='Trick one. The camera is low. Same car, same speed. Now watch, as I lift the camera to head height in a normal car. The speed just drains away. How fast the road seems to rush at you depends on your speed, divided by how high your eyes are. Drop it back to ninety-five centimetres, single-seater height, and it\'s terrifying again.')
+_t = P[_find('Trick two: a very wide lens')]
+_t.update(gauge=['LENS', 92, 60, '°', 0],
+  screen='One continuous shot in the tunnel (raw/camera/morph-lens): our 92° lens; from 3 s it narrows to 60°, what most games use; it holds; then it snaps back. Gauge shows the lens angle, SAME CAR · SAME SPEED pinned. Then the side-by-side as a recap.',
+  vo='Trick two. The lens. Same car, same speed, through the tunnel. Now I narrow it, to what most games use. The walls calm right down. A wide lens stretches the edges of the picture, and the edges of your eyes are what feel speed. Ours is about a hundred and twenty degrees across. Like a GoPro.')
+_t = P[_find('Trick three: blur that grows with speed')]
+_t.update(gauge=['MOTION BLUR', 100, 0, '%', 0],
+  screen='One continuous shot at speed (raw/camera/morph-blur): our blur; from 3 s it fades out to nothing; it holds; then it comes back. Gauge shows the blur, SAME CAR · SAME SPEED pinned. Then the side-by-side as a recap.',
+  vo='Trick three. The blur. Same car, same speed. Now I take the blur away, and it\'s a video game again. Ours streaks out from the point you\'re heading for, and it grows with speed. Gentle in town. Heavy, flat out. Bring it back, and you\'re in the car.')
 ORDER = ['You, to camera: the question', 'Hook: Lights out', '"That isn\'t footage"', 'Title card',
  '8am: this video', 'Why is it so watchable?', 'Trick one: a low eye', 'Trick two: a very wide lens', 'Trick three: blur that grows with speed', 'Trick four: the things that never move',
  'Part one: art direction', 'One web page: how three.js works', "Underneath, it's wire", 'Action break: the tunnel', 'Looking: not quite', 'Sixty dots make a circuit', 'The box of tricks', 'The sound is the speed',
@@ -244,6 +257,7 @@ for p in P: p['t'] = f'{_t // 60}:{_t % 60:02d}'; _t += p['d']
 KIND = {'hook': 'Hook', 'story': 'Story', 'box': 'Inside the black box', 'action': 'Action', 'loop': 'Loop'}
 LOOP = {'open1': 'Opens loop 1', 'close1': 'Closes loop 1', 'open2': 'Opens loop 2', 'close2': 'Closes loop 2', 'open3': 'Opens loop 3', 'close3': 'Closes loop 3'}
 def secs(t): m, s = t.split(':'); return int(m) * 60 + int(s)
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'final.py')).read())      # the rewritten script, 29 Nov
 _t = 0
 for p in P: p['t'] = f'{_t // 60}:{_t % 60:02d}'; _t += p['d']
 LI = {p['loop']: i for i, p in enumerate(P) if p.get('loop')}

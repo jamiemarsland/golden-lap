@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Sixty dots make a circuit</title>
+<!-- Explainer for the film: the real lap, built from its 60 real control points, the way the game builds it. Deterministic: render(t) draws second t. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@500;700&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; } html, body { width: 1920px; height: 1080px; overflow: hidden; background: #2b3a24; }
+  canvas { position: absolute; inset: 0; }
+  #cap { position: absolute; left: 90px; top: 64px; font: 400 58px 'Archivo Black', sans-serif; color: #f3e6c8; transform: skewX(-6deg); text-shadow: 4px 4px 0 #1c110b; }
+  #cap small { display: block; font: 700 24px 'JetBrains Mono', monospace; letter-spacing: .18em; color: #f0b53a; transform: skewX(6deg); margin-bottom: 8px; }
+  #num { position: absolute; right: 90px; top: 70px; font: 700 54px 'JetBrains Mono', monospace; color: #f3e6c8; text-align: right; background: rgba(20,13,9,.75); padding: 10px 22px; border-radius: 8px; }
+  #num small { display: block; font-size: 20px; letter-spacing: .16em; color: #f0b53a; }
+</style></head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<div id="cap"><small>HOW THE TRACK IS MADE</small><span id="capt"></span></div>
+<div id="num"><small id="numl"></small><span id="numv"></span></div>
+<script>
+// The game's own 60 control points: x, height, z, in metres before the 0.6 plan scale (copied from index.html, CTRL)
+const CTRL = [[0,19,160],[0,22,0],[0,21,-200],[0,14,-330],[0,6,-410],[-6,8,-484],[-2,17,-562],[-13,28,-650],[-40,37,-760],[-70,42,-1000],[-6,42,-1156],[150,40,-1220],[306,37,-1156],[370,35,-1000],[400,34,-830],[416,34,-680],[384,32,-540],[416,30,-400],[384,28,-260],[404,25,-150],[452,21,-62],[545,17,-12],[650,13,-8],[742,9,38],[792,7,130],[800,5,225],[808,5,280],[800,5,335],[785,5,405],[735,5,446],[660,5,456],[560,7,452],[470,10,455],[400,10,466],[336,10,506],[288,9,567],[278,8,646],[308,6,718],[361,6,803],[409,6,902],[467,7,984],[502,7,1062],[538,8,1116],[559,7,1167],[566,6,1221],[559,7,1275],[538,8,1326],[504,10,1369],[461,11,1403],[410,11,1424],[356,11,1431],[250,11,1431],[130,11,1431],[80,11,1421],[38,11,1393],[10,11,1351],[0,11,1301],[30,11,950],[0,12,560],[0,13,320]];
+const GAME_N = 1345, GAME_LEN = 4035, SC = 0.6, curve = new THREE.CatmullRomCurve3(CTRL.map(p => new THREE.Vector3(p[0] * SC, 0, p[2] * SC)), true, 'centripetal');
+curve.arcLengthDivisions = 4000; const LEN = curve.getLength(), N = Math.round(LEN / 3), PTS = curve.getSpacedPoints(N).slice(0, N);
+const TAN = PTS.map((p, i) => { const a = PTS[(i + N - 1) % N], b = PTS[(i + 1) % N]; return new THREE.Vector3(b.x - a.x, 0, b.z - a.z).normalize(); });
+const K = TAN.map((t, i) => { const a = TAN[(i + N - 2) % N], b = TAN[(i + 2) % N]; return Math.abs(a.x * b.z - a.z * b.x) / 12; });
+const kerb = K.map((k, i) => { for (let d = -8; d <= 8; d++) if (K[(i + d + N) % N] > 0.004) return true; return false; });
+// fit the lap on screen, turned on its side: track z runs left to right
+const xs = PTS.map(p => p.z), ys = PTS.map(p => p.x), minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+const S = Math.min(1640 / (maxX - minX), 700 / (maxY - minY)), OX = 960 - (minX + maxX) / 2 * S, OY = 620 + (minY + maxY) / 2 * S;
+const P2 = (x, z) => [OX + z * S, OY - x * S];
+const nearest = (x, z) => { x *= SC; z *= SC; let b = 1e18, bi = 0; PTS.forEach((p, i) => { const d = (p.x - x) ** 2 + (p.z - z) ** 2; if (d < b) { b = d; bi = i; } }); return bi; };
+const LABELS = [[nearest(0, -330), "SPA'S SWOOP"], [nearest(-6, -1156) + 40, "MONZA'S LONG RIGHT"], [nearest(440, -80) + 30, "MONACO'S TUNNEL"]];
+const STEPS = [[0, 'Sixty dots.'], [7, 'One smooth curve through every dot.'], [11.5, 'Chopped into slices every three metres.'], [16, 'Six metres of tarmac each side.'], [20, 'The best corners in the world.'], [25, 'Four kilometres of road, from sixty dots.']];
+const g = document.getElementById('c').getContext('2d'), ss = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+const path = (from, to, off) => { g.beginPath(); for (let i = from; i <= to; i++) { const p = PTS[i % N], t = TAN[i % N], [x, y] = P2(p.x + (-t.z) * off, p.z + t.x * off); i === from ? g.moveTo(x, y) : g.lineTo(x, y); } };
+window.render = t => {
+  g.fillStyle = '#2b3a24'; g.fillRect(0, 0, 1920, 1080);
+  let s = 0; STEPS.forEach((st, i) => { if (t >= st[0]) s = i; });
+  document.getElementById('capt').textContent = STEPS[s][1];
+  const dotsN = Math.min(60, Math.floor(60 * ss((t - 0.8) / 5.5) + (t > 6.3 ? 60 : 0)));
+  const curveK = ss((t - 7) / 3.5), sliceK = ss((t - 11.5) / 3.5), roadK = ss((t - 16) / 2.5), kerbK = ss((t - 17.5) / 1.5);
+  // tarmac and kerbs
+  if (roadK > 0) { g.lineJoin = 'round'; g.lineCap = 'round';
+    g.strokeStyle = '#8e8f8a'; g.lineWidth = 12 * S * roadK + 4; path(0, N, 0); g.closePath(); g.stroke();
+    if (kerbK > 0) { g.lineWidth = 3.2; for (let i = 0; i < N; i++) if (kerb[i]) for (const side of [-1, 1]) { const p = PTS[i], q = PTS[(i + 1) % N], tn = TAN[i], o = side * 6.4;
+      const [x1, y1] = P2(p.x - tn.z * o, p.z + tn.x * o), [x2, y2] = P2(q.x - tn.z * o, q.z + tn.x * o); g.strokeStyle = (i >> 1) % 2 ? `rgba(224,65,42,${kerbK})` : `rgba(243,230,200,${kerbK})`; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); } } }
+  // the curve
+  if (curveK > 0) { g.strokeStyle = roadK > 0.5 ? 'rgba(240,181,58,.55)' : '#f0b53a'; g.lineWidth = 4; g.lineCap = 'round'; path(0, Math.floor(N * curveK), 0); g.stroke(); }
+  // slices, every 3 m
+  const sl = Math.floor(N * sliceK); if (sl > 0 && roadK < 1) { g.strokeStyle = `rgba(243,230,200,${0.9 * (1 - roadK)})`; g.lineWidth = 1.4;
+    for (let i = 0; i < sl; i++) { const p = PTS[i], tn = TAN[i], [x1, y1] = P2(p.x - tn.z * 7, p.z + tn.x * 7), [x2, y2] = P2(p.x + tn.z * 7, p.z - tn.x * 7); g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); } }
+  // the dots
+  for (let i = 0; i < dotsN; i++) { const c = CTRL[i], [x, y] = P2(c[0] * SC, c[2] * SC), pop = Math.min(1, (t - 0.8 - i * 5.5 / 60) * 6);
+    g.fillStyle = '#e2562b'; g.strokeStyle = '#1c110b'; g.lineWidth = 3; g.beginPath(); g.arc(x, y, 9 * (t > 6.3 ? 1 : Math.max(0.3, pop)) * (roadK > 0 ? 1 - 0.6 * roadK : 1), 0, 7); g.fill(); g.stroke(); }
+  // corner names
+  if (t >= 20) LABELS.forEach(([i, name], k) => { const a = ss((t - 20 - k * 0.9) / 0.5); if (!a) return; const p = PTS[i % N], [x, y] = P2(p.x, p.z);
+    g.globalAlpha = a; g.fillStyle = '#f0b53a'; g.beginPath(); g.arc(x, y, 12, 0, 7); g.fill(); g.font = "400 34px 'Archivo Black', sans-serif"; const w = g.measureText(name).width, ly = y + (y > 620 ? 70 : -60);
+    const lx = Math.max(w / 2 + 50, Math.min(1870 - w / 2, x)); g.fillStyle = 'rgba(20,13,9,.85)'; g.fillRect(lx - w / 2 - 16, ly - 34, w + 32, 50); g.fillStyle = '#f3e6c8'; g.textAlign = 'center'; g.fillText(name, lx, ly + 4); g.textAlign = 'left'; g.globalAlpha = 1; });
+  // the counter
+  const nl = document.getElementById('numl'), nv = document.getElementById('numv');
+  if (t < 7) { nl.textContent = 'DOTS'; nv.textContent = dotsN + ' / 60'; }
+  else if (t < 11.5) { nl.textContent = 'CURVE'; nv.textContent = Math.round(GAME_LEN * curveK).toLocaleString('en-GB') + ' m'; }
+  else if (t < 16) { nl.textContent = 'SLICES'; nv.textContent = Math.round(GAME_N * sliceK).toLocaleString('en-GB') + ' / ' + GAME_N.toLocaleString('en-GB'); }
+  else { nl.textContent = 'ROAD'; nv.textContent = GAME_LEN.toLocaleString('en-GB') + ' m'; }
+};
+window.render(0);
+</script></body></html>

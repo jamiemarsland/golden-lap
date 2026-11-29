@@ -5,29 +5,39 @@ shots still to film show a TO SHOOT slate. Run from video/:  python3 build_anima
 import json, os, re, subprocess, html
 ROOT = os.path.dirname(os.path.abspath(__file__)); A = os.path.join(ROOT, 'animatic', 'assets')
 P = json.load(open(os.path.join(ROOT, 'storyboard', 'panels.json')))
-SRC = {'film': 'film/assets/clips', 'tricks': 'raw/tricks', 'camera': 'raw/camera', 'stills': 'film/assets/stills', 'raw': 'raw', 'top': '..', 'papers': 'raw/papers'}
+SRC = {'film': 'film/assets/clips', 'tricks': 'raw/tricks', 'camera': 'raw/camera', 'stills': 'film/assets/stills', 'raw': 'raw', 'top': '..', 'papers': 'raw/papers', 'early': 'raw/early'}
 def asset(where, name):      # hard-link a source file into the project once
     dst = os.path.join(A, name)
     if not os.path.exists(dst): os.link(os.path.join(ROOT, SRC[where], name), dst)
     return 'assets/' + name
 def has_audio(path): return bool(subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=codec_type', '-of', 'csv=p=0', path]).strip())      # screen recordings have no sound track
+GRADES = {'bw': 'hue=s=0,eq=contrast=1.08', 'half': 'hue=s=0.4', 'mid': 'hue=s=0.72'}
+def graded(where, f, g):      # black and white at the start of the build; the colour comes in as the game comes together
+    if not g: return asset(where, f)
+    stem, ext = os.path.splitext(f); name = f'{stem}-{g}{ext}'; dst = os.path.join(A, name)
+    if not os.path.exists(dst):
+        src = os.path.join(ROOT, SRC[where], f)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-vf', GRADES[g]] + (['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-g', '30', '-pix_fmt', 'yuv420p', '-c:a', 'copy'] if ext == '.mp4' else []) + [dst], check=True)
+    return 'assets/' + name
 def length(path): return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path]).strip())
 # footage per panel: (where, file, media start, weight). Images take no media start.
 T = 'golden-lap-trailer-soon.mp4'
 SHOTS = {
+ 'How a web page draws 3D': [('raw', 'demos-threejs.mp4', 0, 'abs', 33, {'grade': None}), ('tricks', 'car-apart-wire.mp4', 1, 1, {'grade': None})],
+ 'The first version: a toy': [('tricks', 'layers.mp4', 0.8, 0.8, {'grade': 'bw'}), ('early', 'v0.1-flat.mp4', 1, 1, {'grade': 'bw'}), ('early', 'v0.1.mp4', 1, 1.2, {'grade': 'half'})],
+ 'Action break: version two': [('early', 'v0.2.mp4', 2, 1)],
+ 'Looking: not quite': [('early', 'v0.1.mp4', 6, 1), ('early', 'v0.2.mp4', 6, 1), ('early', 'v0.3-crt.mp4', 4, 1)],
+ 'Sixty dots make a circuit': [('raw', 'demos-track.mp4', 0, 'abs', 28, {'grade': None}), ('tricks', 'climb-wire.mp4', 2, 1)],
+ 'Trick four: things that never move': [('camera', 'morph-still.mp4', 0, 'abs', 11), ('film', 'tunfast.mp4', 0.15, 0.6)],
  'So I asked for a paper, with mockups': [('papers', 'paper-next-steps-scroll.mp4', 0.5, 1.6), ('papers', 'paper-start-screen-top.png', 0, 0.6), ('stills', 'start-forecast.png', 0, 0.5)],
  'Playing it': [('film', 'lapgolden.mp4', 40, 1), ('stills', 'finish-board.png', 0, 0.4), ('film', 'laprain.mp4', 20, 1)],
- 'One web page: how three.js works': [('tricks', 'still-wire.png', 0, 0.6), ('tricks', 'tree-ball.mp4', 0.3, 1.2), ('tricks', 'car-apart-wire.mp4', 1, 1.2), ('tricks', 'climb-wire.mp4', 2, 0.8)],
  'Part one: art direction': [('tricks', 'layers.mp4', 9, 1)], 'Part two: game mechanics': [('film', 'laphud.mp4', 4, 1)], 'Part three: community': [('film', 'weather.mp4', 5, 1)],
  'You, to camera: the challenge': [],
- 'Trick one: a low eye': [('camera', 'cmp-height.mp4', 0.3, 1)], 'Trick two: a very wide lens': [('camera', 'cmp-lens.mp4', 0.3, 1)],
- 'Trick three: blur that grows with speed': [('camera', 'cmp-blur.mp4', 0.3, 1)], 'Trick four: the things that never move': [('camera', 'locked.mp4', 0.3, 1), ('film', 'tunfast.mp4', 0.15, 0.8)],
- 'Hook: Lights out': [('top', T, 0, 1)], '"That isn\'t footage"': [('film', 'fx.mp4', 3.5, 1)], 'Title card': [('film', 'lapgolden.mp4', 30, 1)], '8am: this video': [('film', 'laphud.mp4', 30, 1)],
- "Underneath, it's wire": [('tricks', 'layers.mp4', 0.8, 1)], 'Action break: the tunnel': [('film', 'tunfast.mp4', 0.15, 1)],
+ 'Trick one: a low eye': [('camera', 'morph-height.mp4', 0, 'abs', 11), ('camera', 'cmp-height.mp4', 0.3, 1)], 'Trick two: a very wide lens': [('camera', 'morph-lens.mp4', 0, 'abs', 11), ('camera', 'cmp-lens.mp4', 0.3, 1)],
+ 'Trick three: blur that grows with speed': [('camera', 'morph-blur.mp4', 0, 'abs', 11), ('camera', 'cmp-blur.mp4', 0.3, 1)],
+ 'Hook: Lights out': [('top', T, 0, 1)], '"That isn\'t footage"': [('film', 'fx.mp4', 3.5, 1)], 'Title card': [('film', 'lapgolden.mp4', 30, 1)], '8am: the footage': [('film', 'laphud.mp4', 30, 1)],
  'Why is it so watchable?': [('camera', 'golden-lines.png', 0, 0.8), ('camera', 'cmp-height.mp4', 0.3, 1.2), ('camera', 'cmp-lens.mp4', 0.3, 1.2), ('camera', 'cmp-blur.mp4', 0.3, 1.2)],
- 'Looking: not quite': [('film', 'lap.mp4', 10, 1), ('raw', 'nose-before.png', 0, 0.8), ('film', 'lap.mp4', 30, 0.6)],
- 'Sixty dots make a circuit': [('tricks', 'climb-wire.mp4', 0, 1), ('tricks', 'climb-tape.mp4', 1, 0.8)],
- 'The box of tricks': [('tricks', 'tree-ball.mp4', 0.5, 1), ('tricks', 'forest-grows.mp4', 1.5, 1), ('tricks', 'car-apart-wire.mp4', 1, 1), ('tricks', 'textures-sheet.png', 0, 0.8), ('tricks', 'puddle-compare.png', 0, 0.8)],
+ 'The box of tricks': [('tricks', 'tree-ball.mp4', 0.5, 1), ('tricks', 'forest-grows.mp4', 2, 1), ('tricks', 'car-apart-wire.mp4', 1, 1), ('tricks', 'textures-sheet.png', 0, 0.7)],
  'Online, with a leaderboard': [('film', 'laphud.mp4', 55, 1)], 'The sound is the speed': [('film', 'lapdusk.mp4', 58, 1)], 'Rain, by taste': [('film', 'swooprain.mp4', 4, 1), ('tricks', 'puddle-compare.png', 0, 0.8), ('film', 'raintunnel.mp4', 6, 1)],
  'A different sky every day': [('stills', 'start-forecast.png', 0, 1), ('film', 'weather.mp4', 0.5, 1), ('stills', 'finish-board.png', 0, 1)],
  'But nobody can drive it': [('film', 'laphud.mp4', 6, 1)],
@@ -37,7 +47,7 @@ SHOTS = {
  'The clock runs out': [('film', 'lapgolden.mp4', 74, 1)], 'Payoff: back to the tape': [('stills', 'finish-board.png', 0, 0.8), ('top', T, 17.7, 1.2)],
 }
 FIXED = {'Hook: Lights out': 17.7, 'Title card': 6.5}                     # the trailer runs its own length; the title card is short
-TOSHOOT = {'Playing it': 'You side-on at the projector with the phone wheel, then your daughters, same angle; cut against their gameplay', 'One web page: how three.js works': 'index.html scrolling in an editor; circle the one three.js line at the top. Plus the four-blocks graphic', 'You, to camera: the challenge': 'Just you, to camera: the challenge. Point at the screen on \'it\'s incredible\'', '8am: this video': 'You on camera, the original YouTube Short beside you, pointing at it', 'But then it breaks': 'The steering dying mid-lap: COASTING, the car runs on into the barrier',
+TOSHOOT = {'Playing it': 'You side-on at the projector with the phone wheel, then your daughters, same angle; cut against their gameplay', 'You, to camera: the challenge': 'Just you, to camera: the challenge. Point at the screen on \'it\'s incredible\'', '8am: the footage': 'You on camera, the original YouTube Short beside you, pointing at it', 'But then it breaks': 'The steering dying mid-lap: COASTING, the car runs on into the barrier',
            'But then my brother tried it': 'Your brother at the laptop, hands up, crashing. Or you telling it to camera', 'So your phone is the wheel': 'Scanning the code; the phone becomes the wheel; driving on the projector'}
 VOICE, RATE = 'Daniel', 182
 def clean(vo): return re.sub(r'\s+', ' ', re.sub(r'\([^)]*\)', ' ', vo)).strip()
@@ -57,10 +67,14 @@ for n, p in enumerate(P, 1):
             subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', aiff, '-ar', '48000', '-ac', '2', wav], check=True); os.remove(aiff)
         vlen = length(wav)
     dur = FIXED.get(p['title']) or round(max(p['d'] * 0.6, vlen + 1.4) if line else p['d'], 2)
+    _fx = sum(s[4] for s in SHOTS[p['title']] if s[3] == 'abs')
+    if _fx: dur = round(max(dur, _fx + 3), 2)      # a fixed-length demo always plays to its end, with a little after it
     # pictures: share the panel between its shots by weight; a clip shorter than its slot is played again from its start
-    shots = SHOTS[p['title']]; W = sum(s[3] for s in shots) or 1; at = t
-    for where, f, m0, w in shots:
-        slot = dur * w / W; src = asset(where, f)
+    shots = SHOTS[p['title']]; fixed = sum(s[4] for s in shots if s[3] == 'abs'); W = sum(s[3] for s in shots if s[3] != 'abs') or 1; at = t
+    for sh in shots:
+        where, f, m0, w = sh[:4]; opt = sh[-1] if isinstance(sh[-1], dict) else {}
+        slot = sh[4] if w == 'abs' else (dur - fixed) * w / W; src = graded(where, f, opt.get('grade', p.get('grade')) if 'grade' in opt else p.get('grade'))
+        if w == 'abs' and p.get('gauge'): gauge_at = at
         if f.endswith('.png'):
             vids.append(f'      <img id="i{vi}" class="clip still" src="{src}" data-start="{at:.2f}" data-duration="{slot:.2f}" data-track-index="0" alt="">'); vi += 1
         else:
@@ -93,7 +107,7 @@ for n, p in enumerate(P, 1):
         nxt = next((q['clock'] for q in P[n:] if q.get('clock')), p['clock'])
         overlays.append(f'      <div id="ck{n}" class="clip clock" data-start="{t:.2f}" data-duration="{dur:.2f}" data-track-index="3"><span id="ckt{n}">{p["clock"]}</span><small id="ckl{n}"></small></div>')
         a0, a1 = mins(p['clock']), mins(nxt)
-        tl.append(f'{{ const o = {{ v: {a0} }}, el = document.getElementById("ckt{n}"), lf = document.getElementById("ckl{n}"); const f = () => {{ const m = Math.round(o.v), d = m >= 1440 ? "SUN" : "SAT", h = Math.floor(m % 1440 / 60), mi = m % 60, L = Math.max(0, 1920 - m); el.textContent = d + " " + String(h).padStart(2, "0") + ":" + String(mi).padStart(2, "0"); lf.textContent = L ? Math.floor(L / 60) + "H " + String(L % 60).padStart(2, "0") + "M LEFT" : "TIME\u2019S UP"; }}; f(); tl.to(o, {{ v: {a1}, duration: {dur:.2f}, ease: "none", onUpdate: f }}, {t:.2f}); }}')
+        tl.append(f'{{ const o = {{ v: {a0} }}, el = document.getElementById("ckt{n}"), lf = document.getElementById("ckl{n}"); const f = () => {{ const m = Math.round(o.v), d = "SAT", h = Math.floor(m % 1440 / 60), mi = m % 60, L = Math.max(0, 1080 - m); el.textContent = d + " " + String(h).padStart(2, "0") + ":" + String(mi).padStart(2, "0"); lf.textContent = L ? Math.floor(L / 60) + "H " + String(L % 60).padStart(2, "0") + "M LEFT" : "TIME\u2019S UP"; }}; f(); tl.to(o, {{ v: {a1}, duration: {dur:.2f}, ease: "none", onUpdate: f }}, {t:.2f}); }}')
     elif p.get('tag'):
         overlays.append(f'      <div id="tg{n}" class="clip clock tag" data-start="{t:.2f}" data-duration="{dur:.2f}" data-track-index="3"><span>{e(p["tag"])}</span></div>')
     if p.get('mile'):
@@ -112,6 +126,11 @@ for n, p in enumerate(P, 1):
             overlays.append(f'      <div id="nt{n}_{k}" class="clip note" data-start="{nt:.2f}" data-duration="{each:.2f}" data-track-index="8"><div id="ntc{n}_{k}" class="nc"><b>{e(who)}{f" · {k + 1}/{len(ns)}" if len(ns) > 1 else ""}</b><q>{e(x)}</q></div></div>')
             tl.append(f'tl.fromTo("#ntc{n}_{k}", {{ y: 30, opacity: 0, rotation: -4 }}, {{ y: 0, opacity: 1, rotation: -1.5, duration: 0.35, ease: "back.out(1.6)" }}, {nt:.2f});')
             nt += each
+    if p.get('gauge'):
+        gl, ga, gb, gu, gd = p['gauge']
+        overlays.append(f'      <div id="gg{n}" class="clip gauge" data-start="{gauge_at:.2f}" data-duration="11" data-track-index="11"><b>{e(gl)}</b><span id="ggv{n}">{ga:.{gd}f}{e(gu)}</span><i class="gbar"><i id="ggb{n}"></i></i><small>SAME CAR · SAME SPEED</small></div>')
+        tl.append(f'{{ const o = {{ k: 0 }}, v = document.getElementById("ggv{n}"), bar = document.getElementById("ggb{n}"); const f = () => {{ v.textContent = ({ga} + ({gb} - {ga}) * o.k).toFixed({gd}) + "{gu}"; bar.style.width = (100 * o.k) + "%"; }}; f(); '
+                  f'tl.to(o, {{ k: 1, duration: 3, ease: "power1.inOut", onUpdate: f }}, {gauge_at + 3:.2f}); tl.to(o, {{ k: 0, duration: 0.8, ease: "power1.inOut", onUpdate: f }}, {gauge_at + 8.5:.2f}); }}')
     if p.get('fact'):
         overlays.append(f'      <div id="fa{n}" class="clip fact" data-start="{t + 0.6:.2f}" data-duration="{dur - 0.8:.2f}" data-track-index="9"><span id="fat{n}">{e(p["fact"])}</span></div>')
         tl.append(f'tl.fromTo("#fat{n}", {{ y: -20, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }}, {t + 0.6:.2f});')
@@ -154,6 +173,11 @@ open(os.path.join(ROOT, 'animatic', 'index.html'), 'w').write(f'''<!doctype html
       .note q {{ display: block; font: italic 400 40px/1.25 'Playfair Display', serif; }}
       .fact {{ position: absolute; left: 160px; width: 1600px; top: 760px; z-index: 6; text-align: center; }}
       .fact span {{ display: inline-block; font: 400 46px 'Archivo Black', sans-serif; color: #1c110b; background: #f0b53a; padding: 10px 26px; border-radius: 6px; transform: skewX(-6deg); }}
+      .gauge {{ position: absolute; right: 60px; top: 170px; z-index: 9; width: 520px; background: rgba(11,7,5,.86); padding: 18px 24px 20px; border-radius: 8px; border: 2px solid #f0b53a; }}
+      .gauge b {{ display: block; font: 700 22px 'JetBrains Mono', monospace; letter-spacing: .16em; color: #f0b53a; }}
+      .gauge span {{ display: block; font: 400 84px 'Archivo Black', sans-serif; color: #f3e6c8; line-height: 1.05; }}
+      .gauge .gbar {{ display: block; height: 10px; background: #3a2a1f; border-radius: 99px; overflow: hidden; margin: 8px 0 12px; }} .gauge .gbar i {{ display: block; height: 100%; width: 0; background: #e0412a; }}
+      .gauge small {{ display: block; font: 700 22px 'JetBrains Mono', monospace; letter-spacing: .14em; color: #2f9b96; }}
       .card {{ position: absolute; inset: 0; z-index: 4; background: rgba(28,17,11,.66); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; }}
       .card .tl {{ font: 400 54px 'Playfair Display', serif; font-style: italic; color: #f0b53a; }}
       .card .th {{ font: 400 104px 'Archivo Black', sans-serif; color: #f3e6c8; text-shadow: 6px 6px 0 #e2562b, 12px 12px 0 #5e2414; }}

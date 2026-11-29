@@ -1349,3 +1349,26 @@ James: "should we mention that i got you to write papers with mockups - that see
   - The 7 must-haves: A1, A2, A4, B2, C3, D1, D2.
   - Plus a list of what Claude can make without a camera.
 - **Animatic gotcha:** a screen recording with no sound track, marked as having sound, stops the render at the compile step ("do not match their authored media element type"). The builder now checks each clip and mutes the silent ones.
+
+### A hard look at every panel: storyboard v7 and animatic v6 (29 Nov)
+James:
+- "if this is a a / b comparison then we need to work much harder to tell the story - its not clear to me why we are showing two"
+- "the clock is wrong the day is 8 to 6pm not 24 hrs"
+- "every piece of the film needs much better storytelling and explanation - please go through it and be hypercritical... like the 3 js slide - way to much info on the screen and doesnt really explain how js works with html - lets take things up a notch"
+- "the game looks too good as we start to build it, there is no journey if its looks amazing at the start of the build - feel free to experiment with black and white"
+
+The review, panel by panel, and what changed:
+- **Camera tricks.** Side-by-sides asked the viewer to compare without saying what to look for. Now each trick is one continuous full-screen shot: same car, same speed, one setting slides to the "normal game" value, holds, and snaps back (`raw/camera/morph-height`, `morph-lens`, `morph-blur`, `morph-still`). A live gauge shows the setting moving, with SAME CAR · SAME SPEED pinned under it, and the line sets up the question first. Trick four had no demonstration at all; now the car vanishes and the camera floats on alone.
+- **three.js.** It was a wall of jargon over unrelated footage and never showed how a web page, JavaScript and three.js fit together. Now it's a real explainer made from real code (`video/demos/threejs.html`, rendered to `raw/demos-threejs.mp4`). The page grows a line at a time beside a browser showing the result: a heading, a canvas ("a box you can paint on"), one line loading three.js, a scene and a camera, a cube ("a shape, wearing paint"), and the cube spinning at 60 frames a second. Then "Golden Lap is that, 2,210 lines long". One idea on screen at a time.
+- **The track.** It promised sixty dots and never showed them. Now the game's own 60 control points draw the lap (`video/demos/track.html`, rendered to `raw/demos-track.mp4`): the dots, one curve, 1,345 slices, tarmac and kerbs, then Spa's swoop, Monza's long right and Monaco's tunnel.
+- **Box of tricks.** Six facts in 28 seconds was too many. It's cut to three, one picture each: one tree copied into a forest, the car as 113 pieces, and not a single photograph (ending on the confetti crowd).
+- **Sound.** It now explains why the engine has to be loops at all: you decide the revs. Four loops held steady, and the game slides between them. A pitch-line graphic is marked TO MAKE.
+- **Nobody can drive it.** It now says why: a key is on or off, a wheel is everything in between.
+- **Hands.** Twenty-one points on each hand, and a line between the knuckles whose angle is the steering.
+- **Phone.** It always knows which way is down, so tilting it is turning the wheel.
+- **Black box.** "Like a plane's flight recorder".
+- **Setup.** Shorter, and the stray "TUE 17:05" caption is gone.
+- **The clock** is one working day, Saturday 08:00 to 18:00, with every spoken time and every "hours left" rewritten to match. Part one runs 8:30 to 11:00, Part two 11:30 to 4pm (it breaks at 3pm), Part three 4:30 to 5:50, and time's up at six. The last line now hands over to the daughters: "But I know two people who'll tell me."
+- **The journey has to look like one.** Part one now uses the real first builds, filmed on autopilot (`raw/early`: v0.1 with and without the filter, v0.2, v0.3), in black and white. The colour comes in as the game comes together: half colour by the end of Part one, most of it in Part two, full colour only for the finished game in Part three. The science section is tagged as a flash-forward from the finished game.
+- The rewritten script lives in `video/storyboard/final.py`, applied last by `build.py`.
+- Storyboard: 34 panels. Animatic: about 11:35.

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>How three.js works</title>
+<!-- Explainer for the film: a web page grows one line at a time, and the result appears beside it. Deterministic: render(t) draws second t. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@500;700&family=Inter:wght@500;700&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #140d09; color: #f3e6c8; font-family: Inter, sans-serif; }
+  #cap { position: absolute; left: 100px; top: 70px; width: 1720px; font: 400 60px 'Archivo Black', sans-serif; transform: skewX(-6deg); }
+  #cap small { display: block; font: 700 24px 'JetBrains Mono', monospace; letter-spacing: .18em; color: #f0b53a; transform: skewX(6deg); margin-bottom: 8px; }
+  #code { position: absolute; left: 100px; top: 260px; width: 820px; height: 720px; background: #1f1510; border-radius: 12px; padding: 34px 36px; font: 500 27px/1.55 'JetBrains Mono', monospace; color: #b5a58a; white-space: pre; overflow: hidden; }
+  #code .ln { opacity: .35; } #code .ln.on { opacity: 1; } #code .ln.new { color: #1c110b; background: #f0b53a; opacity: 1; border-radius: 4px; }
+  #code .tag { color: #e2562b; } #code .js { color: #2f9b96; }
+  #win { position: absolute; left: 980px; top: 260px; width: 840px; height: 720px; background: #f4f1e6; border-radius: 12px; overflow: hidden; }
+  #bar { height: 46px; background: #ddd6c4; display: flex; align-items: center; gap: 9px; padding: 0 18px; }
+  #bar i { width: 14px; height: 14px; border-radius: 50%; background: #b9ae95; }
+  #bar span { margin-left: 16px; font: 500 18px 'JetBrains Mono', monospace; color: #6b604c; }
+  #page { position: relative; padding: 30px 36px; }
+  #h1 { font: 700 46px Inter, sans-serif; color: #1c110b; }
+  #cv { display: block; margin-top: 22px; width: 768px; height: 540px; background: #0b0705; border-radius: 4px; opacity: 0; }
+  #lbl { position: absolute; left: 1004px; top: 900px; width: 792px; font: 700 22px 'JetBrains Mono', monospace; letter-spacing: .1em; color: #f0b53a; text-align: right; opacity: 0; }
+</style></head><body>
+<div id="cap"><small>HOW A WEB PAGE DRAWS 3D</small><span id="capt"></span></div>
+<div id="code"></div>
+<div id="win"><div id="bar"><i></i><i></i><i></i><span>golden-lap.html</span></div><div id="page"><div id="h1">Golden Lap</div><canvas id="cv" width="768" height="540"></canvas></div></div>
+<div id="lbl">THREE.JS READY</div>
+<script>
+const LINES = [
+  ['<span class="tag">&lt;h1&gt;</span>Golden Lap<span class="tag">&lt;/h1&gt;</span>', 0],
+  ['<span class="tag">&lt;canvas&gt;&lt;/canvas&gt;</span>', 1],
+  ['<span class="tag">&lt;script</span> src="three.js"<span class="tag">&gt;</span>', 2],
+  ['', 99],
+  ['<span class="js">scene</span>  = new Scene()', 3],
+  ['<span class="js">camera</span> = new Camera(92)', 3],
+  ['', 99],
+  ['<span class="js">cube</span> = new Mesh(', 4],
+  ['  new BoxGeometry(),     <span class="ln on">// shape</span>', 4],
+  ['  new Material(orange))  <span class="ln on">// paint</span>', 4],
+  ['scene.add(<span class="js">cube</span>)', 4],
+  ['', 99],
+  ['function frame() {', 5],
+  ['  <span class="js">cube</span>.rotation.y += 0.02', 5],
+  ['  draw(scene, camera)', 5],
+  ['}   <span class="ln on">// 60 times a second</span>', 5],
+];
+const STEPS = [  // [start second, caption]
+  [0, 'A web page is just words and boxes.'],
+  [4, 'Add a canvas: a box you can paint on.'],
+  [8, 'One line loads three.js into the page.'],
+  [12, 'A scene to fill, and a camera to look at it.'],
+  [17, 'A mesh: a shape, wearing paint.'],
+  [23, 'Draw it again, sixty times a second.'],
+  [29, 'Golden Lap is that, 2,210 lines long.'],
+];
+const code = document.getElementById('code'), cv = document.getElementById('cv');
+code.innerHTML = LINES.map((l, i) => `<div class="ln" id="l${i}">${l[0] || '&nbsp;'}</div>`).join('');
+const R = new THREE.WebGLRenderer({ canvas: cv, antialias: true }); R.setSize(768, 540, false); R.setClearColor(0x0b0705);
+const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(60, 768 / 540, 0.1, 100); cam.position.set(0, 1.6, 4.2); cam.lookAt(0, 0.2, 0);
+const grid = new THREE.GridHelper(10, 20, 0x5e2414, 0x3a2a1f); scene.add(grid);
+scene.add(new THREE.HemisphereLight(0xfff4d6, 0x2a1a10, 0.9)); const sun = new THREE.DirectionalLight(0xffffff, 0.8); sun.position.set(2, 4, 3); scene.add(sun);
+const cube = new THREE.Mesh(new THREE.BoxGeometry(1.3, 1.3, 1.3), new THREE.MeshLambertMaterial({ color: 0xe2562b })); cube.position.y = 0.65; scene.add(cube);
+const ss = x => Math.max(0, Math.min(1, x)) ** 2 * (3 - 2 * Math.max(0, Math.min(1, x)));
+window.render = t => {
+  let s = 0; STEPS.forEach((st, i) => { if (t >= st[0]) s = i; });
+  const into = t - STEPS[s][0];
+  document.getElementById('capt').textContent = STEPS[s][1];
+  document.getElementById('cap').style.opacity = ss(into / 0.4);
+  LINES.forEach((l, i) => { const el = document.getElementById('l' + i); el.className = 'ln' + (l[1] < s ? ' on' : l[1] === s ? (into < 2.5 ? ' new' : ' on') : ''); if (l[1] === 99) el.className = 'ln'; });
+  cv.style.opacity = s >= 1 ? ss((t - 4) / 0.6) : 0;
+  document.getElementById('lbl').style.opacity = s === 2 ? ss(into / 0.4) : 0;
+  grid.visible = s >= 3; cube.visible = s >= 4;
+  cube.scale.setScalar(s === 4 ? 0.2 + 0.8 * ss(into / 0.6) : 1);
+  cube.rotation.set(0.35, s >= 5 ? (t - 23) * 1.2 + 0.6 : 0.6, 0);
+  cam.position.set(0, 1.6, 4.2 + (s === 3 ? 1 - ss(into / 2) : 0));
+  R.render(scene, cam);
+};
+window.render(0);
+</script></body></html>
