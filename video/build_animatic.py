@@ -5,15 +5,17 @@ shots still to film show a TO SHOOT slate. Run from video/:  python3 build_anima
 import json, os, re, subprocess, html
 ROOT = os.path.dirname(os.path.abspath(__file__)); A = os.path.join(ROOT, 'animatic', 'assets')
 P = json.load(open(os.path.join(ROOT, 'storyboard', 'panels.json')))
-SRC = {'film': 'film/assets/clips', 'tricks': 'raw/tricks', 'camera': 'raw/camera', 'stills': 'film/assets/stills', 'raw': 'raw', 'top': '..'}
+SRC = {'film': 'film/assets/clips', 'tricks': 'raw/tricks', 'camera': 'raw/camera', 'stills': 'film/assets/stills', 'raw': 'raw', 'top': '..', 'papers': 'raw/papers'}
 def asset(where, name):      # hard-link a source file into the project once
     dst = os.path.join(A, name)
     if not os.path.exists(dst): os.link(os.path.join(ROOT, SRC[where], name), dst)
     return 'assets/' + name
+def has_audio(path): return bool(subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=codec_type', '-of', 'csv=p=0', path]).strip())      # screen recordings have no sound track
 def length(path): return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path]).strip())
 # footage per panel: (where, file, media start, weight). Images take no media start.
 T = 'golden-lap-trailer-soon.mp4'
 SHOTS = {
+ 'So I asked for a paper, with mockups': [('papers', 'paper-next-steps-scroll.mp4', 0.5, 1.6), ('papers', 'paper-start-screen-top.png', 0, 0.6), ('stills', 'start-forecast.png', 0, 0.5)],
  'Playing it': [('film', 'lapgolden.mp4', 40, 1), ('stills', 'finish-board.png', 0, 0.4), ('film', 'laprain.mp4', 20, 1)],
  'One web page: how three.js works': [('tricks', 'still-wire.png', 0, 0.6), ('tricks', 'tree-ball.mp4', 0.3, 1.2), ('tricks', 'car-apart-wire.mp4', 1, 1.2), ('tricks', 'climb-wire.mp4', 2, 0.8)],
  'Part one: art direction': [('tricks', 'layers.mp4', 9, 1)], 'Part two: game mechanics': [('film', 'laphud.mp4', 4, 1)], 'Part three: community': [('film', 'weather.mp4', 5, 1)],
@@ -66,7 +68,8 @@ for n, p in enumerate(P, 1):
             vol = 1 if not line else 0.22
             while left > 0.05:
                 seg = min(left, L - ms - 0.05)
-                vids.append(f'      <video id="v{vi}" class="clip" src="{src}" data-has-audio="true" data-volume="{vol}" playsinline data-start="{a2:.2f}" data-duration="{seg:.2f}" data-media-start="{ms:.2f}" data-track-index="0"></video>'); vi += 1
+                snd = 'data-has-audio="true" data-volume="' + str(vol) + '"' if has_audio(os.path.join(ROOT, SRC[where], f)) else 'muted'
+                vids.append(f'      <video id="v{vi}" class="clip" src="{src}" {snd} playsinline data-start="{a2:.2f}" data-duration="{seg:.2f}" data-media-start="{ms:.2f}" data-track-index="0"></video>'); vi += 1
                 a2 += seg; left -= seg; ms = 0
         at += slot
     if p['title'] == 'Title card':

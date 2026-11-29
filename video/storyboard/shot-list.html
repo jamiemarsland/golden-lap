@@ -1,0 +1,145 @@
+<title>Golden Lap Shot List</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: a call sheet. Shots grouped by setup (where the camera is), so a whole setup is shot in one go; a tick box on each, remembered on this device. */
+:root {
+  --bg: #140d09; --panel: #1f1510; --line: #3a2a1f; --fg: #f3e6c8; --mute: #b5a58a;
+  --orange: #e2562b; --mustard: #f0b53a; --teal: #2f9b96; --red: #e0412a;
+  --display: 'Archivo Black', 'Arial Black', Impact, sans-serif; --body: Inter, system-ui, -apple-system, sans-serif; --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 980px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 80px; }
+.eyebrow { font: 700 12px var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--mustard); }
+h1 { font-family: var(--display); font-weight: 400; font-size: clamp(32px, 6vw, 60px); line-height: 1; margin: 12px 0 0; transform: skewX(-6deg); transform-origin: left; text-wrap: balance; }
+.stripes { display: grid; margin: 22px 0 18px; } .stripes i { display: block; height: 6px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 24px; font: 500 13px var(--mono); color: var(--mute); }
+.meta b { color: var(--fg); }
+.lede { max-width: 66ch; margin: 16px 0 0; }
+.progress { margin-top: 18px; height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.progress i { display: block; height: 100%; width: 0; background: var(--teal); transition: width .3s; }
+section { margin-top: 44px; }
+h2 { font-family: var(--display); font-weight: 400; font-size: 24px; margin: 0; display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+h2 .k { font: 700 13px var(--mono); color: var(--mustard); letter-spacing: .1em; }
+.setup { color: var(--mute); margin: 6px 0 16px; max-width: 70ch; }
+.shot { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 4px 14px; padding: 16px 0; border-top: 1px solid var(--line); }
+.shot input { width: 22px; height: 22px; margin: 3px 0 0; accent-color: var(--teal); cursor: pointer; }
+.shot input:focus-visible { outline: 2px solid var(--mustard); outline-offset: 3px; }
+.shot.done .what b { text-decoration: line-through; color: var(--mute); }
+.what { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.what b { font-size: 17px; }
+.id { font: 700 12px var(--mono); color: var(--mute); }
+.pn { font: 700 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mustard); border: 1px solid var(--line); padding: 2px 7px; border-radius: 99px; }
+.must { color: #1c110b; background: var(--orange); border-color: var(--orange); }
+dl { grid-column: 2; margin: 6px 0 0; display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: 4px 12px; }
+dt { font: 700 11px/1.9 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
+dd { margin: 0; font-size: 14px; }
+dd q { font-style: italic; }
+@media (max-width: 520px) { dl { grid-template-columns: minmax(0, 1fr); gap: 0; } dd { margin-bottom: 6px; } }
+.tips { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.tip { border-top: 3px solid var(--teal); padding-top: 10px; } .tip b { display: block; margin-bottom: 4px; } .tip p { margin: 0; color: var(--mute); font-size: 14px; }
+.claude li { margin-bottom: 6px; } .claude { padding-left: 18px; margin: 0; columns: 2 280px; column-gap: 28px; }
+a { color: var(--mustard); }
+</style>
+
+<div class="wrap">
+  <div class="eyebrow">This Little Thing · Golden Lap · call sheet</div>
+  <h1>Shot list</h1>
+  <div class="stripes"><i style="background:#5e2414"></i><i style="background:#e2562b"></i><i style="background:#f0b53a"></i><i style="background:#f3e6c8"></i><i style="background:#2f9b96"></i></div>
+  <div class="meta"><span>Shots for you <b>15</b></span><span>Setups <b>4</b></span><span>Must-haves <b>7</b></span><span>Done <b id="donecount">0</b></span></div>
+  <p class="lede">Everything the animatic marks TO SHOOT, grouped by where the camera is, so each setup is one session. Each shot names the storyboard panel it goes in. Tick them off as you go; the ticks are remembered on this device.</p>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+
+  <section>
+    <h2><span class="k">SETUP A</span>Desk, to camera</h2>
+    <p class="setup">Same framing as the Golden Hour Ride film: mid shot, you to camera, the screen beside you in frame or just off it. Lines on the teleprompter (prompter.space.fast).</p>
+    <div class="shot"><input type="checkbox" id="A1" aria-label="A1 done"><div class="what"><span class="id">A1</span><b>The challenge</b><span class="pn must">Must · panel 1</span></div>
+      <dl><dt>Lines</dt><dd><q>This weekend, I set myself a challenge. Can I build a world-class Formula One game, in one day, using Claude? No code. No game engine. I'm the art director. Claude is the coder. Eight o'clock Saturday morning, the clock starts. Stay to the end and you can race it yourself. And honestly? It's incredible.</q> Put it in your own words.</dd>
+      <dt>Action</dt><dd>On "incredible", turn and point at the screen. Hold the point for two seconds of silence, so the cut to the trailer lands on it.</dd>
+      <dt>Takes</dt><dd>Three or four. One with more energy than feels natural.</dd></dl></div>
+    <div class="shot"><input type="checkbox" id="A2" aria-label="A2 done"><div class="what"><span class="id">A2</span><b>You and the original YouTube Short</b><span class="pn must">Must · panel 4</span></div>
+      <dl><dt>Frame</dt><dd>The Short playing on a second screen beside you, in frame. You point at it as you talk: the camera position on the shoulder, the helmet, the front tyre, the hands.</dd>
+      <dt>Note</dt><dd>It's someone else's footage. Keep it on screen briefly, talk over it, and credit it on screen.</dd></dl></div>
+    <div class="shot"><input type="checkbox" id="A3" aria-label="A3 done"><div class="what"><span class="id">A3</span><b>Your brother's test, told to camera</b><span class="pn">Backup · panel "But then my brother tried it"</span></div>
+      <dl><dt>When</dt><dd>Only if there's no footage of him (C3). "It was horrible to watch. Too sensitive. Too abrupt."</dd></dl></div>
+    <div class="shot"><input type="checkbox" id="A4" aria-label="A4 done"><div class="what"><span class="id">A4</span><b>The voiceover</b><span class="pn must">Must · every panel</span></div>
+      <dl><dt>How</dt><dd>Read each panel's line from the storyboard, one section per take, as with the Golden Hour film. Start every step with the time and what's at stake: "Ten past eleven at night. Nine hours left."</dd>
+      <dt>Room</dt><dd>Quiet room, close mic. Record the shouted engine lines (panel "The sound is the speed") last, so your voice is warm for the rest.</dd></dl></div>
+  </section>
+
+  <section>
+    <h2><span class="k">SETUP B</span>Screen and phone close-ups</h2>
+    <p class="setup">Screen recordings of the laptop, plus the phone filmed over your shoulder.</p>
+    <div class="shot"><input type="checkbox" id="B1" aria-label="B1 done"><div class="what"><span class="id">B1</span><b>The first question, typed</b><span class="pn">Panel 4</span></div>
+      <dl><dt>What</dt><dd>A screen recording of typing into Claude: "do you think we could make a browser based racing sim that looked like this?"</dd></dl></div>
+    <div class="shot"><input type="checkbox" id="B2" aria-label="B2 done"><div class="what"><span class="id">B2</span><b>Scanning the code: your phone becomes the wheel</b><span class="pn must">Must · panel "So your phone is the wheel"</span></div>
+      <dl><dt>Frame</dt><dd>Over the shoulder: the code on the laptop, your phone's camera scanning it, the wheel page opening, then tilting the phone with the car turning on the screen behind.</dd>
+      <dt>Extra</dt><dd>A tight close-up of the phone in both hands: tilt, a thumb on the screen to brake, the red lamp in the hub.</dd></dl></div>
+    <div class="shot"><input type="checkbox" id="B3" aria-label="B3 done"><div class="what"><span class="id">B3</span><b>The papers on screen</b><span class="pn">Panel "So I asked for a paper, with mockups"</span></div>
+      <dl><dt>What</dt><dd>Already captured as slow scrolls (video/raw/papers). Optional: you scrolling the real page on your laptop, for a more human version.</dd></dl></div>
+  </section>
+
+  <section>
+    <h2><span class="k">SETUP C</span>Hands on the webcam</h2>
+    <p class="setup">The laptop camera steering. Film the person from slightly to one side, and screen-record the game at the same time.</p>
+    <div class="shot"><input type="checkbox" id="C1" aria-label="C1 done"><div class="what"><span class="id">C1</span><b>You, racing with your bare hands</b><span class="pn">Panel "So I raced with my bare hands"</span></div>
+      <dl><dt>Frame</dt><dd>You, hands up like a wheel, the game on the screen beside you. Get a clench to brake, and one good corner.</dd></dl></div>
+    <div class="shot"><input type="checkbox" id="C2" aria-label="C2 done"><div class="what"><span class="id">C2</span><b>The steering dying mid-lap</b><span class="pn">Panel "But then it breaks"</span></div>
+      <dl><dt>What</dt><dd>Your hands still moving, the car carrying on without you, COASTING on screen, into the barrier. The real fault is fixed, so this has to be staged: I can make a version of the game that drops the steering on cue.</dd></dl></div>
+    <div class="shot"><input type="checkbox" id="C3" aria-label="C3 done"><div class="what"><span class="id">C3</span><b>Your brother's test</b><span class="pn must">Must · panel "But then my brother tried it"</span></div>
+      <dl><dt>Frame</dt><dd>Him at the laptop, hands up, the car in the wall again and again. Let the reactions run. If he'll say his three notes on camera, even better: "too abrupt", "too sensitive", "can I squeeze to brake?". The bare-hands version may need putting back for this; I can make a build that opens straight into hands mode.</dd></dl></div>
+  </section>
+
+  <section>
+    <h2><span class="k">SETUP D</span>The projector room, side-on</h2>
+    <p class="setup">The ending. One camera on a tripod, side-on to whoever is playing, the projected game in the back of frame. Don't move the tripod or change the lens between people: every player gets the same angle.</p>
+    <div class="shot"><input type="checkbox" id="D1" aria-label="D1 done"><div class="what"><span class="id">D1</span><b>You, playing a full lap</b><span class="pn must">Must · panel "Playing it"</span></div>
+      <dl><dt>Frame</dt><dd>Side-on mid shot, phone in hand as the wheel. Screen-record the same lap at the same time; clap once at the start so the two line up.</dd></dl></div>
+    <div class="shot"><input type="checkbox" id="D2" aria-label="D2 done"><div class="what"><span class="id">D2</span><b>Your daughters, one after the other</b><span class="pn must">Must · panel "Playing it"</span></div>
+      <dl><dt>Frame</dt><dd>Exactly the same angle and framing as D1. Their laps screen-recorded too. The moments to catch: the launch, the swoop, a crash, a laugh, their names going on the board.</dd></dl></div>
+    <div class="shot"><input type="checkbox" id="D3" aria-label="D3 done"><div class="what"><span class="id">D3</span><b>GO AGAIN from across the room</b><span class="pn">Panel "So your phone is the wheel"</span></div>
+      <dl><dt>Frame</dt><dd>A wide shot: the projector, the laptop far away, you tapping GO AGAIN on the phone and the next lap starting.</dd></dl></div>
+    <div class="shot"><input type="checkbox" id="D4" aria-label="D4 done"><div class="what"><span class="id">D4</span><b>The leaderboard with everyone's times</b><span class="pn">Panel "Payoff: back to the tape"</span></div>
+      <dl><dt>What</dt><dd>The finish screen after the last daughter's lap, with all of your names on today's board. A screen recording is fine.</dd></dl></div>
+    <div class="shot"><input type="checkbox" id="D5" aria-label="D5 done"><div class="what"><span class="id">D5</span><b>Room sound</b><span class="pn">Panel "Playing it"</span></div>
+      <dl><dt>What</dt><dd>Thirty seconds of the room while someone plays: engine from the speakers, laughing, the phone buzzing. It goes under the ending.</dd></dl></div>
+  </section>
+
+  <section>
+    <h2>I can make these</h2>
+    <p class="setup">No camera needed. Say the word and I'll make them from the real game and its code.</p>
+    <ul class="claude">
+      <li><code>index.html</code> scrolling in an editor, with the one three.js line circled (three.js panel)</li>
+      <li>The four building blocks graphic: scene, camera, meshes, renderer</li>
+      <li>A staged "steering dies" clip for C2</li>
+      <li>The eye-height diagram and the blur-streak graphic (camera tricks)</li>
+      <li>The track drawn from its sixty real control points</li>
+      <li>Engine pitch lines for the sound section</li>
+      <li>The black-box graphic, used seven times</li>
+      <li>Red-marker overlays for the headline and the "not quite" strikes</li>
+      <li>A clean recording of every lap you need, in any weather</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>On the day</h2>
+    <div class="tips">
+      <div class="tip"><b>Always record the screen too</b><p>Whenever someone plays, screen-record the same lap, so the edit can cut between player and screen on the same moment.</p></div>
+      <div class="tip"><b>Clap to sync</b><p>One clap in view at the start of every take that has a screen recording alongside it.</p></div>
+      <div class="tip"><b>Lock the ending angle</b><p>Setup D is one tripod position and one lens for everyone. Mark the floor.</p></div>
+      <div class="tip"><b>Shoot the must-haves first</b><p>A1, A2, A4, B2, C3, D1 and D2 carry the story. Everything else has a fallback.</p></div>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+  const boxes = [...document.querySelectorAll('.shot input')], KEY = 'goldenlap.shots';
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  const show = () => { const n = boxes.filter(b => b.checked).length; document.getElementById('donecount').textContent = n + ' of ' + boxes.length; document.getElementById('bar').style.width = (100 * n / boxes.length) + '%';
+    boxes.forEach(b => b.closest('.shot').classList.toggle('done', b.checked)); };
+  boxes.forEach(b => { b.checked = !!saved[b.id]; b.addEventListener('change', () => { saved[b.id] = b.checked; try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} show(); }); });
+  show();
+})();
+</script>

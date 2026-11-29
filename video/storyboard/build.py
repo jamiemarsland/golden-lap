@@ -144,6 +144,7 @@ DEC = [
  (11, 'THU', 'James', 'The phone becomes the main wheel', 'Hands were clever but hard for anyone else. Everyone has a phone, and it works from across the room.'),
  (12, 'SAT', 'James', 'Cut what can\'t be read at speed', 'The Spacefast banner: lovely in a still, a blur at 280 km/h.'),
  (13, 'THU', 'James', 'A different sky every day, with a forecast', 'Today\'s lap and its own board; a seven-day forecast that says the weather only.'),
+ (14, 'WED 15:10', 'James', 'Ask for a paper with mockups, then choose', 'Two papers: nine ideas with a build order, then the start screen. Claude drafts the options; James picks. Most of the game came from the first one.'),
 ]
 # ---- the weekend: a real clock, Saturday 08:00 to Sunday 08:00, and the times James says out loud ----
 def _find(t):
@@ -169,11 +170,17 @@ P.append(dict(t='0', d=34, clock=None, k='box', box='3D', title='One web page: h
 P.append(dict(t='0', d=30, clock=None, k='action', title='Playing it', im='golden',
   screen='TO SHOOT: you, shot from the side at the projector, phone in hand as the wheel, cut against the actual gameplay on screen (the same lap, recorded). Then your daughters, same camera angle and framing, one after the other, cut against their laps. Let their reactions run: the launch, the swoop, a crash, a laugh. Their times go up on the board at the end.',
   vo='(none)', snd='Engine at full volume, the room\'s real sound under it: laughing, shouting, the phone buzzing.'))
+P.append(dict(t='0', d=34, clock=None, k='story', title='So I asked for a paper, with mockups', im='paper-next-steps-top', dec=[14],
+  note='what else could we do to improve the game? could you write a paper with mockups?',
+  notes=['love it, lets go', 'i want 99% of folks to use their phone... could you write a paper, with mockups, of how we redesign this start screen'],
+  screen='The real papers, scrolling (raw/papers): "What would make Golden Lap better", nine ideas with mockups drawn in the game\'s colours and a build order. Each mockup dissolves into the feature as it was built: the ghost, the daily lap, challenge links, the phone wheel. Then the second paper, "A start screen that says pick up your phone", dissolving into today\'s scan screen.',
+  vo='And when I ran out of ideas, I did what I\'d do with a design team. I asked for a paper. What else could we do? Write it up, with mockups. Ten minutes later: nine ideas, every one drawn in the game\'s colours, and an order to build them in. A ghost of your best lap. A lap that changes every day. Challenge links, to send to a friend. Your phone as the wheel. I read it, said love it, let\'s go, and it built them, one by one. Later, a second paper: redesign the start screen, so everyone picks up their phone. That\'s the collaboration. I don\'t write code. I ask for options, and I choose.',
+  snd='Page turns; engine low under it.'))
 ORDER = ['You, to camera: the question', 'Hook: Lights out', '"That isn\'t footage"', 'Title card',
  '8am: this video', 'Why is it so watchable?', 'Trick one: a low eye', 'Trick two: a very wide lens', 'Trick three: blur that grows with speed', 'Trick four: the things that never move',
  'Part one: art direction', 'One web page: how three.js works', "Underneath, it's wire", 'Action break: the tunnel', 'Looking: not quite', 'Sixty dots make a circuit', 'The box of tricks', 'The sound is the speed',
  'Part two: game mechanics', 'But nobody can drive it', 'So I raced with my bare hands', 'And it drives', 'But then my brother tried it', 'But then it breaks', 'So Claude built a black box', 'So your phone is the wheel',
- 'Part three: community', 'Online, with a leaderboard', 'Rain, by taste', 'A different sky every day',
+ 'Part three: community', 'Online, with a leaderboard', 'So I asked for a paper, with mockups', 'Rain, by taste', 'A different sky every day',
  'And the last hours: final notes', 'The clock runs out', 'Playing it', 'Payoff: back to the tape']
 assert sorted(ORDER) == sorted(p['title'] for p in P), set(ORDER) ^ set(p['title'] for p in P)
 P.sort(key=lambda p: ORDER.index(p['title']))
@@ -193,7 +200,7 @@ CLOCK = {'8am: this video': 'SAT 08:00',
  'The box of tricks': 'SAT 10:00', 'The sound is the speed': 'SAT 11:30',
  'Part two: game mechanics': 'SAT 12:55', 'But nobody can drive it': 'SAT 13:00', 'So I raced with my bare hands': 'SAT 14:00', 'And it drives': 'SAT 17:45', 'But then my brother tried it': 'SAT 19:30',
  'But then it breaks': 'SAT 23:10', 'So Claude built a black box': 'SUN 00:30', 'So your phone is the wheel': 'SUN 03:00',
- 'Part three: community': 'SUN 03:55', 'Online, with a leaderboard': 'SUN 04:00', 'Rain, by taste': 'SUN 05:00', 'A different sky every day': 'SUN 06:00',
+ 'Part three: community': 'SUN 03:55', 'Online, with a leaderboard': 'SUN 04:00', 'So I asked for a paper, with mockups': 'SUN 04:30', 'Rain, by taste': 'SUN 05:00', 'A different sky every day': 'SUN 06:00',
  'And the last hours: final notes': 'SUN 07:00', 'The clock runs out': 'SUN 08:00', 'Playing it': None, 'Payoff: back to the tape': None}
 for p in P: p['clock'] = CLOCK.get(p['title'])
 SAY = {   # the time, and what's at stake, said out loud at the start of every step
@@ -212,6 +219,7 @@ SAY = {   # the time, and what's at stake, said out loud at the start of every s
  'So Claude built a black box': 'Half past midnight, and I can\'t see what\'s wrong.',
  'So your phone is the wheel': 'Three a.m. Five hours left.',
  'Online, with a leaderboard': 'Four a.m. It drives. But a racing game with nobody to race is lonely.',
+ 'So I asked for a paper, with mockups': 'Half four. Three and a half hours left, and I\'m out of ideas.',
  'Rain, by taste': 'Five a.m. Three hours left, and it\'s always sunny.',
  'A different sky every day': 'Six o\'clock. Two hours left.',
  'And the last hours: final notes': 'Seven o\'clock. One hour left.',

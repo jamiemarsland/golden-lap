@@ -387,6 +387,25 @@
  {
   "t": "9:49",
   "d": 34,
+  "clock": "SUN 04:30",
+  "k": "story",
+  "title": "So I asked for a paper, with mockups",
+  "im": "paper-next-steps-top",
+  "dec": [
+   14
+  ],
+  "note": "what else could we do to improve the game? could you write a paper with mockups?",
+  "notes": [
+   "love it, lets go",
+   "i want 99% of folks to use their phone... could you write a paper, with mockups, of how we redesign this start screen"
+  ],
+  "screen": "The real papers, scrolling (raw/papers): \"What would make Golden Lap better\", nine ideas with mockups drawn in the game's colours and a build order. Each mockup dissolves into the feature as it was built: the ghost, the daily lap, challenge links, the phone wheel. Then the second paper, \"A start screen that says pick up your phone\", dissolving into today's scan screen.",
+  "vo": "Half four. Three and a half hours left, and I'm out of ideas. And when I ran out of ideas, I did what I'd do with a design team. I asked for a paper. What else could we do? Write it up, with mockups. Ten minutes later: nine ideas, every one drawn in the game's colours, and an order to build them in. A ghost of your best lap. A lap that changes every day. Challenge links, to send to a friend. Your phone as the wheel. I read it, said love it, let's go, and it built them, one by one. Later, a second paper: redesign the start screen, so everyone picks up their phone. That's the collaboration. I don't write code. I ask for options, and I choose.",
+  "snd": "Page turns; engine low under it."
+ },
+ {
+  "t": "10:23",
+  "d": 34,
   "clock": "SUN 05:00",
   "k": "story",
   "title": "Rain, by taste",
@@ -408,7 +427,7 @@
   "mile": "WEATHER"
  },
  {
-  "t": "10:23",
+  "t": "10:57",
   "d": 26,
   "clock": "SUN 06:00",
   "k": "story",
@@ -429,7 +448,7 @@
   "mile": "DAILY"
  },
  {
-  "t": "10:49",
+  "t": "11:23",
   "d": 26,
   "clock": "SUN 07:00",
   "k": "action",
@@ -449,7 +468,7 @@
   "snd": "Engine and music together, the loudest moment, with the ticking on top."
  },
  {
-  "t": "11:15",
+  "t": "11:49",
   "d": 24,
   "clock": "SUN 08:00",
   "k": "loop",
@@ -462,7 +481,7 @@
   "mile": "FINISHED"
  },
  {
-  "t": "11:39",
+  "t": "12:13",
   "d": 30,
   "clock": null,
   "k": "action",
@@ -473,7 +492,7 @@
   "snd": "Engine at full volume, the room's real sound under it: laughing, shouting, the phone buzzing."
  },
  {
-  "t": "12:09",
+  "t": "12:43",
   "d": 25,
   "clock": null,
   "k": "hook",

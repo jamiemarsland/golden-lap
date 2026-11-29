@@ -1331,3 +1331,21 @@ What changed:
   5. The brother's test.
   6. The phone wheel.
   7. James and the daughters playing.
+
+### The papers, and a shot list (29 Nov)
+James: "should we mention that i got you to write papers with mockups - that seems like quite an important bit of the collab", and "yes shot list please".
+
+- **New beat in Part three: "So I asked for a paper, with mockups"** (SUN 04:30: "Half four. Three and a half hours left, and I'm out of ideas.").
+  - The first paper: "what else could we do to improve the game? could you write a paper with mockups?" became `next-steps.html`, with nine ideas, mockups in the game's colours and a build order. "love it, lets go", and it was built one by one: the ghost, the daily lap, challenge links, the phone wheel.
+  - The second paper redesigned the start screen so everyone picks up their phone (`start-screen.html`).
+  - The line that sums up the collaboration: "I don't write code. I ask for options, and I choose."
+  - Decision 14, James's: ask for a paper with mockups, then choose.
+- **Captured** (`video/raw/papers/`): stills of both papers and their mockups, plus a slow scroll of each. The local server sends no character set, so the capture forces UTF-8; without it the arrows came out as "â†’".
+- **Shot list:** https://claude.ai/artifact/EUgxPz7etHtWDs6QH7MdHf (source `video/storyboard/shot-list.html`). 15 shots in four setups, each with its panel, lines or framing, and a tick box remembered on that device.
+  - A, desk to camera: the challenge, you with the Short, the brother backup, the voiceover.
+  - B, screen and phone: the first question typed, the phone scan, the papers.
+  - C, hands on the webcam: racing with hands, the steering dying (staged), the brother's test.
+  - D, projector room side-on: you playing, your daughters at the same angle, GO AGAIN from across the room, the board, room sound.
+  - The 7 must-haves: A1, A2, A4, B2, C3, D1, D2.
+  - Plus a list of what Claude can make without a camera.
+- **Animatic gotcha:** a screen recording with no sound track, marked as having sound, stops the render at the compile step ("do not match their authored media element type"). The builder now checks each clip and mutes the silent ones.
