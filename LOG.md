@@ -1281,3 +1281,32 @@ James: "its missing the story of me as art director - coming up with the style, 
 - **Each decision is credited** to James, Claude, both, or the tester. Of 13 decisions, 9 were James's calls.
 - New stills: the start screen with its forecast, and the finish panel with forecast and board (`video/storyboard/stills/`).
 - Storyboard: 24 panels. Animatic: 8:20 with the guide voice.
+
+### Storyboard v6 and animatic v3: a weekend clock, and three parts (29 Nov)
+James's notes, in order:
+- "we should have the game playing under this slide, like we have in the cycling game"
+- "at the very start we need me talking to camera like the cycling game, with the main hook, can i build a xxxxx f1 game in 1 day using claude"
+- (on the camera comparison) "we need to explain this more"
+- "i want the clock to be seen throughout - like 8am, then as we build we see the clock change, and i voice over the time - we need more story - and it starts saturday morning (its a weekend project)"
+- "we need to clearer tell the story of going from idea to finished article"
+- "the story needs to be stronger, with time jeapardy all the way through as a line"
+- "art direct - how we built the track, car etc, game mechanics (e.g steering), community aspects (eg weather leaderboards) - with each one with a problem, failure, solution type vibe"
+- "start with the science of why the art direction makes the game so exciting... after the intro slide"
+
+What changed:
+- **Opening.** James to camera at 8am Saturday: "Can I build a world-class Formula One game, in one day, using Claude?" The trailer follows as a flash-forward, tagged "SUNDAY 07:52 · THE FINISHED GAME". Then "But at eight o'clock this morning, none of it existed." The title card now plays over the game.
+- **The science first.** Straight after the title: the Short, "why is it so watchable?" and the golden lines. Then the four tricks, one panel each, each with its own footage and one big fact on screen:
+  - SPEED ÷ EYE HEIGHT
+  - 92° TALL = ABOUT 120° WIDE
+  - BLUR GENTLE IN TOWN, HEAVY FLAT OUT
+  - STILL TYRE + STILL HELMET + WORLD RUSHING PAST = SPEED
+- **Three parts, each with a card.**
+  - Part one, art direction: the look, the track, the car and trees, the sound.
+  - Part two, game mechanics: the steering chain, nobody can drive it through to the phone.
+  - Part three, community: "a racing game with nobody to race is lonely", the leaderboard, the rain, a different sky every day.
+  - Every step runs problem, failure, fix.
+- **A real clock.** It runs from Saturday 08:00 to Sunday 08:00, with the time left beneath it, on screen throughout. Every step opens with the time and what's at stake, said out loud: "Ten past eleven at night. Nine hours left."
+- **"The game so far".** A strip ticks off each milestone, from idea to finished: LOOK, TRACK, SOUND, DRIVABLE, PHONE, ONLINE, WEATHER, DAILY, FINISHED.
+- **The clock is a story clock.** The real work took under a day, spread over several evenings, and the order follows the three parts rather than the log. The closing caption says so plainly.
+- Storyboard: 32 panels. Animatic: 10:37 with the guide voice.
+- The footage map in `build_animatic.py` is now keyed by panel title, so reordering the storyboard no longer breaks it.

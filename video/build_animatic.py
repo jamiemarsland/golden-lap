@@ -14,27 +14,32 @@ def length(path): return float(subprocess.check_output(['ffprobe', '-v', 'error'
 # footage per panel: (where, file, media start, weight). Images take no media start.
 T = 'golden-lap-trailer-soon.mp4'
 SHOTS = {
- 1: [('top', T, 0, 1)], 2: [('film', 'fx.mp4', 3.5, 1)], 3: [], 4: [('film', 'laphud.mp4', 30, 1)],
- 5: [('tricks', 'layers.mp4', 0.8, 1)], 6: [('film', 'tunfast.mp4', 0.15, 1)],
- 7: [('camera', 'golden-lines.png', 0, 0.8), ('camera', 'cmp-height.mp4', 0.3, 1.2), ('camera', 'cmp-lens.mp4', 0.3, 1.2), ('camera', 'cmp-blur.mp4', 0.3, 1.2)],
- 8: [('film', 'lap.mp4', 10, 1), ('raw', 'nose-before.png', 0, 0.8), ('film', 'lap.mp4', 30, 0.6)],
- 9: [('tricks', 'climb-wire.mp4', 0, 1), ('tricks', 'climb-tape.mp4', 1, 0.8)],
- 10: [('tricks', 'tree-ball.mp4', 0.5, 1), ('tricks', 'forest-grows.mp4', 1.5, 1), ('tricks', 'car-apart-wire.mp4', 1, 1), ('tricks', 'textures-sheet.png', 0, 0.8), ('tricks', 'puddle-compare.png', 0, 0.8)],
- 11: [('film', 'laphud.mp4', 55, 1)], 12: [('film', 'lapdusk.mp4', 58, 1)], 13: [('film', 'swooprain.mp4', 4, 1), ('tricks', 'puddle-compare.png', 0, 0.8), ('film', 'raintunnel.mp4', 6, 1)],
- 14: [('stills', 'start-forecast.png', 0, 1), ('film', 'weather.mp4', 0.5, 1), ('stills', 'finish-board.png', 0, 1)],
- 15: [('film', 'laphud.mp4', 6, 1)],
- 16: [('stills', 'helmet-live.png', 0, 1), ('film', 'gridrev.mp4', 1, 1.4)], 17: [('film', 'lapgolden.mp4', 60, 1)],
- 18: [('film', 'newcorners.mp4', 4, 1)], 19: [('stills', 'diagnostics.png', 0, 1)], 20: [('stills', 'helmet-live.png', 0, 1)],
- 21: [('stills', 'start.png', 0, 1)], 22: [('top', 'golden-lap-trailer-smudge.mp4', 2, 1), ('raw', 'nose-before.png', 0, 0.7), ('film', 'swoop.mp4', 4.6, 1)],
- 23: [('film', 'lapgolden.mp4', 74, 1)], 24: [('film', 'fx.mp4', 3.5, 1), ('top', T, 17.7, 1.2)],
+ 'Part one: art direction': [('tricks', 'layers.mp4', 9, 1)], 'Part two: game mechanics': [('film', 'laphud.mp4', 4, 1)], 'Part three: community': [('film', 'weather.mp4', 5, 1)],
+ 'You, to camera: the question': [('film', 'lapgolden.mp4', 19.8, 1)],
+ 'Trick one: a low eye': [('camera', 'cmp-height.mp4', 0.3, 1)], 'Trick two: a very wide lens': [('camera', 'cmp-lens.mp4', 0.3, 1)],
+ 'Trick three: blur that grows with speed': [('camera', 'cmp-blur.mp4', 0.3, 1)], 'Trick four: the things that never move': [('camera', 'locked.mp4', 0.3, 1), ('film', 'tunfast.mp4', 0.15, 0.8)],
+ 'Hook: Lights out': [('top', T, 0, 1)], '"That isn\'t footage"': [('film', 'fx.mp4', 3.5, 1)], 'Title card': [('film', 'lapgolden.mp4', 30, 1)], '8am: this video': [('film', 'laphud.mp4', 30, 1)],
+ "Underneath, it's wire": [('tricks', 'layers.mp4', 0.8, 1)], 'Action break: the tunnel': [('film', 'tunfast.mp4', 0.15, 1)],
+ 'Why is it so watchable?': [('camera', 'golden-lines.png', 0, 0.8), ('camera', 'cmp-height.mp4', 0.3, 1.2), ('camera', 'cmp-lens.mp4', 0.3, 1.2), ('camera', 'cmp-blur.mp4', 0.3, 1.2)],
+ 'Looking: not quite': [('film', 'lap.mp4', 10, 1), ('raw', 'nose-before.png', 0, 0.8), ('film', 'lap.mp4', 30, 0.6)],
+ 'Sixty dots make a circuit': [('tricks', 'climb-wire.mp4', 0, 1), ('tricks', 'climb-tape.mp4', 1, 0.8)],
+ 'The box of tricks': [('tricks', 'tree-ball.mp4', 0.5, 1), ('tricks', 'forest-grows.mp4', 1.5, 1), ('tricks', 'car-apart-wire.mp4', 1, 1), ('tricks', 'textures-sheet.png', 0, 0.8), ('tricks', 'puddle-compare.png', 0, 0.8)],
+ 'Online, with a leaderboard': [('film', 'laphud.mp4', 55, 1)], 'The sound is the speed': [('film', 'lapdusk.mp4', 58, 1)], 'Rain, by taste': [('film', 'swooprain.mp4', 4, 1), ('tricks', 'puddle-compare.png', 0, 0.8), ('film', 'raintunnel.mp4', 6, 1)],
+ 'A different sky every day': [('stills', 'start-forecast.png', 0, 1), ('film', 'weather.mp4', 0.5, 1), ('stills', 'finish-board.png', 0, 1)],
+ 'But nobody can drive it': [('film', 'laphud.mp4', 6, 1)],
+ 'So I raced with my bare hands': [('stills', 'helmet-live.png', 0, 1), ('film', 'gridrev.mp4', 1, 1.4)], 'And it drives': [('film', 'lapgolden.mp4', 60, 1)],
+ 'But then it breaks': [('film', 'newcorners.mp4', 4, 1)], 'So Claude built a black box': [('stills', 'diagnostics.png', 0, 1)], 'But then my brother tried it': [('stills', 'helmet-live.png', 0, 1)],
+ 'So your phone is the wheel': [('stills', 'start.png', 0, 1)], 'And the last hours: final notes': [('top', 'golden-lap-trailer-smudge.mp4', 2, 1), ('raw', 'nose-before.png', 0, 0.7), ('film', 'swoop.mp4', 4.6, 1)],
+ 'The clock runs out': [('film', 'lapgolden.mp4', 74, 1)], 'Payoff: back to the tape': [('film', 'fx.mp4', 3.5, 1), ('top', T, 17.7, 1.2)],
 }
-FIXED = {1: 17.7, 3: 6.0}                     # the trailer runs its own length; the title card is short
-TOSHOOT = {4: 'You on camera, the original YouTube Short beside you, pointing at it', 18: 'The steering dying mid-lap: COASTING, the car runs on into the barrier',
-           20: 'Your brother at the laptop, hands up, crashing. Or you telling it to camera', 21: 'Scanning the code; the phone becomes the wheel; driving on the projector'}
+FIXED = {'Hook: Lights out': 17.7, 'Title card': 6.5}                     # the trailer runs its own length; the title card is short
+TOSHOOT = {'You, to camera: the question': 'You to camera with the main hook, as in the Golden Hour film', '8am: this video': 'You on camera, the original YouTube Short beside you, pointing at it', 'But then it breaks': 'The steering dying mid-lap: COASTING, the car runs on into the barrier',
+           'But then my brother tried it': 'Your brother at the laptop, hands up, crashing. Or you telling it to camera', 'So your phone is the wheel': 'Scanning the code; the phone becomes the wheel; driving on the projector'}
 VOICE, RATE = 'Daniel', 182
 def clean(vo): return re.sub(r'\s+', ' ', re.sub(r'\([^)]*\)', ' ', vo)).strip()
 def hms(s): s = max(0, int(round(s))); return f'{s // 3600:02d}:{s % 3600 // 60:02d}:{s % 60:02d}'
-def secs(c): h, m, s = map(int, c.split(':')); return h * 3600 + m * 60 + s
+def mins(c): d, hm = c.split(); h, m = map(int, hm.split(':')); return (1440 if d == 'SUN' else 0) + h * 60 + m      # minutes since Saturday midnight; the deadline, Sunday 08:00, is 1920
+MILES = ['LOOK', 'TRACK', 'SOUND', 'DRIVABLE', 'PHONE', 'ONLINE', 'WEATHER', 'DAILY', 'FINISHED']
 e = html.escape
 vids, overlays, audios, tl = [], [], [], []
 t, vi = 0.0, 0
@@ -47,9 +52,9 @@ for n, p in enumerate(P, 1):
             aiff = wav[:-4] + '.aiff'; subprocess.run(['say', '-v', VOICE, '-r', str(RATE), '-o', aiff, line], check=True)
             subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', aiff, '-ar', '48000', '-ac', '2', wav], check=True); os.remove(aiff)
         vlen = length(wav)
-    dur = FIXED.get(n) or round(max(p['d'] * 0.6, vlen + 1.4) if line else p['d'], 2)
+    dur = FIXED.get(p['title']) or round(max(p['d'] * 0.6, vlen + 1.4) if line else p['d'], 2)
     # pictures: share the panel between its shots by weight; a clip shorter than its slot is played again from its start
-    shots = SHOTS[n]; W = sum(s[3] for s in shots) or 1; at = t
+    shots = SHOTS[p['title']]; W = sum(s[3] for s in shots) or 1; at = t
     for where, f, m0, w in shots:
         slot = dur * w / W; src = asset(where, f)
         if f.endswith('.png'):
@@ -62,8 +67,10 @@ for n, p in enumerate(P, 1):
                 vids.append(f'      <video id="v{vi}" class="clip" src="{src}" data-has-audio="true" data-volume="{vol}" playsinline data-start="{a2:.2f}" data-duration="{seg:.2f}" data-media-start="{ms:.2f}" data-track-index="0"></video>'); vi += 1
                 a2 += seg; left -= seg; ms = 0
         at += slot
-    if n == 3:
+    if p['title'] == 'Title card':
         overlays.append(f'''      <div id="card" class="clip card" data-start="{t:.2f}" data-duration="{dur:.2f}" data-track-index="1"><div class="tl">This Little Thing.</div><div class="th">How I built a pro F1 game</div><div class="tw">with my friend <b>Claude</b> <span class="claude">✳</span> + <b>Spacefast</b> <span class="sf"></span></div><div class="tn">ONE DAY. NO CODE.</div></div>''')
+    if p.get('act'):
+        overlays.append(f'      <div id="act{n}" class="clip card act" data-start="{t:.2f}" data-duration="{dur:.2f}" data-track-index="1"><div class="tn">{e(p["act"])}</div><div class="th">{e(p["actname"])}</div><div class="tn">{e(p["actsub"])}</div></div>')
     if line:
         audios.append(f'      <audio id="vo{n}" class="clip" src="assets/vo/p{n:02d}.wav" data-start="{t + 0.4:.2f}" data-duration="{vlen:.2f}" data-track-index="5" data-volume="1"></audio>')
         raw = [s.strip() for s in re.split(r'(?<=[.?!])\s+', line) if s.strip()]; sents = []
@@ -74,14 +81,21 @@ for n, p in enumerate(P, 1):
         for k, s in enumerate(sents):
             sd = vlen * len(s) / tot
             overlays.append(f'      <div id="c{n}_{k}" class="clip cap" data-start="{c0:.2f}" data-duration="{sd:.2f}" data-track-index="4"><span>{e(s)}</span></div>'); c0 += sd
-    if n not in (1, 3):
+    if p['title'] not in ('Hook: Lights out', 'Title card') and not p.get('act'):
         tag = {'box': f'INSIDE THE BLACK BOX · {p.get("box", "")}', 'action': 'ACTION', 'loop': 'LOOP', 'hook': 'HOOK', 'story': 'STORY'}[p['k']]
         overlays.append(f'      <div id="lb{n}" class="clip label k-{p["k"]}" data-start="{t:.2f}" data-duration="{dur:.2f}" data-track-index="2"><b>{n:02d}</b> {e(p["title"])}<i>{tag}</i></div>')
     if p.get('clock'):
         nxt = next((q['clock'] for q in P[n:] if q.get('clock')), p['clock'])
-        overlays.append(f'      <div id="ck{n}" class="clip clock" data-start="{t:.2f}" data-duration="{dur:.2f}" data-track-index="3"><span id="ckt{n}">{p["clock"]}</span></div>')
-        a0, a1 = secs(p['clock']), secs(nxt)
-        tl.append(f'{{ const o = {{ v: {a0} }}, el = document.getElementById("ckt{n}"); tl.to(o, {{ v: {a1}, duration: {dur:.2f}, ease: "none", onUpdate: () => {{ const s = Math.max(0, Math.round(o.v)); el.textContent = String(Math.floor(s / 3600)).padStart(2, "0") + ":" + String(Math.floor(s % 3600 / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }} }}, {t:.2f}); }}')
+        overlays.append(f'      <div id="ck{n}" class="clip clock" data-start="{t:.2f}" data-duration="{dur:.2f}" data-track-index="3"><span id="ckt{n}">{p["clock"]}</span><small id="ckl{n}"></small></div>')
+        a0, a1 = mins(p['clock']), mins(nxt)
+        tl.append(f'{{ const o = {{ v: {a0} }}, el = document.getElementById("ckt{n}"), lf = document.getElementById("ckl{n}"); const f = () => {{ const m = Math.round(o.v), d = m >= 1440 ? "SUN" : "SAT", h = Math.floor(m % 1440 / 60), mi = m % 60, L = Math.max(0, 1920 - m); el.textContent = d + " " + String(h).padStart(2, "0") + ":" + String(mi).padStart(2, "0"); lf.textContent = L ? Math.floor(L / 60) + "H " + String(L % 60).padStart(2, "0") + "M LEFT" : "TIME\u2019S UP"; }}; f(); tl.to(o, {{ v: {a1}, duration: {dur:.2f}, ease: "none", onUpdate: f }}, {t:.2f}); }}')
+    elif p.get('tag'):
+        overlays.append(f'      <div id="tg{n}" class="clip clock tag" data-start="{t:.2f}" data-duration="{dur:.2f}" data-track-index="3"><span>{e(p["tag"])}</span></div>')
+    if p.get('mile'):
+        done = MILES.index(p['mile'])
+        chips = ''.join(f'<i class="{"on" if k < done else "now" if k == done else ""}">{m}</i>' for k, m in enumerate(MILES))
+        overlays.append(f'      <div id="ms{n}" class="clip miles" data-start="{t + 0.8:.2f}" data-duration="4.2" data-track-index="10"><div id="msi{n}"><b>THE GAME SO FAR</b>{chips}</div></div>')
+        tl.append(f'tl.fromTo("#msi{n}", {{ y: 30, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }}, {t + 0.8:.2f}); tl.to("#msi{n}", {{ opacity: 0, duration: 0.3 }}, {t + 4.6:.2f});')
     if p.get('beat'):
         overlays.append(f'      <div id="bt{n}" class="clip beat" data-start="{t:.2f}" data-duration="1.6" data-track-index="6"><span id="btw{n}">{p["beat"].upper()}…</span></div>')
         tl.append(f'tl.fromTo("#btw{n}", {{ scale: 1.6, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.25, ease: "back.out(2)" }}, {t:.2f}); tl.to("#btw{n}", {{ opacity: 0, duration: 0.3 }}, {t + 1.25:.2f});')
@@ -93,8 +107,11 @@ for n, p in enumerate(P, 1):
             overlays.append(f'      <div id="nt{n}_{k}" class="clip note" data-start="{nt:.2f}" data-duration="{each:.2f}" data-track-index="8"><div id="ntc{n}_{k}" class="nc"><b>{e(who)}{f" · {k + 1}/{len(ns)}" if len(ns) > 1 else ""}</b><q>{e(x)}</q></div></div>')
             tl.append(f'tl.fromTo("#ntc{n}_{k}", {{ y: 30, opacity: 0, rotation: -4 }}, {{ y: 0, opacity: 1, rotation: -1.5, duration: 0.35, ease: "back.out(1.6)" }}, {nt:.2f});')
             nt += each
-    if n in TOSHOOT:
-        overlays.append(f'      <div id="ts{n}" class="clip shoot" data-start="{t:.2f}" data-duration="{dur:.2f}" data-track-index="7"><b>TO SHOOT</b>{e(TOSHOOT[n])}</div>')
+    if p.get('fact'):
+        overlays.append(f'      <div id="fa{n}" class="clip fact" data-start="{t + 0.6:.2f}" data-duration="{dur - 0.8:.2f}" data-track-index="9"><span id="fat{n}">{e(p["fact"])}</span></div>')
+        tl.append(f'tl.fromTo("#fat{n}", {{ y: -20, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }}, {t + 0.6:.2f});')
+    if p['title'] in TOSHOOT:
+        overlays.append(f'      <div id="ts{n}" class="clip shoot" data-start="{t:.2f}" data-duration="{dur:.2f}" data-track-index="7"><b>TO SHOOT</b>{e(TOSHOOT[p["title"]])}</div>')
     t += dur
 END = round(t, 2)
 open(os.path.join(ROOT, 'animatic', 'index.html'), 'w').write(f'''<!doctype html>
@@ -112,8 +129,15 @@ open(os.path.join(ROOT, 'animatic', 'index.html'), 'w').write(f'''<!doctype html
       .label {{ position: absolute; left: 60px; top: 48px; z-index: 5; font: 700 26px 'JetBrains Mono', monospace; color: #f3e6c8; background: rgba(11,7,5,.72); padding: 10px 16px; border-radius: 6px; }}
       .label b {{ color: #b5a58a; margin-right: 8px; }} .label i {{ font-style: normal; font-size: 22px; letter-spacing: .14em; margin-left: 18px; padding: 4px 10px; border-radius: 99px; background: #3a2a1f; vertical-align: 3px; }}
       .label i {{ color: #f3e6c8; }} .k-box i {{ background: #f0b53a; color: #1c110b; }} .k-action i {{ background: #2f9b96; color: #08201f; }} .k-loop i {{ background: #e0412a; color: #1c110b; }} .k-hook i {{ background: #e2562b; color: #1c110b; }}
-      .clock {{ position: absolute; right: 60px; top: 48px; z-index: 5; font: 700 44px 'JetBrains Mono', monospace; color: #e0412a; background: rgba(11,7,5,.78); padding: 8px 18px; border-radius: 6px; letter-spacing: .04em; }}
-      .cap {{ position: absolute; left: 180px; width: 1560px; bottom: 70px; z-index: 6; text-align: center; }}
+      .clock {{ position: absolute; right: 60px; top: 48px; z-index: 5; font: 700 44px 'JetBrains Mono', monospace; color: #e0412a; background: rgba(11,7,5,.8); padding: 8px 18px 10px; border-radius: 6px; letter-spacing: .04em; text-align: right; }}
+      .clock small {{ display: block; font: 700 22px 'JetBrains Mono', monospace; color: #f3e6c8; letter-spacing: .12em; margin-top: 2px; }}
+      .clock.tag span {{ font-size: 26px; color: #f0b53a; letter-spacing: .1em; }}
+      .miles {{ position: absolute; left: 0; right: 0; top: 700px; z-index: 9; text-align: center; }}
+      .miles div {{ display: inline-flex; gap: 10px; align-items: center; background: rgba(11,7,5,.86); padding: 12px 18px; border-radius: 8px; }}
+      .miles b {{ font: 700 22px 'JetBrains Mono', monospace; letter-spacing: .14em; color: #b5a58a; margin-right: 8px; }}
+      .miles i {{ font: 700 24px 'JetBrains Mono', monospace; font-style: normal; padding: 6px 12px; border-radius: 5px; color: #b5a58a; border: 2px solid #3a2a1f; }}
+      .miles i.on {{ color: #08201f; background: #2f9b96; border-color: #2f9b96; }} .miles i.now {{ color: #1c110b; background: #f0b53a; border-color: #f0b53a; }}
+      .cap {{ position: absolute; left: 180px; width: 1560px; bottom: 50px; z-index: 6; text-align: center; }}
       .cap span {{ display: inline-block; font: 600 38px/1.3 Inter, sans-serif; color: #fff; background: rgba(0,0,0,.66); padding: 10px 22px; border-radius: 8px; }}
       .beat {{ position: absolute; inset: 0; z-index: 8; display: flex; align-items: center; justify-content: center; pointer-events: none; }}
       .beat span {{ display: inline-block; font-family: 'Archivo Black', sans-serif; font-size: 230px; color: #e0412a; transform: skewX(-10deg); text-shadow: 8px 8px 0 #1c110b; }}
@@ -123,10 +147,13 @@ open(os.path.join(ROOT, 'animatic', 'index.html'), 'w').write(f'''<!doctype html
       .note .nc {{ background: #f3e2a4; color: #2a1810; padding: 18px 26px 22px; border-radius: 6px; box-shadow: 8px 8px 0 rgba(0,0,0,.45); }}
       .note b {{ display: block; font: 700 22px 'JetBrains Mono', monospace; letter-spacing: .16em; color: #8a3a1c; margin-bottom: 8px; }}
       .note q {{ display: block; font: italic 400 40px/1.25 'Playfair Display', serif; }}
-      .card {{ position: absolute; inset: 0; z-index: 4; background: #1c110b; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; }}
+      .fact {{ position: absolute; left: 160px; width: 1600px; top: 760px; z-index: 6; text-align: center; }}
+      .fact span {{ display: inline-block; font: 400 46px 'Archivo Black', sans-serif; color: #1c110b; background: #f0b53a; padding: 10px 26px; border-radius: 6px; transform: skewX(-6deg); }}
+      .card {{ position: absolute; inset: 0; z-index: 4; background: rgba(28,17,11,.66); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; }}
       .card .tl {{ font: 400 54px 'Playfair Display', serif; font-style: italic; color: #f0b53a; }}
       .card .th {{ font: 400 104px 'Archivo Black', sans-serif; color: #f3e6c8; text-shadow: 6px 6px 0 #e2562b, 12px 12px 0 #5e2414; }}
       .card .tw {{ font: 500 48px Inter, sans-serif; }} .card .claude {{ color: #d97757; }} .card .sf {{ display: inline-block; width: 40px; height: 40px; background: #3ddc84; border-radius: 8px; vertical-align: -4px; }}
+      .act .th {{ font-size: 150px; }} .act .tn {{ color: #f0b53a; font-size: 34px; }}
       .card .tn {{ font: 700 30px 'JetBrains Mono', monospace; letter-spacing: .3em; color: #b5a58a; margin-top: 10px; }}
     </style>
   </head>

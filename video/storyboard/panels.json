@@ -1,6 +1,18 @@
 [
  {
   "t": "0:00",
+  "d": 22,
+  "clock": "SAT 08:00",
+  "k": "hook",
+  "title": "You, to camera: the question",
+  "im": "helmet-live",
+  "fact": "CAN I BUILD A WORLD-CLASS F1 GAME IN ONE DAY?",
+  "screen": "TO SHOOT: you to camera, as in the Golden Hour film, game footage cut in on the key words. The question goes up big in red marker, thumbnail style.",
+  "vo": "It's eight o'clock on a Saturday morning. Can I build a world-class Formula One game, in one day, using Claude? No game engine. No code. Just me, saying what looks wrong, and Claude building it. Twenty-four hours, starting now. And at the end, I'll give you the link, so you can race me.",
+  "snd": "Room tone, then a beep that cues the trailer."
+ },
+ {
+  "t": "0:22",
   "d": 20,
   "clock": null,
   "k": "hook",
@@ -8,51 +20,134 @@
   "im": "hook1",
   "screen": "The coming-soon trailer, end card removed. Five lights, three beeps, launch, six cuts flat out: swoop, rain coming up the hill, tunnel, golden hour, dusk, banking. HUD in every shot.",
   "vo": "Nothing. Engine only.",
-  "snd": "Beeps, then the engine at full volume. No music."
+  "snd": "Beeps, then the engine at full volume. No music.",
+  "tag": "FLASH FORWARD \u00b7 SUNDAY 07:52 \u00b7 THE FINISHED GAME"
  },
  {
-  "t": "0:20",
+  "t": "0:42",
   "d": 18,
-  "clock": "24:00:00",
+  "clock": "SAT 08:00",
   "k": "loop",
   "loop": "open1",
   "title": "\"That isn't footage\"",
   "im": "fxoff",
-  "screen": "Freeze on a tape frame. The filter drops away to the flat world underneath, then snaps back. Huge red headline, marker style: CAN I BUILD A PRO F1 GAME IN ONE DAY? A 24-hour clock appears in the corner and starts counting down.",
-  "vo": "That isn't onboard footage. There's no car. No track. No camera. I typed it. So here's the question. Can I build a proper Formula One game, in one day? Stay to the end, and I'll give you the link, so you can race me.",
+  "screen": "Freeze on a tape frame. The filter drops away to the flat world underneath, then snaps back. A 24-hour clock appears in the corner and starts counting down.",
+  "vo": "That's the finished game. And that isn't onboard footage. There's no car. No track. No camera. Claude typed it. I just kept saying what looked wrong. But at eight o'clock this morning, none of it existed.",
   "snd": "Engine cuts dead on \"I typed it\"."
  },
  {
-  "t": "0:38",
+  "t": "1:00",
   "d": 8,
-  "clock": "24:00:00",
+  "clock": "SAT 08:00",
   "k": "story",
   "title": "Title card",
   "im": null,
   "card": true,
-  "screen": "Same banner as the Golden Hour Ride, plus logos: This Little Thing. / How I built a pro F1 game / with my friend Claude \u2733 + Spacefast \u25fc / One day. No code.",
+  "screen": "Over the game playing underneath, darkened, as in the Golden Hour Ride. Same banner, plus logos: This Little Thing. / How I built a pro F1 game / with my friend Claude \u2733 + Spacefast \u25fc / One day. No code.",
   "vo": "(none)",
   "snd": "Music starts here, as in the Golden Hour film."
  },
  {
-  "t": "0:46",
+  "t": "1:08",
   "d": 40,
-  "clock": "24:00:00",
+  "clock": "SAT 08:02",
   "k": "story",
-  "title": "Tuesday, 17:05: this video",
+  "title": "8am: this video",
   "im": "start",
   "dec": [
    1
   ],
   "note": "do you think we could make a browser based racing sim that looked like this?",
   "screen": "James on camera, the original YouTube Short playing on a screen beside him. He points at it as he talks: the helmet, the front tyre, the hands. Keep the Short brief and credit it on screen; it is someone else's footage. Then a cut to the chat with the one line typed. Caption: TUE 24 NOV \u00b7 17:05. The clock starts. TO SHOOT.",
-  "vo": "To explain, we go back to a Tuesday evening, and this. Old Formula One onboard footage. Look where the camera is, on the driver's shoulder. The helmet. That front tyre. Two hands sawing at the wheel. And the picture, soft and washed out, like a tape that's been played too many times. So I asked Claude one question: could we make a racing game in a browser that looks like this? Not in a game engine. One web page. And from then on, we had a deal. I'm the art director. Claude is the coder. I never write a line. My job is taste: look at it, and say what's wrong. Its job is to build it. Then we test it, and go again.",
+  "vo": "Two minutes past eight. It started with this. Old Formula One onboard footage. Look where the camera is, on the driver's shoulder. The helmet. That front tyre. Two hands sawing at the wheel. And the picture, soft and washed out, like a tape that's been played too many times. So I asked Claude one question: could we make a racing game in a browser that looks like this? Not in a game engine. One web page. And from then on, we had a deal. I'm the art director. Claude is the coder. I never write a line. My job is taste: look at it, and say what's wrong. Its job is to build it. Then we test it, and go again.",
   "snd": "Music under; engine bed low."
  },
  {
-  "t": "1:26",
+  "t": "1:48",
+  "d": 24,
+  "clock": "SAT 08:05",
+  "k": "box",
+  "box": "02",
+  "title": "Why is it so watchable?",
+  "im": "goldenlines",
+  "dec": [
+   3
+  ],
+  "fact": "HORIZON ON THE GOLDEN LINE \u00b7 VANISHING POINT ON THE GOLDEN POINT",
+  "screen": "Freeze on the tunnel frame. Draw the golden lines on, one at a time: the horizon sits on the top line; the tunnel disappears on the top-right crossing. Hold.",
+  "vo": "So why is it so watchable? I assumed some clever maths. The golden ratio, maybe. It isn't. The whole camera is five numbers, tuned by eye. And yet, look. The horizon sits on the golden line. And the tunnel disappears right on the golden point. Nobody planned that. So what is going on?",
+  "snd": "Engine drops away under the freeze."
+ },
+ {
+  "t": "2:12",
+  "d": 24,
+  "clock": "SAT 08:10",
+  "k": "box",
+  "box": "02",
+  "title": "Trick one: a low eye",
+  "im": "height",
+  "fact": "HOW FAST THE ROAD LOOKS = SPEED \u00f7 EYE HEIGHT",
+  "screen": "The height side-by-side (raw/camera/cmp-height): eye at 0.95 m against 1.70 m, same lap, same speed. Draw a simple diagram of two eyes above the road, the low one with the road rushing under it.",
+  "vo": "Trick one. The camera is low. Ninety-five centimetres, about where your head is in a single-seater. How fast the road seems to rush at you depends on your speed, divided by how high your eyes are. Same speed, lift the camera to head height, and look. The helmet's gone, and so is the speed. It's a TV camera now.",
+  "snd": "Both sides play with engine sound."
+ },
+ {
+  "t": "2:36",
+  "d": 24,
+  "clock": "SAT 08:15",
+  "k": "box",
+  "box": "02",
+  "title": "Trick two: a very wide lens",
+  "im": "tunnel",
+  "fact": "92\u00b0 TALL = ABOUT 120\u00b0 WIDE \u00b7 GOPRO WIDE",
+  "screen": "The lens side-by-side in the tunnel (raw/camera/cmp-lens): 92\u00b0 against 60\u00b0. Arrows on the walls and lights as they stretch and accelerate towards the edges of the frame.",
+  "vo": "Trick two. The lens is very wide. About a hundred and twenty degrees across, like a GoPro. A wide lens stretches the edges of the picture, so the walls and the lights speed up as they reach the sides. And the edges of your eyes are what feel speed. Narrow it to sixty, and the tunnel goes calm.",
+  "snd": "Tunnel echo on both."
+ },
+ {
+  "t": "3:00",
+  "d": 22,
+  "clock": "SAT 08:20",
+  "k": "box",
+  "box": "02",
+  "title": "Trick three: blur that grows with speed",
+  "im": "height",
+  "fact": "BLUR GENTLE IN TOWN \u00b7 HEAVY FLAT OUT",
+  "screen": "The blur side-by-side (raw/camera/cmp-blur): blur on against off at 280 km/h. Then a graphic of streaks radiating from the vanishing point, getting longer as the speedo climbs.",
+  "vo": "Trick three. The blur streaks out from the point you're heading for, and it grows with speed. Gentle in town, heavy flat out. Add the shake from the road and the kerbs, and the tape smearing. Turn the blur off, and it's a video game again.",
+  "snd": "Engine at full volume."
+ },
+ {
+  "t": "3:22",
+  "d": 22,
+  "clock": "SAT 08:25",
+  "k": "box",
+  "box": "02",
+  "title": "Trick four: the things that never move",
+  "im": "tunnel",
+  "fact": "STILL TYRE + STILL HELMET + WORLD RUSHING PAST = SPEED",
+  "screen": "The locked view (raw/camera/locked): circle the tyre, the mirror and the helmet; they never move. Then the tunnel lights ticking past, counted on screen like a metronome.",
+  "vo": "Trick four. The tyre, the mirror and the helmet never move in the frame, while everything behind them rushes past. Your brain reads speed from that contrast. And the tunnel lights flick past like a metronome, which tells you exactly how fast you're going. None of it was a formula. Claude copied the spot where teams in the nineties bolted their cameras, the one place on a car where speed looks terrifying.",
+  "snd": "Tunnel lights ticking, in time with the engine."
+ },
+ {
+  "t": "3:44",
+  "d": 7,
+  "clock": "SAT 08:35",
+  "k": "story",
+  "title": "Part one: art direction",
+  "im": "wire",
+  "act": "PART ONE",
+  "actname": "ART DIRECTION",
+  "actsub": "THE LOOK \u00b7 THE TRACK \u00b7 THE CAR \u00b7 THE SOUND",
+  "screen": "Part card over the game, darkened: PART ONE \u00b7 ART DIRECTION, and under it THE LOOK \u00b7 THE TRACK \u00b7 THE CAR \u00b7 THE SOUND. Every step in this part runs problem, failure, fix.",
+  "vo": "Part one. Art direction. My job. Making it look and sound like that footage.",
+  "snd": "A single low beep, like the start lights."
+ },
+ {
+  "t": "3:51",
   "d": 35,
-  "clock": "23:40:00",
+  "clock": "SAT 08:40",
   "k": "box",
   "box": "01",
   "title": "Underneath, it's wire",
@@ -62,13 +157,14 @@
    2
   ],
   "screen": "One continuous shot at speed (raw/tricks/layers.mp4). The whole world in cream wireframe on black: the car, every tree, the road. Then it colours in: flat, plastic, toy-like. Then the tape goes on and it becomes footage. Callouts on the tape: 432 lines. 32% of each frame bleeds into the next. Caption at 17:25: TWENTY MINUTES IN.",
-  "vo": "Underneath, the whole world looks like this. Wire. Colour it in, and it looks like this, which is, frankly, rubbish. Then Claude said something that surprised me. Most of that old onboard look isn't the car, or the track. It's the camera, and the tape. So it ran the picture through a filter. Bend the lens. Smear the colour. Let a third of every frame bleed into the next. And twenty minutes in, the same toy world turned into footage.",
-  "snd": "Engine low under the wire, full the moment the tape goes on."
+  "vo": "Twenty to nine. Twenty-three hours left, and all I have is a toy. Underneath, the whole world looks like this. Wire. Colour it in, and it looks like this, which is, frankly, rubbish. Then Claude said something that surprised me. Most of that old onboard look isn't the car, or the track. It's the camera, and the tape. So it ran the picture through a filter. Bend the lens. Smear the colour. Let a third of every frame bleed into the next. And twenty minutes in, the same toy world turned into footage.",
+  "snd": "Engine low under the wire, full the moment the tape goes on.",
+  "mile": "LOOK"
  },
  {
-  "t": "2:01",
+  "t": "4:26",
   "d": 8,
-  "clock": null,
+  "clock": "SAT 08:50",
   "k": "action",
   "title": "Action break: the tunnel",
   "im": "tunnel",
@@ -77,36 +173,21 @@
   "snd": "Engine at full volume, tunnel echo."
  },
  {
-  "t": "2:09",
-  "d": 45,
-  "clock": null,
-  "k": "box",
-  "box": "02",
-  "title": "Why is it so watchable?",
-  "im": "goldenlines",
-  "dec": [
-   3
-  ],
-  "screen": "Freeze the tunnel frame. Draw the golden lines on: the horizon sits on the top line, the vanishing point on the top-right crossing. Then the three side-by-sides: eye at 0.95 m vs 1.70 m, lens 92\u00b0 vs 60\u00b0, blur on vs off. End on the five camera numbers typed out.",
-  "vo": "So why is it so watchable? I assumed some maths, the golden ratio maybe. It wasn't. The whole camera is five numbers, tuned by eye. And yet, look. The horizon lands on the golden line. The tunnel disappears right on the golden point. Raise the camera to head height, and the speed goes. Narrow the lens, and the walls slow down. Turn the blur off, and it's a video game again. It didn't use a formula. It copied the spot where teams in the nineties bolted their cameras, the one place on a car where speed looks terrifying.",
-  "snd": "Each comparison plays with its own engine sound."
- },
- {
-  "t": "2:54",
+  "t": "4:34",
   "d": 22,
-  "clock": "23:32:00",
+  "clock": "SAT 09:10",
   "k": "story",
   "title": "Looking: not quite",
   "note": "The helmet is perfect :)",
   "im": "nosebefore",
   "screen": "Rapid \"before\" stills, each struck out in red marker: wheel hovering in the barrier, a black slab for a shadow, no tyre marks. Then the helmet, circled: PERFECT. DO NOT TOUCH.",
-  "vo": "Then I started looking. That's the whole job, really. You look, and say what's wrong. The wheel hovered in the barrier. The shadow was a black slab. One thing at a time, it fixed them. The one thing I never asked it to change, was the helmet.",
+  "vo": "Ten past nine. It looks like footage. But it doesn't look right. Then I started looking. That's the whole job, really. You look, and say what's wrong. The wheel hovered in the barrier. The shadow was a black slab. One thing at a time, it fixed them. The one thing I never asked it to change, was the helmet.",
   "snd": "Music, engine low."
  },
  {
-  "t": "3:16",
+  "t": "4:56",
   "d": 30,
-  "clock": "23:25:00",
+  "clock": "SAT 09:30",
   "k": "box",
   "box": "03",
   "title": "Sixty dots make a circuit",
@@ -116,40 +197,26 @@
    4
   ],
   "screen": "The climb (raw/tricks/climb-wire.mp4, climb-tape.mp4): from the cockpit, straight up, until the whole lap lies below like a model. Then the sixty control points light up one by one, the curve threads through them, and each famous corner flashes its caption.",
-  "vo": "Here's the whole thing from above. The idea was mine: the best bits of the best circuits, in one lap. Claude made it from sixty dots. It placed them, a swoop like Spa, a long right like Monza, the tunnel from Monaco, then drew one smooth curve through every dot, and chopped it into slices every three metres. One thousand, three hundred and forty-five slices. Six metres of tarmac each side, a kerb wherever the curve gets tight. Four kilometres of road, from sixty dots.",
-  "snd": "Wind as the camera climbs; the engine falls away below."
+  "vo": "Half nine, and there's still no track. Here's the whole thing from above. The idea was mine: the best bits of the best circuits, in one lap. Claude made it from sixty dots. It placed them, a swoop like Spa, a long right like Monza, the tunnel from Monaco, then drew one smooth curve through every dot, and chopped it into slices every three metres. One thousand, three hundred and forty-five slices. Six metres of tarmac each side, a kerb wherever the curve gets tight. Four kilometres of road, from sixty dots.",
+  "snd": "Wind as the camera climbs; the engine falls away below.",
+  "mile": "TRACK"
  },
  {
-  "t": "3:46",
+  "t": "5:26",
   "d": 28,
-  "clock": "23:24:00",
+  "clock": "SAT 10:00",
   "k": "box",
   "box": "04",
   "title": "The box of tricks",
   "im": "flat",
   "screen": "Quick-fire, all filmed (video/raw/tricks): one tree turning, wire then lit (tree-ball), then the forest filling in around the car (forest-grows). The car flying apart into its 113 pieces, solid and wire (car-apart, car-apart-wire). The 21 textures laid out as a sheet: the window, the helmet stripes, the dials, the crowd (textures-sheet). The upside-down view from under the road (puddle-camera, puddle-compare).",
-  "vo": "And it's all tricks. Every tree is the same lumpy ball, wobbled with a sine wave, and copied three thousand three hundred times. One in ten is tinted purple, because the trees in the old footage are. Behind them, the forest is one flat green wall. The city is one painted window, repeated. The crowd in the grandstand is coloured confetti. The car is a hundred and thirteen boxes and tubes. Not one photograph. Twenty-one textures, all painted in code. And the puddles? A second camera, upside down, under the road.",
+  "vo": "Ten o'clock. Twenty-two hours left. And it's all tricks. Every tree is the same lumpy ball, wobbled with a sine wave, and copied three thousand three hundred times. One in ten is tinted purple, because the trees in the old footage are. Behind them, the forest is one flat green wall. The city is one painted window, repeated. The crowd in the grandstand is coloured confetti. The car is a hundred and thirteen boxes and tubes. Not one photograph. Twenty-one textures, all painted in code. And the puddles? A second camera, upside down, under the road.",
   "snd": "A tick on each trick; engine up between."
  },
  {
-  "t": "4:14",
-  "d": 20,
-  "clock": "23:20:00",
-  "k": "story",
-  "title": "Online in 34 minutes",
-  "note": "I want there to be a leaderboard. The lap time should be about 1 min. It will be a 1 lap challenge, maybe call it the golden lap.",
-  "im": "hud",
-  "dec": [
-   5
-  ],
-  "screen": "Caption 17:39: LIVE. The public address appears. First lap posted: 1:44.066 \u00b7 JAMIE M. The computer's lap beside it: 1:10.8.",
-  "vo": "My next note: one lap, about a minute, a leaderboard, and call it the Golden Lap. Thirty-four minutes in, it was online, with a leaderboard for the whole world, published by Spacefast. So I had a go. One minute forty-four. The computer, which never misses a braking point, did one minute ten.",
-  "snd": "A flat little thud on 1:44."
- },
- {
-  "t": "4:34",
+  "t": "5:54",
   "d": 30,
-  "clock": "22:20:00",
+  "clock": "SAT 11:30",
   "k": "box",
   "box": "05",
   "title": "The sound is the speed",
@@ -159,13 +226,167 @@
    6
   ],
   "screen": "Engine to full volume; the shouted lines slammed up on screen. Then the four loops drawn as pitch lines (125, 154, 250, 285 Hz) cross-fading as the revs climb.",
-  "vo": "(shouted) That engine isn't a real car! I described it in words! And ElevenLabs made it! (engine cuts) Sorry. Claude can't hear, so it measured the pitch of every loop, kept the four that held steady, and threw the rest away.",
-  "snd": "Engine up 6 dB, then dead silence."
+  "vo": "Half eleven. It looks right, but it sounds thin. (shouted) That engine isn't a real car! I described it in words! And ElevenLabs made it! (engine cuts) Sorry. Claude can't hear, so it measured the pitch of every loop, kept the four that held steady, and threw the rest away.",
+  "snd": "Engine up 6 dB, then dead silence.",
+  "mile": "SOUND"
  },
  {
-  "t": "5:04",
+  "t": "6:24",
+  "d": 7,
+  "clock": "SAT 12:55",
+  "k": "story",
+  "title": "Part two: game mechanics",
+  "im": "grid",
+  "act": "PART TWO",
+  "actname": "GAME MECHANICS",
+  "actsub": "STEERING \u00b7 BRAKING \u00b7 THE PHONE",
+  "screen": "Part card over the game, darkened: PART TWO \u00b7 GAME MECHANICS, and under it STEERING \u00b7 BRAKING \u00b7 THE PHONE. Every step in this part runs problem, failure, fix.",
+  "vo": "Part two. Making it drivable. This is where it all went wrong.",
+  "snd": "A single low beep, like the start lights."
+ },
+ {
+  "t": "6:31",
+  "d": 24,
+  "clock": "SAT 13:00",
+  "k": "loop",
+  "loop": "open2",
+  "beat": "But",
+  "title": "But nobody can drive it",
+  "im": "hud",
+  "dec": [
+   7
+  ],
+  "screen": "The clock flashes red at 12:00:00. Over a twitchy keyboard lap: the first time on the board, 1:44.066. Four attempts at the steering, struck out one by one in red marker.",
+  "vo": "One o'clock. Nineteen hours left. It looks incredible. It sounds incredible. But nobody can drive it. On a keyboard the car twitches like it's scared of the road. Four goes at fixing the steering, and it still feels wrong. A racing game you can't drive is a screensaver. My notes had made it beautiful. They couldn't make it drivable.",
+  "snd": "Music drops to a ticking pulse that stays until loop 2 closes."
+ },
+ {
+  "t": "6:55",
+  "d": 25,
+  "clock": "SAT 14:00",
+  "k": "box",
+  "box": "06",
+  "beat": "So",
+  "title": "So I raced with my bare hands",
+  "note": "I've seen some music apps where folks control sound by their hands, I kinda feel like something like this would be amazing, so I didn't have to click little keys on my keyboard",
+  "im": "helmet-live",
+  "dec": [
+   8
+  ],
+  "screen": "The camera view: knuckles found, a yellow line between them, its tilt becoming the wheel angle. Fists close: the brake lamp lights. The player dressed as the driver, in the helmet. Clock ticking in the corner.",
+  "vo": "Two o'clock. So I gambled on a slightly silly idea of mine. What if I just held my hands up, like a wheel? The camera finds my two hands. The tilt of the line between them is the steering. Squeeze, and it brakes. And because it can see me, it puts me in the helmet. If this didn't work, I'd just thrown away hours I didn't have.",
+  "snd": "Ticking under; engine revving on the grid with the hands."
+ },
+ {
+  "t": "7:20",
+  "d": 16,
+  "clock": "SAT 17:45",
+  "k": "action",
+  "beat": "And",
+  "title": "And it drives",
+  "im": "golden",
+  "screen": "Full speed, fast cuts. The lap times fall in the corner: 1:44 on the keyboard, 1:06, then 1:00.340 with hands. The ticking fades, but does not stop.",
+  "vo": "Quarter to six. Fourteen hours left. And it worked. One minute forty-four on the keyboard. One minute, point three four, with my hands. It was so clever. For about an hour.",
+  "snd": "Ticking fades low; engine and music up.",
+  "mile": "DRIVABLE"
+ },
+ {
+  "t": "7:36",
+  "d": 26,
+  "clock": "SAT 19:30",
+  "k": "story",
+  "beat": "But",
+  "title": "But then my brother tried it",
+  "noteby": "My brother's notes",
+  "note": "too abrupt. too sensitive. could you squeeze fists to brake, like you would naturally?",
+  "im": "helmet-live",
+  "dec": [
+   8,
+   9
+  ],
+  "screen": "TO SHOOT: your brother at the laptop, hands up, the car in the wall again and again. If there is no footage, you on camera telling it, cut against the camera view and the car sliding off. His three notes slammed up in red marker: TOO ABRUPT. TOO SENSITIVE. \"CAN I SQUEEZE TO BRAKE?\"",
+  "vo": "Half seven. Twelve and a half hours left. So I got my brother to beta test it. And it was horrible to watch. Too sensitive. Too abrupt. The car in the wall, again, and again. Clever? Yes. Usable? No. He did have one good idea though. Squeeze your fists to brake, like you would on a real wheel. So we built that, calmed the steering right down, and added a Beginner mode where the car sorts out its own speed. Better. But still not something you'd hand to your mum.",
+  "snd": "Engine stuttering and crashing; ticking loud."
+ },
+ {
+  "t": "8:02",
+  "d": 12,
+  "clock": "SAT 23:10",
+  "k": "loop",
+  "loop": "open3",
+  "beat": "But",
+  "title": "But then it breaks",
+  "im": "grid",
+  "screen": "Clock at 05:00:00, red. Mid-lap the wheel goes level, the label reads COASTING, the car runs on without the driver and slides off into the barrier.",
+  "vo": "Ten past eleven at night. Nine hours left. But then the steering started dying. Every few laps, the car just carried on without me.",
+  "snd": "Engine, then a dull thud. Silence."
+ },
+ {
+  "t": "8:14",
+  "d": 28,
+  "clock": "SUN 00:30",
+  "k": "box",
+  "box": "07",
+  "loop": "close3",
+  "beat": "So",
+  "title": "So Claude built a black box",
+  "im": "diagnostics",
+  "screen": "The real diagnostics panel. 45 identical errors in three bursts. Zoom on the line: Cannot read properties of undefined (reading 'x'). Draw the hand with no fingers. The fix lands; the ticking comes back.",
+  "vo": "Half past midnight, and I can't see what's wrong. Claude guessed my laptop overheating. Wrong. Then my arms getting tired. Also wrong. It has no camera and no hands, so it couldn't see the problem. So it built a black box, a panel that records everything. One screenshot later, there it was. Every couple of minutes, the tracker handed back a hand with no fingers.",
+  "snd": "Ticking returns."
+ },
+ {
+  "t": "8:42",
+  "d": 24,
+  "clock": "SUN 03:00",
+  "k": "loop",
+  "loop": "close2",
+  "beat": "So",
+  "title": "So your phone is the wheel",
+  "note": "im playing through my projector, and my laptop is not close to me. can i play again without walking to the laptop?",
+  "im": "start",
+  "dec": [
+   11
+  ],
+  "screen": "TO SHOOT: scan the code on screen, the phone becomes a wheel, the car turns on the big screen behind as the phone tilts. Then a wide shot: someone driving on the projector from across the room, phone in hand.",
+  "vo": "Three a.m. Five hours left. So we tried the thing everyone already has in their pocket. Scan a code, and your phone becomes the steering wheel. Tilt it to steer. Touch the screen to brake. And when the lap is done, tap GO AGAIN from across the room. The hands are still in there, for show-offs like me. But the phone is how everyone else drives it.",
+  "snd": "Ticking stops dead on the first tilt.",
+  "mile": "PHONE"
+ },
+ {
+  "t": "9:06",
+  "d": 7,
+  "clock": "SUN 03:55",
+  "k": "story",
+  "title": "Part three: community",
+  "im": "start-forecast",
+  "act": "PART THREE",
+  "actname": "COMMUNITY",
+  "actsub": "LEADERBOARDS \u00b7 WEATHER \u00b7 A DIFFERENT SKY EVERY DAY",
+  "screen": "Part card over the game, darkened: PART THREE \u00b7 COMMUNITY, and under it LEADERBOARDS \u00b7 WEATHER \u00b7 A DIFFERENT SKY EVERY DAY. Every step in this part runs problem, failure, fix.",
+  "vo": "Part three. Making it something people come back to.",
+  "snd": "A single low beep, like the start lights."
+ },
+ {
+  "t": "9:13",
+  "d": 20,
+  "clock": "SUN 04:00",
+  "k": "story",
+  "title": "Online, with a leaderboard",
+  "note": "I want there to be a leaderboard. The lap time should be about 1 min. It will be a 1 lap challenge, maybe call it the golden lap.",
+  "im": "hud",
+  "dec": [
+   5
+  ],
+  "screen": "Caption 17:39: LIVE. The public address appears. First lap posted: 1:44.066 \u00b7 JAMIE M. The computer's lap beside it: 1:10.8.",
+  "vo": "Four a.m. It drives. But a racing game with nobody to race is lonely. My note, from the very first hour: one lap, about a minute, a leaderboard for the whole world, and call it the Golden Lap. So that's what it became. Published by Spacefast, with one board for everyone, and a ghost of your best lap to chase.",
+  "snd": "A flat little thud on 1:44.",
+  "mile": "ONLINE"
+ },
+ {
+  "t": "9:33",
   "d": 34,
-  "clock": "18:00:00",
+  "clock": "SUN 05:00",
   "k": "story",
   "title": "Rain, by taste",
   "im": "swooprain",
@@ -181,13 +402,14 @@
    "when its raining and im in the tunnel it looks like its not raining"
   ],
   "screen": "A chain of note cards, each struck through as the fix lands, each over its before and after: flat rain lines, then rain borrowed from the cycling game; flat puddles, then the upside-down camera (raw/tricks/puddle-compare); too many puddles, then half as many; dry the moment you leave the tunnel, then rain that keeps falling outside it.",
-  "vo": "Then weather. My first note on the rain: it's bad. Look at how we did it in my cycling game. So Claude went and read it, and borrowed it. Then puddles. Not very good. Honestly, they don't look like puddles, there's no reflection. So it put a second camera upside down under the road. Still too many puddles. Half as many. And in the tunnel, it looked like it had stopped raining outside. Fixed. Five notes, five builds, five tests. None of that is code. It's taste.",
-  "snd": "Rain bed; a pencil scratch as each note is struck through."
+  "vo": "Five a.m. Three hours left, and it's always sunny. Then weather. My first note on the rain: it's bad. Look at how we did it in my cycling game. So Claude went and read it, and borrowed it. Then puddles. Not very good. Honestly, they don't look like puddles, there's no reflection. So it put a second camera upside down under the road. Still too many puddles. Half as many. And in the tunnel, it looked like it had stopped raining outside. Fixed. Five notes, five builds, five tests. None of that is code. It's taste.",
+  "snd": "Rain bed; a pencil scratch as each note is struck through.",
+  "mile": "WEATHER"
  },
  {
-  "t": "5:38",
+  "t": "10:07",
   "d": 26,
-  "clock": "15:00:00",
+  "clock": "SUN 06:00",
   "k": "story",
   "title": "A different sky every day",
   "im": "start-forecast",
@@ -201,123 +423,17 @@
    "golden should say sunny"
   ],
   "screen": "The start screen with its seven-day forecast (stills/start-forecast). Then the finish panel: the forecast on top, today's board underneath (stills/finish-board). The weather grid cycles behind: sunny, rain, fog, clear, rainy dusk.",
-  "vo": "Then I wondered, should the leaderboard start again every day? So now there's today's lap. The same circuit, under a different sky every day, the same for everyone in the world, with its own board. And because the weather is worked out from the date, the game knows what's coming. So I asked for a forecast, like the telly. Then I trimmed it, because it said dusk. Nobody says dusk. Just the weather.",
-  "snd": "Music lifts; engine low."
+  "vo": "Six o'clock. Two hours left. Then I wondered, should the leaderboard start again every day? So now there's today's lap. The same circuit, under a different sky every day, the same for everyone in the world, with its own board. And because the weather is worked out from the date, the game knows what's coming. So I asked for a forecast, like the telly. Then I trimmed it, because it said dusk. Nobody says dusk. Just the weather.",
+  "snd": "Music lifts; engine low.",
+  "mile": "DAILY"
  },
  {
-  "t": "6:04",
-  "d": 24,
-  "clock": "12:00:00",
-  "k": "loop",
-  "loop": "open2",
-  "beat": "But",
-  "title": "But nobody can drive it",
-  "im": "hud",
-  "dec": [
-   7
-  ],
-  "screen": "The clock flashes red at 12:00:00. Over a twitchy keyboard lap: the first time on the board, 1:44.066. Four attempts at the steering, struck out one by one in red marker.",
-  "vo": "Twelve hours gone. It looks incredible. It sounds incredible. But nobody can drive it. On a keyboard the car twitches like it's scared of the road. Four goes at fixing the steering, and it still feels wrong. A racing game you can't drive is a screensaver. My notes had made it beautiful. They couldn't make it drivable.",
-  "snd": "Music drops to a ticking pulse that stays until loop 2 closes."
- },
- {
-  "t": "6:28",
-  "d": 25,
-  "clock": "10:40:00",
-  "k": "box",
-  "box": "06",
-  "beat": "So",
-  "title": "So I raced with my bare hands",
-  "note": "I've seen some music apps where folks control sound by their hands, I kinda feel like something like this would be amazing, so I didn't have to click little keys on my keyboard",
-  "im": "helmet-live",
-  "dec": [
-   8
-  ],
-  "screen": "The camera view: knuckles found, a yellow line between them, its tilt becoming the wheel angle. Fists close: the brake lamp lights. The player dressed as the driver, in the helmet. Clock ticking in the corner.",
-  "vo": "So, with half the day left, I gambled on a slightly silly idea of mine. What if I just held my hands up, like a wheel? The camera finds my two hands. The tilt of the line between them is the steering. Squeeze, and it brakes. And because it can see me, it puts me in the helmet. If this didn't work, I'd just thrown away hours I didn't have.",
-  "snd": "Ticking under; engine revving on the grid with the hands."
- },
- {
-  "t": "6:53",
-  "d": 16,
-  "clock": "08:20:00",
+  "t": "10:33",
+  "d": 26,
+  "clock": "SUN 07:00",
   "k": "action",
   "beat": "And",
-  "title": "And it drives",
-  "im": "golden",
-  "screen": "Full speed, fast cuts. The lap times fall in the corner: 1:44 on the keyboard, 1:06, then 1:00.340 with hands. The ticking fades, but does not stop.",
-  "vo": "And it worked. One minute forty-four on the keyboard. One minute, point three four, with my hands. It was so clever. For about an hour.",
-  "snd": "Ticking fades low; engine and music up."
- },
- {
-  "t": "7:09",
-  "d": 12,
-  "clock": "05:00:00",
-  "k": "loop",
-  "loop": "open3",
-  "beat": "But",
-  "title": "But then it breaks",
-  "im": "grid",
-  "screen": "Clock at 05:00:00, red. Mid-lap the wheel goes level, the label reads COASTING, the car runs on without the driver and slides off into the barrier.",
-  "vo": "But then the steering started dying. Every few laps, the car just carried on without me.",
-  "snd": "Engine, then a dull thud. Silence."
- },
- {
-  "t": "7:21",
-  "d": 28,
-  "clock": "04:20:00",
-  "k": "box",
-  "box": "07",
-  "loop": "close3",
-  "beat": "So",
-  "title": "So Claude built a black box",
-  "im": "diagnostics",
-  "screen": "The real diagnostics panel. 45 identical errors in three bursts. Zoom on the line: Cannot read properties of undefined (reading 'x'). Draw the hand with no fingers. The fix lands; the ticking comes back.",
-  "vo": "Claude guessed my laptop overheating. Wrong. Then my arms getting tired. Also wrong. It has no camera and no hands, so it couldn't see the problem. So it built a black box, a panel that records everything. One screenshot later, there it was. Every couple of minutes, the tracker handed back a hand with no fingers.",
-  "snd": "Ticking returns."
- },
- {
-  "t": "7:49",
-  "d": 26,
-  "clock": "03:00:00",
-  "k": "story",
-  "beat": "But",
-  "title": "But then my brother tried it",
-  "noteby": "My brother's notes",
-  "note": "too abrupt. too sensitive. could you squeeze fists to brake, like you would naturally?",
-  "im": "helmet-live",
-  "dec": [
-   8,
-   9
-  ],
-  "screen": "TO SHOOT: your brother at the laptop, hands up, the car in the wall again and again. If there is no footage, you on camera telling it, cut against the camera view and the car sliding off. His three notes slammed up in red marker: TOO ABRUPT. TOO SENSITIVE. \"CAN I SQUEEZE TO BRAKE?\"",
-  "vo": "So I got my brother to beta test it. And it was horrible to watch. Too sensitive. Too abrupt. The car in the wall, again, and again. Clever? Yes. Usable? No. He did have one good idea though. Squeeze your fists to brake, like you would on a real wheel. So we built that, calmed the steering right down, and added a Beginner mode where the car sorts out its own speed. Better. But still not something you'd hand to your mum.",
-  "snd": "Engine stuttering and crashing; ticking loud."
- },
- {
-  "t": "8:15",
-  "d": 24,
-  "clock": "01:40:00",
-  "k": "loop",
-  "loop": "close2",
-  "beat": "So",
-  "title": "So your phone is the wheel",
-  "note": "im playing through my projector, and my laptop is not close to me. can i play again without walking to the laptop?",
-  "im": "start",
-  "dec": [
-   11
-  ],
-  "screen": "TO SHOOT: scan the code on screen, the phone becomes a wheel, the car turns on the big screen behind as the phone tilts. Then a wide shot: someone driving on the projector from across the room, phone in hand.",
-  "vo": "So we tried the thing everyone already has in their pocket. Scan a code, and your phone becomes the steering wheel. Tilt it to steer. Touch the screen to brake. And when the lap is done, tap GO AGAIN from across the room. The hands are still in there, for show-offs like me. But the phone is how everyone else drives it.",
-  "snd": "Ticking stops dead on the first tilt."
- },
- {
-  "t": "8:39",
-  "d": 26,
-  "clock": "00:50:00",
-  "k": "action",
-  "beat": "And",
-  "title": "And the last fifty minutes: final notes",
+  "title": "And the last hours: final notes",
   "im": "golden",
   "dec": [
    12
@@ -328,25 +444,26 @@
    "we cant really read it, so im minded to remove it"
   ],
   "screen": "The clock spins down from 00:50:00, red. Three last note cards over full-speed footage, each answered: lens smudges in the game; the front tyre pinned to the road at Eau Rouge (before and after); the Spacefast banner going by as a blur, then gone.",
-  "vo": "Fifty minutes left, and the notes kept coming. Those smudges on the lens in the trailer? Put them in the game. At Eau Rouge, the front tyre looks like it's floating. Pin it to the road. And a sponsor banner, which I cut, because at two hundred and eighty, nobody can read it.",
+  "vo": "Seven o'clock. One hour left. And the notes kept coming. Those smudges on the lens in the trailer? Put them in the game. At Eau Rouge, the front tyre looks like it's floating. Pin it to the road. And a sponsor banner, which I cut, because at two hundred and eighty, nobody can read it.",
   "snd": "Engine and music together, the loudest moment, with the ticking on top."
  },
  {
-  "t": "9:05",
+  "t": "10:59",
   "d": 24,
-  "clock": "00:00:00",
+  "clock": "SUN 08:00",
   "k": "loop",
   "loop": "close1",
   "title": "The clock runs out",
   "im": "raintun",
   "screen": "The clock hits 00:00:00 and freezes. Over action, ticked off: one day of work \u00b7 online \u00b7 world leaderboard \u00b7 steer with your phone, or your hands \u00b7 rain \u00b7 challenge a friend. Small caption: 24 hours of work, over a few evenings.",
-  "vo": "One day of work. A Formula One game that looks like old tape, that you drive with your phone, or your bare hands, online, with a leaderboard for the whole world. Is it pro? I'll let you judge that.",
-  "snd": "Music resolves; a beat of silence after \"judge that\"."
+  "vo": "Eight o'clock, Sunday morning. Time's up. Twenty-four hours. A Formula One game that looks like old tape, that you drive with your phone, or your bare hands, online, with a leaderboard for the whole world. Is it pro? I'll let you judge that.",
+  "snd": "Music resolves; a beat of silence after \"judge that\".",
+  "mile": "FINISHED"
  },
  {
-  "t": "9:29",
+  "t": "11:23",
   "d": 25,
-  "clock": null,
+  "clock": "SUN 08:00",
   "k": "hook",
   "title": "Payoff: back to the tape",
   "im": "endcard",

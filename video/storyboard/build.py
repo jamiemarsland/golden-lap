@@ -6,15 +6,20 @@ def img(n): return 'data:image/jpeg;base64,' + base64.b64encode(open(f'{SB}/{n}.
 
 # kind: hook | story | box | action | loop
 P = [
+ dict(t='0', d=22, clock=None, k='hook', title='You, to camera: the question', im='helmet-live',
+  fact='CAN I BUILD A WORLD-CLASS F1 GAME IN ONE DAY?',
+  screen='TO SHOOT: you to camera, as in the Golden Hour film, game footage cut in on the key words. The question goes up big in red marker, thumbnail style.',
+  vo='Can I build a world-class Formula One game, in one day, using Claude? No game engine. No code. Just me, saying what looks wrong, and Claude building it. Twenty-four hours, starting now. And at the end, I\'ll give you the link, so you can race me.',
+  snd='Room tone, then a beep that cues the trailer.'),
  dict(t='0:00', d=20, clock=None, k='hook', title='Hook: Lights out', im='hook1',
   screen='The coming-soon trailer, end card removed. Five lights, three beeps, launch, six cuts flat out: swoop, rain coming up the hill, tunnel, golden hour, dusk, banking. HUD in every shot.',
   vo='Nothing. Engine only.', snd='Beeps, then the engine at full volume. No music.'),
  dict(t='0:20', d=18, clock='24:00:00', k='loop', loop='open1', title='"That isn\'t footage"', im='fxoff',
-  screen='Freeze on a tape frame. The filter drops away to the flat world underneath, then snaps back. Huge red headline, marker style: CAN I BUILD A PRO F1 GAME IN ONE DAY? A 24-hour clock appears in the corner and starts counting down.',
-  vo='That isn\'t onboard footage. There\'s no car. No track. No camera. I typed it. So here\'s the question. Can I build a proper Formula One game, in one day? Stay to the end, and I\'ll give you the link, so you can race me.',
+  screen='Freeze on a tape frame. The filter drops away to the flat world underneath, then snaps back. A 24-hour clock appears in the corner and starts counting down.',
+  vo='That isn\'t onboard footage. There\'s no car. No track. No camera. Claude typed it. I just kept saying what looked wrong. The clock\'s running.',
   snd='Engine cuts dead on "I typed it".'),
  dict(t='0:38', d=8, clock='24:00:00', k='story', title='Title card', im=None, card=True,
-  screen='Same banner as the Golden Hour Ride, plus logos: This Little Thing. / How I built a pro F1 game / with my friend Claude ✳ + Spacefast ◼ / One day. No code.',
+  screen='Over the game playing underneath, darkened, as in the Golden Hour Ride. Same banner, plus logos: This Little Thing. / How I built a pro F1 game / with my friend Claude ✳ + Spacefast ◼ / One day. No code.',
   vo='(none)', snd='Music starts here, as in the Golden Hour film.'),
  dict(t='0:46', d=40, clock='24:00:00', k='story', title='Tuesday, 17:05: this video', im='start', dec=[1], note='do you think we could make a browser based racing sim that looked like this?',
   screen='James on camera, the original YouTube Short playing on a screen beside him. He points at it as he talks: the helmet, the front tyre, the hands. Keep the Short brief and credit it on screen; it is someone else\'s footage. Then a cut to the chat with the one line typed. Caption: TUE 24 NOV · 17:05. The clock starts. TO SHOOT.',
@@ -26,10 +31,31 @@ P = [
   snd='Engine low under the wire, full the moment the tape goes on.'),
  dict(t='1:46', d=8, clock=None, k='action', title='Action break: the tunnel', im='tunnel',
   screen='Eight seconds flat out through the tunnel. No words, no graphics except the HUD.', vo='(none)', snd='Engine at full volume, tunnel echo.'),
- dict(t='1:54', d=45, clock=None, k='box', box='02', title='Why is it so watchable?', im='goldenlines', dec=[3],
-  screen='Freeze the tunnel frame. Draw the golden lines on: the horizon sits on the top line, the vanishing point on the top-right crossing. Then the three side-by-sides: eye at 0.95 m vs 1.70 m, lens 92° vs 60°, blur on vs off. End on the five camera numbers typed out.',
-  vo='So why is it so watchable? I assumed some maths, the golden ratio maybe. It wasn\'t. The whole camera is five numbers, tuned by eye. And yet, look. The horizon lands on the golden line. The tunnel disappears right on the golden point. Raise the camera to head height, and the speed goes. Narrow the lens, and the walls slow down. Turn the blur off, and it\'s a video game again. It didn\'t use a formula. It copied the spot where teams in the nineties bolted their cameras, the one place on a car where speed looks terrifying.',
-  snd='Each comparison plays with its own engine sound.'),
+ dict(t='0', d=24, clock=None, k='box', box='02', title='Why is it so watchable?', im='goldenlines', dec=[3],
+  fact='HORIZON ON THE GOLDEN LINE · VANISHING POINT ON THE GOLDEN POINT',
+  screen='Freeze on the tunnel frame. Draw the golden lines on, one at a time: the horizon sits on the top line; the tunnel disappears on the top-right crossing. Hold.',
+  vo='So why is it so watchable? I assumed some clever maths. The golden ratio, maybe. It isn\'t. The whole camera is five numbers, tuned by eye. And yet, look. The horizon sits on the golden line. And the tunnel disappears right on the golden point. Nobody planned that. So what is going on?',
+  snd='Engine drops away under the freeze.'),
+ dict(t='0', d=24, clock=None, k='box', box='02', title='Trick one: a low eye', im='height',
+  fact='HOW FAST THE ROAD LOOKS = SPEED ÷ EYE HEIGHT',
+  screen='The height side-by-side (raw/camera/cmp-height): eye at 0.95 m against 1.70 m, same lap, same speed. Draw a simple diagram of two eyes above the road, the low one with the road rushing under it.',
+  vo='Trick one. The camera is low. Ninety-five centimetres, about where your head is in a single-seater. How fast the road seems to rush at you depends on your speed, divided by how high your eyes are. Same speed, lift the camera to head height, and look. The helmet\'s gone, and so is the speed. It\'s a TV camera now.',
+  snd='Both sides play with engine sound.'),
+ dict(t='0', d=24, clock=None, k='box', box='02', title='Trick two: a very wide lens', im='tunnel',
+  fact='92° TALL = ABOUT 120° WIDE · GOPRO WIDE',
+  screen='The lens side-by-side in the tunnel (raw/camera/cmp-lens): 92° against 60°. Arrows on the walls and lights as they stretch and accelerate towards the edges of the frame.',
+  vo='Trick two. The lens is very wide. About a hundred and twenty degrees across, like a GoPro. A wide lens stretches the edges of the picture, so the walls and the lights speed up as they reach the sides. And the edges of your eyes are what feel speed. Narrow it to sixty, and the tunnel goes calm.',
+  snd='Tunnel echo on both.'),
+ dict(t='0', d=22, clock=None, k='box', box='02', title='Trick three: blur that grows with speed', im='height',
+  fact='BLUR GENTLE IN TOWN · HEAVY FLAT OUT',
+  screen='The blur side-by-side (raw/camera/cmp-blur): blur on against off at 280 km/h. Then a graphic of streaks radiating from the vanishing point, getting longer as the speedo climbs.',
+  vo='Trick three. The blur streaks out from the point you\'re heading for, and it grows with speed. Gentle in town, heavy flat out. Add the shake from the road and the kerbs, and the tape smearing. Turn the blur off, and it\'s a video game again.',
+  snd='Engine at full volume.'),
+ dict(t='0', d=22, clock=None, k='box', box='02', title='Trick four: the things that never move', im='tunnel',
+  fact='STILL TYRE + STILL HELMET + WORLD RUSHING PAST = SPEED',
+  screen='The locked view (raw/camera/locked): circle the tyre, the mirror and the helmet; they never move. Then the tunnel lights ticking past, counted on screen like a metronome.',
+  vo='Trick four. The tyre, the mirror and the helmet never move in the frame, while everything behind them rushes past. Your brain reads speed from that contrast. And the tunnel lights flick past like a metronome, which tells you exactly how fast you\'re going. None of it was a formula. Claude copied the spot where teams in the nineties bolted their cameras, the one place on a car where speed looks terrifying.',
+  snd='Tunnel lights ticking, in time with the engine.'),
  dict(t='2:39', d=22, clock='23:32:00', k='story', title='Looking: not quite', note='The helmet is perfect :)', im='nosebefore',
   screen='Rapid "before" stills, each struck out in red marker: wheel hovering in the barrier, a black slab for a shadow, no tyre marks. Then the helmet, circled: PERFECT. DO NOT TOUCH.',
   vo='Then I started looking. That\'s the whole job, really. You look, and say what\'s wrong. The wheel hovered in the barrier. The shadow was a black slab. One thing at a time, it fixed them. The one thing I never asked it to change, was the helmet.',
@@ -64,7 +90,7 @@ P = [
   snd='Music lifts; engine low.'),
  dict(t='0', d=24, clock='12:00:00', k='loop', loop='open2', beat='But', title='But nobody can drive it', im='hud', dec=[7],
   screen='The clock flashes red at 12:00:00. Over a twitchy keyboard lap: the first time on the board, 1:44.066. Four attempts at the steering, struck out one by one in red marker.',
-  vo='Twelve hours gone. It looks incredible. It sounds incredible. But nobody can drive it. On a keyboard the car twitches like it\'s scared of the road. Four goes at fixing the steering, and it still feels wrong. A racing game you can\'t drive is a screensaver. My notes had made it beautiful. They couldn\'t make it drivable.',
+  vo='It looks incredible. It sounds incredible. But nobody can drive it. On a keyboard the car twitches like it\'s scared of the road. Four goes at fixing the steering, and it still feels wrong. A racing game you can\'t drive is a screensaver. My notes had made it beautiful. They couldn\'t make it drivable.',
   snd='Music drops to a ticking pulse that stays until loop 2 closes.'),
  dict(t='0', d=25, clock='10:40:00', k='box', box='06', beat='So', title='So I raced with my bare hands', note="I've seen some music apps where folks control sound by their hands, I kinda feel like something like this would be amazing, so I didn't have to click little keys on my keyboard", im='helmet-live', dec=[8],
   screen='The camera view: knuckles found, a yellow line between them, its tilt becoming the wheel angle. Fists close: the brake lamp lights. The player dressed as the driver, in the helmet. Clock ticking in the corner.',
@@ -119,6 +145,79 @@ DEC = [
  (12, 'SAT', 'James', 'Cut what can\'t be read at speed', 'The Spacefast banner: lovely in a still, a blur at 280 km/h.'),
  (13, 'THU', 'James', 'A different sky every day, with a forecast', 'Today\'s lap and its own board; a seven-day forecast that says the weather only.'),
 ]
+# ---- the weekend: a real clock, Saturday 08:00 to Sunday 08:00, and the times James says out loud ----
+def _find(t):
+    for i, p in enumerate(P):
+        if p['title'] == t: return i
+    raise KeyError(t)
+RETITLE = {'Tuesday, 17:05: this video': '8am: this video', 'Online in 34 minutes': 'Online, with a leaderboard', 'And the last fifty minutes: final notes': 'And the last hours: final notes'}
+for a, b in RETITLE.items(): P[_find(a)]['title'] = b
+# the brother's test comes on Saturday night, before the late-night breakdown
+_b = P.pop(_find('But then my brother tried it')); P.insert(_find('But then it breaks'), _b)
+# ---- three parts, after the science of the shot ----
+ACTS = [('Part one: art direction', 'ART DIRECTION', 'THE LOOK · THE TRACK · THE CAR · THE SOUND', 'Part one. Art direction. My job. Making it look and sound like that footage.', 'wire'),
+        ('Part two: game mechanics', 'GAME MECHANICS', 'STEERING · BRAKING · THE PHONE', 'Part two. Making it drivable. This is where it all went wrong.', 'grid'),
+        ('Part three: community', 'COMMUNITY', 'LEADERBOARDS · WEATHER · A DIFFERENT SKY EVERY DAY', 'Part three. Making it something people come back to.', 'start-forecast')]
+for i, (t, name, sub, vo, im) in enumerate(ACTS):
+    P.append(dict(t='0', d=7, clock=None, k='story', title=t, im=im, act=['PART ONE', 'PART TWO', 'PART THREE'][i], actname=name, actsub=sub,
+                  screen=f'Part card over the game, darkened: {["PART ONE", "PART TWO", "PART THREE"][i]} · {name}, and under it {sub}. Every step in this part runs problem, failure, fix.', vo=vo, snd='A single low beep, like the start lights.'))
+ORDER = ['You, to camera: the question', 'Hook: Lights out', '"That isn\'t footage"', 'Title card',
+ '8am: this video', 'Why is it so watchable?', 'Trick one: a low eye', 'Trick two: a very wide lens', 'Trick three: blur that grows with speed', 'Trick four: the things that never move',
+ 'Part one: art direction', "Underneath, it's wire", 'Action break: the tunnel', 'Looking: not quite', 'Sixty dots make a circuit', 'The box of tricks', 'The sound is the speed',
+ 'Part two: game mechanics', 'But nobody can drive it', 'So I raced with my bare hands', 'And it drives', 'But then my brother tried it', 'But then it breaks', 'So Claude built a black box', 'So your phone is the wheel',
+ 'Part three: community', 'Online, with a leaderboard', 'Rain, by taste', 'A different sky every day',
+ 'And the last hours: final notes', 'The clock runs out', 'Payoff: back to the tape']
+assert sorted(ORDER) == sorted(p['title'] for p in P), set(ORDER) ^ set(p['title'] for p in P)
+P.sort(key=lambda p: ORDER.index(p['title']))
+CLOCK = {'You, to camera: the question': 'SAT 08:00', '"That isn\'t footage"': 'SAT 08:00', 'Title card': 'SAT 08:00', '8am: this video': 'SAT 08:02',
+ 'Why is it so watchable?': 'SAT 08:05', 'Trick one: a low eye': 'SAT 08:10', 'Trick two: a very wide lens': 'SAT 08:15', 'Trick three: blur that grows with speed': 'SAT 08:20', 'Trick four: the things that never move': 'SAT 08:25',
+ 'Part one: art direction': 'SAT 08:35', "Underneath, it's wire": 'SAT 08:40', 'Action break: the tunnel': 'SAT 08:50', 'Looking: not quite': 'SAT 09:10', 'Sixty dots make a circuit': 'SAT 09:30',
+ 'The box of tricks': 'SAT 10:00', 'The sound is the speed': 'SAT 11:30',
+ 'Part two: game mechanics': 'SAT 12:55', 'But nobody can drive it': 'SAT 13:00', 'So I raced with my bare hands': 'SAT 14:00', 'And it drives': 'SAT 17:45', 'But then my brother tried it': 'SAT 19:30',
+ 'But then it breaks': 'SAT 23:10', 'So Claude built a black box': 'SUN 00:30', 'So your phone is the wheel': 'SUN 03:00',
+ 'Part three: community': 'SUN 03:55', 'Online, with a leaderboard': 'SUN 04:00', 'Rain, by taste': 'SUN 05:00', 'A different sky every day': 'SUN 06:00',
+ 'And the last hours: final notes': 'SUN 07:00', 'The clock runs out': 'SUN 08:00', 'Payoff: back to the tape': 'SUN 08:00'}
+for p in P: p['clock'] = CLOCK.get(p['title'])
+P[_find('Hook: Lights out')]['tag'] = 'FLASH FORWARD · SUNDAY 07:52 · THE FINISHED GAME'
+SAY = {   # the time, and what's at stake, said out loud at the start of every step
+ '8am: this video': 'Two minutes past eight.',
+ "Underneath, it's wire": 'Twenty to nine. Twenty-three hours left, and all I have is a toy.',
+ 'Looking: not quite': 'Ten past nine. It looks like footage. But it doesn\'t look right.',
+ 'Sixty dots make a circuit': 'Half nine, and there\'s still no track.',
+ 'The box of tricks': 'Ten o\'clock. Twenty-two hours left.',
+ 'The sound is the speed': 'Half eleven. It looks right, but it sounds thin.',
+ 'But nobody can drive it': 'One o\'clock. Nineteen hours left.',
+ 'So I raced with my bare hands': 'Two o\'clock.',
+ 'And it drives': 'Quarter to six. Fourteen hours left.',
+ 'But then my brother tried it': 'Half seven. Twelve and a half hours left.',
+ 'But then it breaks': 'Ten past eleven at night. Nine hours left.',
+ 'So Claude built a black box': 'Half past midnight, and I can\'t see what\'s wrong.',
+ 'So your phone is the wheel': 'Three a.m. Five hours left.',
+ 'Online, with a leaderboard': 'Four a.m. It drives. But a racing game with nobody to race is lonely.',
+ 'Rain, by taste': 'Five a.m. Three hours left, and it\'s always sunny.',
+ 'A different sky every day': 'Six o\'clock. Two hours left.',
+ 'And the last hours: final notes': 'Seven o\'clock. One hour left.',
+ 'The clock runs out': 'Eight o\'clock, Sunday morning. Time\'s up.'}
+for p in P:
+    if SAY.get(p['title']) and p['vo'] != '(none)': p['vo'] = SAY[p['title']] + ' ' + p['vo']
+def _vo(t, a, b):
+    p = P[_find(t)]; assert a in p['vo'], (t, a); p['vo'] = p['vo'].replace(a, b)
+_vo('You, to camera: the question', 'Can I build', 'It\'s eight o\'clock on a Saturday morning. Can I build')
+_vo('"That isn\'t footage"', 'That isn\'t onboard footage.', 'That\'s the finished game. And that isn\'t onboard footage.')
+_vo('"That isn\'t footage"', 'The clock\'s running.', 'But at eight o\'clock this morning, none of it existed.')
+_vo('8am: this video', 'To explain, we go back to a Tuesday evening, and this.', 'It started with this.')
+P[_find('Online, with a leaderboard')]['vo'] = SAY['Online, with a leaderboard'] + ' My note, from the very first hour: one lap, about a minute, a leaderboard for the whole world, and call it the Golden Lap. So that\'s what it became. Published by Spacefast, with one board for everyone, and a ghost of your best lap to chase.'
+_vo('And the last hours: final notes', 'Fifty minutes left, and the notes kept coming.', 'And the notes kept coming.')
+_vo('So I raced with my bare hands', 'So, with half the day left, I gambled', 'So I gambled')
+_vo('The clock runs out', 'One day of work.', 'Twenty-four hours.')
+P[_find('So your phone is the wheel')]['beat'] = 'So'
+# milestones: the game so far, from idea to finished
+MILE = ['LOOK', 'TRACK', 'SOUND', 'DRIVABLE', 'PHONE', 'ONLINE', 'WEATHER', 'DAILY', 'FINISHED']
+for t, m in {"Underneath, it's wire": 'LOOK', 'Sixty dots make a circuit': 'TRACK', 'Online, with a leaderboard': 'ONLINE', 'The sound is the speed': 'SOUND',
+             'Rain, by taste': 'WEATHER', 'A different sky every day': 'DAILY', 'And it drives': 'DRIVABLE', 'So your phone is the wheel': 'PHONE', 'The clock runs out': 'FINISHED'}.items():
+    P[_find(t)]['mile'] = m
+_t = 0
+for p in P: p['t'] = f'{_t // 60}:{_t % 60:02d}'; _t += p['d']
 KIND = {'hook': 'Hook', 'story': 'Story', 'box': 'Inside the black box', 'action': 'Action', 'loop': 'Loop'}
 LOOP = {'open1': 'Opens loop 1', 'close1': 'Closes loop 1', 'open2': 'Opens loop 2', 'close2': 'Closes loop 2', 'open3': 'Opens loop 3', 'close3': 'Closes loop 3'}
 def secs(t): m, s = t.split(':'); return int(m) * 60 + int(s)
@@ -135,8 +234,9 @@ for i, p in enumerate(P):
     pic = f'<img src="{img(p["im"])}" alt="" loading="lazy">' if p['im'] else ('<div class="tcard"><div class="tl">This Little Thing.</div><div class="th">How I built a pro F1 game</div><div class="tw">with my friend <b>Claude</b> <span class="lg c">✳</span> + <b>Spacefast</b> <span class="lg s"></span></div><div class="tn">One day. No code.</div></div>')
     chips = f'<span class="chip k-{p["k"]}">{KIND[p["k"]]}{" · " + p["box"] if p.get("box") else ""}</span>'
     if p.get('loop'): chips += f'<span class="chip lp">{LOOP[p["loop"]]}</span>'
+    if p.get('mile'): chips += f'<span class="chip ml">Milestone · {p["mile"]}</span>'
     if p.get('dec'): chips += ''.join(f'<a class="chip dc" href="#d{n}">Decision {n}</a>' for n in p['dec'])
-    clock = f'<span class="clk">{p["clock"]}</span>' if p['clock'] else ''
+    clock = f'<span class="clk">{p["clock"]}</span>' if p.get('clock') else (f'<span class="clk tagc">{e(p["tag"])}</span>' if p.get('tag') else '')
     cards.append(f'''<article class="panel k-{p["k"]}" id="p{i+1}">
   <div class="frame">{pic}<span class="tc">{p["t"]}</span>{clock}</div>
   <div class="body">
