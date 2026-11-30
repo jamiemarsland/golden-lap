@@ -38,7 +38,7 @@ SHOTS = {
  'Hook: Lights out': [('top', T, 0, 1)], '"That isn\'t footage"': [('film', 'fx.mp4', 3.5, 1)], 'Title card': [('film', 'lapgolden.mp4', 30, 1)], '8am: the footage': [('film', 'laphud.mp4', 30, 1)],
  'Why is it so watchable?': [('raw', 'demos-golden.mp4', 0, 'abs', 25, {'grade': None})],
  'The box of tricks': [('tricks', 'tree-ball.mp4', 0.5, 1), ('tricks', 'forest-grows.mp4', 2, 1), ('tricks', 'car-apart-wire.mp4', 1, 1), ('tricks', 'textures-sheet.png', 0, 0.7)],
- 'Online, with a leaderboard': [('film', 'laphud.mp4', 55, 1)], 'The sound is the speed': [('raw', 'demos-engine.mp4', 0, 'abs', 31, {'grade': None})], 'Rain, by taste': [('film', 'swooprain.mp4', 4, 1), ('tricks', 'puddle-compare.png', 0, 0.8), ('film', 'raintunnel.mp4', 6, 1)],
+ 'Online, with a leaderboard': [('film', 'laphud.mp4', 55, 1), ('raw', 'demos-spacefast.mp4', 0, 'abs', 26, {'grade': None})], 'The sound is the speed': [('raw', 'demos-engine.mp4', 0, 'abs', 31, {'grade': None})], 'Rain, by taste': [('film', 'swooprain.mp4', 4, 1), ('tricks', 'puddle-compare.png', 0, 0.8), ('film', 'raintunnel.mp4', 6, 1)],
  'A different sky every day': [('stills', 'start-forecast.png', 0, 1), ('film', 'weather.mp4', 0.5, 1), ('stills', 'finish-board.png', 0, 1)],
  'But nobody can drive it': [('film', 'laphud.mp4', 6, 1)],
  'So I raced with my bare hands': [('raw', 'demos-hands.mp4', 0, 'abs', 28, {'grade': None}), ('stills', 'helmet-live.png', 0, 1)], 'And it drives': [('film', 'lapgolden.mp4', 60, 1)],
