@@ -1398,3 +1398,9 @@ James: "we need to mention the stuff spacefast brought to the table (if it did)"
 James asked whether "One lap. Steered with your bare hands." should change. It should: the phone is now the main wheel, and steering is how you play, not the point of the game ("its kinda not the main point of the game"). The point is the one perfect lap against everyone. Famous quotes (Andretti, McQueen's Le Mans line, Senna) were weighed and passed over: too long, a film's line, or a real driver's name on our end card. James picked "One lap. Make it perfect."
 - Changed in `video/build_trailer.py` (all four trailers share the line). Only the coming-soon trailer is re-rendered so far: `golden-lap-trailer-soon.mp4`. The dry, rain and smudge cuts still carry the old line until they're rendered again.
 - The game is live, so the end card now shows golden-lap.space.fast in place of COMING SOON. The Brazilian voice and "Can you DO IT?" stay. `golden-lap-trailer-soon.mp4` is re-rendered; the file keeps its name.
+
+### Sunny for the beta testers (30 Nov, v87)
+James: "i have some beta testers lined up for today, so can we make it sunny today".
+- Today's lap would have been fog. A small table of hand-set days (`WXFIX`) now pins 30 Nov 2026 (day 20787) to the sunny condition. Every other day's weather is worked out exactly as before, so the forecast from tomorrow on is unchanged: Tue rain, Wed sunny, Thu clear.
+- Live and checked: the start screen reads "TODAY'S LAP: SUNNY" and the forecast row starts "Today Sunny".
+- Any laps set earlier today in the fog share today's board with the sunny ones.
