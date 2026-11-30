@@ -1404,3 +1404,10 @@ James: "i have some beta testers lined up for today, so can we make it sunny tod
 - Today's lap would have been fog. A small table of hand-set days (`WXFIX`) now pins 30 Nov 2026 (day 20787) to the sunny condition. Every other day's weather is worked out exactly as before, so the forecast from tomorrow on is unchanged: Tue rain, Wed sunny, Thu clear.
 - Live and checked: the start screen reads "TODAY'S LAP: SUNNY" and the forecast row starts "Today Sunny".
 - Any laps set earlier today in the fog share today's board with the sunny ones.
+
+### A start/finish gantry (30 Nov, v88)
+James: "we kinda need a finish line - could you mock one up".
+- Found: the game already had a chequered line painted across the road where the lap starts and ends. From the driver's eye height (0.95 m) it hides behind the car's nose, so in practice there was no finish line at all. Whatever marks it has to be tall.
+- Three mockups, in a test copy, shot from the grid and at 180 km/h (`finish-mockups/`): A, a period steel gantry with a chequered banner; B, a Golden Lap gantry in the game's stripes; C, chequered posts and a starter's rostrum, no gantry. B read best at speed, but James picked **A**.
+- Built A into the game over the line: two steel posts on concrete feet out past the kerbs (±10.5 m, clear of the road), two rails with a lattice between them, a chequered banner on both faces, and a START · FINISH sign on top. The sign was enlarged from the mockup so it reads at speed. The steel takes the light, so it changes with the weather. Checked in sun, rain, dusk and fog, with no errors.
+- Live: https://golden-lap.space.fast/ (v88). The test copy is deleted.
