@@ -1411,3 +1411,16 @@ James: "we kinda need a finish line - could you mock one up".
 - Three mockups, in a test copy, shot from the grid and at 180 km/h (`finish-mockups/`): A, a period steel gantry with a chequered banner; B, a Golden Lap gantry in the game's stripes; C, chequered posts and a starter's rostrum, no gantry. B read best at speed, but James picked **A**.
 - Built A into the game over the line: two steel posts on concrete feet out past the kerbs (±10.5 m, clear of the road), two rails with a lattice between them, a chequered banner on both faces, and a START · FINISH sign on top. The sign was enlarged from the mockup so it reads at speed. The steel takes the light, so it changes with the weather. Checked in sun, rain, dusk and fog, with no errors.
 - Live: https://golden-lap.space.fast/ (v88). The test copy is deleted.
+
+### Playable on a phone alone (30 Nov, v89)
+James: "do you think its possible to create a mobile version? so folks could play just on their phones". A mockup came first (`mobile-mockups/mobile-mockup.jpg`); James: "Build both".
+- On a phone (a touch screen under 600 px on its short side), the game is now the race and the wheel on one screen. There's no QR code and no camera. `?mob=1` forces phone mode on a computer, for testing.
+- **Tilt:** hold the phone sideways like a wheel and turn it. It uses the same reading as the phone wheel: the angle of gravity in the plane of the screen. The picture rolls back by the same angle, up to 45°, so the horizon stays level in your hands and the phone turns like a wheel around it. Touch anywhere to brake. The phone re-centres on the grid, and a CENTRE button does it mid-lap.
+- **Thumbs:** ◀ ▶ buttons for the left thumb and BRAKE for the right. They ease in like the arrow keys: a tap is a small correction, a held button winds on to full lock.
+- The car accelerates for you in both. Beginner and Pro work as before.
+- The start screen offers TILT or THUMBS, and the game remembers the choice. The START tap goes full screen, locks to landscape where the phone allows it, asks an iPhone for the motion sensors (if refused, it switches to thumbs) and keeps the screen awake. Held upright, the phone shows "Turn your phone sideways".
+- The HUD, start screen and lap-end panel are resized for a phone and clear of the notch. The lap-end panel has a GO AGAIN button. Android phones vibrate on kerbs, barriers and gear changes; iPhones give web pages no vibration.
+- Lighter on a phone: the tape is drawn at 420 lines instead of 600.
+- Laps are tagged TILT or THUMBS on the board. The server now accepts those tags.
+- Tested at iPhone size (844×390) with simulated tilt and touches: tilting left steers left, touch brakes in Pro, both thumbs work together, GO AGAIN returns to the grid, and the portrait message shows. No errors. The laptop game is unchanged. **Not yet tried on a real phone**, so frame rate and how the tilt feels are still to check.
+- Live: https://golden-lap.space.fast/ (v89).

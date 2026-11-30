@@ -92,7 +92,9 @@ const rnd = (a, b) => a + Math.random() * (b - a);
 
 // ---------- tuning ----------
 const CAM = { pos: [-0.30, 0.95, 0.20], yaw: -0.12, pitch: -0.16, roll: 0.05, fov: 92 };
-const RT_LINES = 600;          // vertical resolution of the "tape"
+// A phone on its own (no computer): the race and the wheel are the same screen. ?mob=1 forces it, for testing on a computer.
+const MOB = /[?&]mob=1/.test(location.search) || (matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600);
+const RT_LINES = MOB ? 420 : 600;          // vertical resolution of the "tape". A phone screen is about 390 lines tall, so 420 is plenty and much lighter
 const SKY = 0xf2f3ee, HAZE = 0xe6e8cf;
 const ROAD_HALF = 6, KERB_OUT = 7.4, WALL = 15.5;
 
@@ -504,6 +506,18 @@ function ribbon(o0, y0, o1, y1, vLen, keep) {
     box(g, 36, 1.0, 3.2, 0, 6.6, 0, conc); box(g, 30, 1.5, 0.15, 0, 7.2, 1.7, m); box(g, 30, 1.5, 0.15, 0, 7.2, -1.7, m);
     box(g, 1.2, 10, 2.6, -17, 1.2, 0, conc); box(g, 1.2, 10, 2.6, 17, 1.2, 0, conc);
   }
+  // the start/finish gantry over the line (James picked the period steel one). The chequered line on the road is hidden behind the
+  // car's nose from the driver's eye height, so this is what tells you where the lap starts and ends.
+  { const g = place(0, 0), steel = new THREE.MeshLambertMaterial({ color: 0x8d9096 });
+    const chq = (cols, rows) => tex(cols * 16, rows * 16, (c) => { for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) { c.fillStyle = (x + y) % 2 ? '#f3efe2' : '#1a1a1a'; c.fillRect(x * 16, y * 16, 16, 16); } });
+    const sign = tex(1024, 160, (c, w, h) => { c.fillStyle = '#1d1d1f'; c.fillRect(0, 0, w, h); c.strokeStyle = '#f3efe2'; c.lineWidth = 8; c.strokeRect(10, 10, w - 20, h - 20);
+      c.fillStyle = '#f3efe2'; c.font = '900 84px Arial Black, Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('START · FINISH', w / 2, h / 2 + 4); });
+    for (const x of [-10.5, 10.5]) { box(g, 0.55, 8.6, 0.55, x, 4.3, 0, steel); box(g, 1.5, 0.4, 1.5, x, 0.2, 0, conc); }
+    box(g, 21.6, 0.5, 0.5, 0, 8.3, 0, steel); box(g, 21.6, 0.3, 0.3, 0, 6.3, 0, steel);
+    for (const x of [-7, -3.5, 0, 3.5, 7]) box(g, 0.14, 2, 0.14, x, 7.3, 0, steel);      // the lattice between the two rails
+    for (const s of [1, -1]) { const p = new THREE.Mesh(new THREE.PlaneGeometry(20, 1.6), new THREE.MeshBasicMaterial({ map: chq(40, 3), side: THREE.DoubleSide })); p.position.set(0, 7.3, 0.3 * s); g.add(p); }
+    const sg = new THREE.Mesh(new THREE.PlaneGeometry(9.6, 1.5), new THREE.MeshBasicMaterial({ map: sign, side: THREE.DoubleSide })); sg.position.set(0, 9.5, 0); g.add(sg);
+    for (const x of [-4, 4]) box(g, 0.2, 1, 0.2, x, 8.75, 0, steel); }
 }
 
 // speed profile for AI and autopilot
@@ -976,7 +990,34 @@ addEventListener('keyup', e => { keys[e.code] = false; });
 let gridRev = 0;
 // ---------- the computer's end of the phone wheel ----------
 const phone = { on: false, steer: 0, target: 0, brk: 0, t: 0, used: false, pc: null, poll: 0 };
-const phoneLive = () => phone.on && performance.now() - phone.t < 800;      // no message for most of a second: treat the wheel as let go
+const phoneLive = () => phone.on && performance.now() - phone.t < 800;
+/* ---------- a phone on its own ----------
+   TILT: hold the phone sideways like a wheel. The same reading as the phone wheel: the angle of gravity in the plane of the screen.
+   The picture is rolled back by the same angle (see the camera), so the horizon stays level and the phone turns in your hands like a wheel.
+   Touch anywhere to brake. THUMBS: two steering buttons for the left thumb, a brake for the right. The car accelerates for you in both. */
+const mob = { on: false, how: 'tilt', target: 0, steer: 0, ang: 0, roll: 0, base: null, flat: false, brk: 0, L: 0, R: 0, used: false, listening: false };
+try { mob.how = localStorage.getItem('goldenlap.mob') === 'thumbs' ? 'thumbs' : 'tilt'; } catch (e) {}
+function mobMotion(e) { const g = e.accelerationIncludingGravity; if (!g || g.x == null) return;
+  if (Math.hypot(g.x, g.y) < 3) { mob.flat = true; return; } mob.flat = false;      // lying flat: no reading, hold the last angle
+  const a = Math.atan2(g.x, g.y) * 57.2958; if (mob.base == null) mob.base = a; let d = a - mob.base; d = ((d + 540) % 360) - 180; mob.ang += (d - mob.ang) * 0.5;
+  const s = clamp(mob.ang / 35, -1, 1); mob.target = Math.sign(s) * Math.pow(Math.max(0, Math.abs(s) - 0.04) / 0.96, 1.2); }
+function mobHow(h) { mob.how = h; try { localStorage.setItem('goldenlap.mob', h); } catch (e) {} $('mTilt').className = h === 'tilt' ? 'on' : ''; $('mThumb').className = h === 'thumbs' ? 'on' : '';
+  document.body.classList.toggle('thumbs', h === 'thumbs'); }
+function mobStart() {      /* inside the START tap: full screen, landscape, the motion sensors (an iPhone asks), and keep the screen awake */
+  try { const d = document.documentElement, f = d.requestFullscreen || d.webkitRequestFullscreen; if (f && !document.fullscreenElement && !document.webkitFullscreenElement) { const r = f.call(d, { navigationUI: 'hide' }); if (r && r.then) r.then(() => { try { screen.orientation.lock('landscape').catch(() => {}); } catch (e) {} }).catch(() => {}); } } catch (e) {}
+  try { navigator.wakeLock && navigator.wakeLock.request('screen').catch(() => {}); } catch (e) {}
+  mob.on = true; mob.base = null; mob.ang = 0;
+  if (mob.how === 'tilt' && !mob.listening) {
+    const listen = () => { addEventListener('devicemotion', mobMotion); mob.listening = true; };
+    try { if (window.DeviceMotionEvent && DeviceMotionEvent.requestPermission) DeviceMotionEvent.requestPermission().then(p => { if (p === 'granted') listen(); else { mobHow('thumbs'); say('NO MOTION ACCESS: THUMBS INSTEAD'); } }).catch(() => { mobHow('thumbs'); say('NO MOTION ACCESS: THUMBS INSTEAD'); });
+      else if (window.DeviceMotionEvent) listen(); else { mobHow('thumbs'); say('NO TILT ON THIS PHONE: THUMBS INSTEAD'); } } catch (e) { mobHow('thumbs'); } } }
+function mobTouch(e) {      /* every touch on the race screen, worked out from where the fingers are now */
+  if (e.target.closest && e.target.closest('#mctr')) return; e.preventDefault();
+  const w = innerWidth; let L = 0, R = 0, B = 0;
+  for (const t of e.touches) { const x = t.clientX / w;
+    if (mob.how === 'tilt') B = 1; else if (x < 0.19) L = 1; else if (x < 0.4) R = 1; else if (x > 0.62) B = 1; }
+  mob.L = L; mob.R = R; mob.brk = B;
+  $('mL').className = L ? 'on' : ''; $('mR').className = R ? 'on' : ''; $('mB').className = B ? 'on' : ''; }      // no message for most of a second: treat the wheel as let go
 function closePhone() { phone.poll++; if (phone.pc) { try { phone.pc.close(); } catch (e) {} } phone.pc = null; phone.on = false; }
 async function pairPhone() {
   closePhone(); const my = phone.poll, msg = t => { $('pwmsg').textContent = t; };
@@ -1029,7 +1070,8 @@ const WX0 = 20784, wxMemo = {};
 function wxIdx(d) { if (d <= WX0) return d % DAILY.length; if (wxMemo[d] != null) return wxMemo[d];
   let k = WX0, i = WX0 % DAILY.length; for (; k < d; ) { k++; let h = Math.imul(k ^ 0x9e3779b9, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 16;
     i = (i + 1 + (h >>> 0) % (DAILY.length - 1)) % DAILY.length; } return wxMemo[d] = i; }
-const wxKey = d => DAILY[wxIdx(d)];
+const WXFIX = { 20787: 'golden' };      // days set by hand. 30 Nov 2026: sunny for the beta testers (it would have been fog). The days after are unchanged.
+const wxKey = d => WXFIX[d] || DAILY[wxIdx(d)];
 const todayKey = () => wxKey(dayNo);
 const ghostKey = () => 'goldenlap.ghost7' + (daily ? '.d' + dayNo : '');      // tied to the circuit version, like the board; a wet lap gets its own ghost
 let ghost = null;
@@ -1058,7 +1100,7 @@ setInterval(() => { if ($('start').style.display !== 'none') dayLabels(); }, 600
 let rec = [], recT = 0, gp = 0, gq = 0, wantShot = false;
 // ---------- challenge links: one lap, carried in a link, for someone else to race ----------
 let rival = null;      // { n, t, c, s } once a challenge link has loaded; it then replaces your own ghost on track
-const CTL = { phone: 'WITH A PHONE AS THE WHEEL, PRO', 'phone-simple': 'WITH A PHONE, BEGINNER', hands: 'WITH THEIR HANDS, PRO', keys: 'ON THE KEYBOARD, PRO', 'keys-simple': 'ON THE KEYBOARD, BEGINNER', 'hands-simple': 'WITH THEIR HANDS, BEGINNER' };   /* the stored tags still say "simple": that was the mode's first name */
+const CTL = { tilt: 'ON A PHONE, TILTING, PRO', 'tilt-simple': 'ON A PHONE, TILTING, BEGINNER', thumbs: 'ON A PHONE WITH THUMBS, PRO', 'thumbs-simple': 'ON A PHONE WITH THUMBS, BEGINNER', phone: 'WITH A PHONE AS THE WHEEL, PRO', 'phone-simple': 'WITH A PHONE, BEGINNER', hands: 'WITH THEIR HANDS, PRO', keys: 'ON THE KEYBOARD, PRO', 'keys-simple': 'ON THE KEYBOARD, BEGINNER', 'hands-simple': 'WITH THEIR HANDS, BEGINNER' };   /* the stored tags still say "simple": that was the mode's first name */
 // A challenge is stored small: time, distance round the lap and distance from the centre line, ten times a second. The car's path is rebuilt from the circuit.
 function packLap(r) { const out = []; r.forEach((q, i) => { if (i % 2 === 0 || i === r.length - 1) out.push(Math.round(q[0] * 1000), Math.round(q[5] * 10), Math.round((q[6] || 0) * 10)); }); return out; }
 function unpackLap(d) { const S = [];
@@ -1194,7 +1236,10 @@ function readInput(dt) {
     const ax = Math.abs(gp.axes[0]) > 0.06 ? gp.axes[0] : 0, gt = gp.buttons[7] ? gp.buttons[7].value : 0, gb = gp.buttons[6] ? gp.buttons[6].value : 0;
     if (ax || gt || gb) { sIn = -ax; tIn = gt; bIn = gb; analog = true; }
   }
-  if (phone.on && !autopilot) { analog = true; const live = phoneLive(); phone.steer += ((live ? phone.target : 0) - phone.steer) * Math.min(1, dt * 18); sIn = phone.steer * (1 - 0.4 * Math.min(1, v / 85)); heavy = true; bIn = live ? phone.brk : 0; tIn = live && !phone.brk ? 1 : 0; if (mode === 'run') phone.used = true; }
+  if (mob.on && !autopilot) { bIn = mob.brk; tIn = mob.brk ? 0 : 1; if (mode === 'run') mob.used = true;
+    if (mob.how === 'tilt') { analog = true; heavy = true; mob.steer += (mob.target - mob.steer) * Math.min(1, dt * 18); sIn = mob.steer * (1 - 0.4 * Math.min(1, v / 85)); }
+    else sIn = mob.L - mob.R; }      /* thumbs are like the arrow keys: a tap is a small correction, a held button winds on */
+  else if (phone.on && !autopilot) { analog = true; const live = phoneLive(); phone.steer += ((live ? phone.target : 0) - phone.steer) * Math.min(1, dt * 18); sIn = phone.steer * (1 - 0.4 * Math.min(1, v / 85)); heavy = true; bIn = live ? phone.brk : 0; tIn = live && !phone.brk ? 1 : 0; if (mode === 'run') phone.used = true; }
   else if (hand.on && !autopilot) { analog = true; sIn = hand.ok ? hand.steer * (1 - 0.4 * Math.min(1, v / 85)) : 0; heavy = true;      /* the same tilt turns the car less the faster you go, as a real wheel loads up */ tIn = hand.ok ? hand.thr : 0; bIn = hand.ok ? hand.brk : 0; if (mode === 'run') hand.used = true; }
   if (easy && (!autopilot || steerOnly) && mode === 'run') {
     const ub = bIn;      /* what the player is asking of the brake, before Beginner takes the pedals */
@@ -1216,7 +1261,7 @@ function readInput(dt) {
     const tv = PROF[(car.idx + 3) % N] * 0.94 * ENV.pace;
     if (!steerOnly) { tIn = v < tv ? 1 : 0; bIn = v > tv + 1.5 ? clamp((v - tv) / 6, 0, 1) : 0; }
   }
-  gridRev = mode === 'grid' ? (phone.on ? (phoneLive() ? phone.brk : 0) : hand.on ? (hand.ok ? hand.rev || 0 : 0) : tIn) : 0;      // revving on the line: stretch the wheel, or press the throttle key
+  gridRev = mode === 'grid' ? (mob.on ? mob.brk : phone.on ? (phoneLive() ? phone.brk : 0) : hand.on ? (hand.ok ? hand.rev || 0 : 0) : tIn) : 0;      // revving on the line: stretch the wheel, or press the throttle key
   if (mode === 'grid') { tIn = 0; bIn = 1; }      /* held on the brake, but the wheel is live: you can feel the steering before the lights go out */
   // Keyboard steering eases in: a tap is a small correction, a held key winds on to full lock. It builds more slowly the faster you go.
   if (!analog) { const dir = Math.sign(sIn); if (dir !== 0 && dir === car.holdDir) car.holdT += dt; else car.holdT = 0; car.holdDir = dir;
@@ -1712,12 +1757,12 @@ function toGrid() {
   if (remote && mine && !mine.posted) board = board.filter(b => b !== mine);     // a time you did not post does not stay on the board
   curSec = null; capT = 0; $('cap').style.display = 'none'; $('best').textContent = '';
   easyUsed = false; easyPace = 0.96; easyCeil = 1; easyTidy = true;
-  phone.used = false; hand.used = false; if (hand.on) hand.seen = 0;      // the height you hold the wheel at during the countdown becomes flat out
+  phone.used = false; hand.used = false; mob.used = false; mob.base = null; mob.ang = mob.roll = 0;      /* a phone on its own re-centres on the grid: however you hold it there is straight */ if (hand.on) hand.seen = 0;      // the height you hold the wheel at during the countdown becomes flat out
   mode = 'grid'; goT = 3.2; lastLight = null; autopilot = false; usedAuto = false; mine = null; splits = []; secRows = []; $('sec').innerHTML = ''; $('flash').style.display = 'none';
   placeOnTrack(N - 4, 0); lap.t = null; lap.last = null; lap.half = false;
   $('panel').style.display = 'none'; $('lights').style.display = 'block';
 }
-const tagOf = c => { const t = { phone: 'PHONE, PRO', 'phone-simple': 'PHONE, BEGINNER', hands: 'HANDS, PRO', keys: 'KEYS, PRO', 'keys-simple': 'KEYS, BEGINNER', 'hands-simple': 'HANDS, BEGINNER' }[c]; return t ? ` <small>${t}</small>` : ''; };
+const tagOf = c => { const t = { tilt: 'TILT, PRO', 'tilt-simple': 'TILT, BEGINNER', thumbs: 'THUMBS, PRO', 'thumbs-simple': 'THUMBS, BEGINNER', phone: 'PHONE, PRO', 'phone-simple': 'PHONE, BEGINNER', hands: 'HANDS, PRO', keys: 'KEYS, PRO', 'keys-simple': 'KEYS, BEGINNER', 'hands-simple': 'HANDS, BEGINNER' }[c]; return t ? ` <small>${t}</small>` : ''; };
 function setEasy(v) { easy = v; try { localStorage.setItem('goldenlap.easy', v ? '1' : '0'); } catch (e) {} $('modeB').className = easy ? 'on' : ''; $('modeP').className = easy ? '' : 'on'; }
 // Earlier days' boards: small arrows on the TODAY heading step back a day at a time (up to 60 days), showing that day's weather and times.
 let pastDay = null, pastBoard = [];
@@ -1755,10 +1800,10 @@ function finish() {
   $('pn').style.display = usedAuto ? 'none' : ''; $('pa').style.display = usedAuto ? '' : 'none';
   dayLabels(); $('pwx').innerHTML = $('wx').innerHTML; $('ptoday').innerHTML = $('todayline').innerHTML;      /* the week's weather and the board, so you can see what's next without going back to the start screen */
   $('pbcap').textContent = daily ? `TODAY'S BOARD · ${WXN[todayKey()].toUpperCase()}` : 'ALL TIME · DRY';
-  $('pa').querySelector('small').textContent = 'Autopilot was used, so this lap is not on the board. ' + (phone.on ? 'Tap GO AGAIN on your phone, or press R.' : 'Press R to go again.');
-  $('pn').querySelector('small').textContent = phone.on ? 'Enter, or GO AGAIN on your phone, to post your time and go again' : 'Enter to post your time and go again';
+  $('pa').querySelector('small').textContent = 'Autopilot was used, so this lap is not on the board. ' + (MOB ? 'Tap GO AGAIN.' : phone.on ? 'Tap GO AGAIN on your phone, or press R.' : 'Press R to go again.');
+  $('pn').querySelector('small').textContent = MOB ? 'then GO AGAIN to post your time' : phone.on ? 'Enter, or GO AGAIN on your phone, to post your time and go again' : 'Enter to post your time and go again';
   if (!usedAuto) { let n = ''; try { n = localStorage.getItem('goldenlap.name') || ''; } catch (e) {}
-    mine = { n: n || 'YOU', t: +lap.last.toFixed(3), d: Date.now(), c: (phone.used ? 'phone' : hand.used ? 'hands' : 'keys') + (easyUsed ? '-simple' : ''), s: splits.length >= 2 ? [+splits[0].toFixed(3), +splits[1].toFixed(3)] : null }; mine.tr = []; mine.daily = daily; board.push(mine); saveBoard(); $('name').value = n; setTimeout(() => $('name').focus(), 50); }
+    mine = { n: n || 'YOU', t: +lap.last.toFixed(3), d: Date.now(), c: (mob.used ? mob.how : phone.used ? 'phone' : hand.used ? 'hands' : 'keys') + (easyUsed ? '-simple' : ''), s: splits.length >= 2 ? [+splits[0].toFixed(3), +splits[1].toFixed(3)] : null }; mine.tr = []; mine.daily = daily; board.push(mine); saveBoard(); $('name').value = n; setTimeout(() => $('name').focus(), 50); }
   $('pc').style.display = usedAuto ? 'none' : ''; $('ghostmsg').textContent = ''; if (!usedAuto) lastRec = rec;
   if (!usedAuto) { wantShot = true; rec.push([+lap.last.toFixed(3), +car.x.toFixed(2), +car.z.toFixed(2), +car.h.toFixed(3), +car.yS.toFixed(2), N]);
     for (const q of rec) mine.tr.push(Math.round(q[0] * 1000), Math.round(q[5] * 10));      // time in ms, distance in tenths of a track sample: what the server checks
@@ -1874,10 +1919,11 @@ function frame(dtForced) {
   car.bump *= Math.exp(-dt * 5);
   if (phone.on && phone.ch && phone.ch.readyState === 'open' && performance.now() - (phone.fT || 0) > 400) { phone.fT = performance.now();      /* twice a second: is the lap over (the phone shows GO AGAIN) or under way (a small restart link)? */
     try { phone.ch.send('{"f":' + (startShown() ? 0 : mode === 'done' || mode === 'replay' ? 1 : mode === 'run' || mode === 'grid' ? 2 : 3) + '}'); } catch (err) {} }
-  if (phone.on && phone.ch && phone.ch.readyState === 'open' && mode === 'run') {      /* tell the phone what the car is feeling, so it can buzz in your hands */
+  const hapTo = phone.on && phone.ch && phone.ch.readyState === 'open' ? 'ch' : mob.on && navigator.vibrate ? 'vib' : '';
+  if (hapTo && mode === 'run') {      /* tell the phone what the car is feeling, so it can buzz in your hands */
     const H = phone.hap || (phone.hap = { g: car.gear, b: 0, k: 0 }), now = performance.now(); let m = '';
     if (car.bump > H.b + 0.12) m = 'b'; else if (car.gear !== H.g) m = 'g'; else if ((car.kerb || car.off) && v > 8 && now - H.k > 95) { m = 'k'; H.k = now; }
-    H.b = car.bump; H.g = car.gear; if (m) { try { phone.ch.send('{"h":"' + m + '"}'); } catch (err) {} phone.hapN = (phone.hapN || 0) + 1; } }
+    H.b = car.bump; H.g = car.gear; if (m) { try { if (hapTo === 'ch') phone.ch.send('{"h":"' + m + '"}'); else navigator.vibrate(m === 'b' ? [70, 30, 110] : m === 'g' ? 16 : 24); } catch (err) {} phone.hapN = (phone.hapN || 0) + 1; } }
   if (mode === 'run' && !autopilot && lap.t > 2 && Math.abs(car.vx) < 1.5) { stuckT += dt;      /* going nowhere for a couple of seconds: say how to back out */
     if (stuckT > 2.2 && T - stuckSaid > 4) { stuckSaid = T; say('STUCK?\n' + (phone.on ? 'HOLD THE PHONE SCREEN TO REVERSE' : hand.on ? 'CLENCH BOTH FISTS TO REVERSE' : 'HOLD SPACE TO REVERSE')); } }
   else if (Math.abs(car.vx) > 3) stuckT = 0;
@@ -1888,6 +1934,7 @@ function frame(dtForced) {
   const sh = 0.0025 + 0.006 * rough;
   camW.position.set(CAM.pos[0] + ns(T, 53, 97, 131) * 0.002 * rough, CAM.pos[1] + ns(T, 61, 89, 143) * 0.004 * rough, CAM.pos[2]);
   camW.rotation.set(CAM.pitch + ns(T, 47, 83, 127) * sh, CAM.yaw + (portrait ? -0.05 : 0) + ns(T, 43, 79, 113) * sh * 0.6, CAM.roll - car.ayS * 0.0012 + ns(T, 37, 67, 101) * sh * 0.8);
+  if (mob.on && mob.how === 'tilt') { mob.roll += (clamp(mob.ang, -45, 45) * 0.01745 - mob.roll) * Math.min(1, dt * 20); camW.rotation.z += mob.roll; }      /* the phone turns one way, the picture the other: the horizon stays level in your hands */
   camC.position.copy(camW.position); camC.rotation.copy(camW.rotation);
 
   // cockpit animation
@@ -1986,7 +2033,7 @@ function setCtl(h) { useHands = h; try { localStorage.setItem('goldenlap.ctl', h
 // The start screen: a phone is the main way to play, so the code is on screen from the start. altCtl means the player asked for hands or keyboard instead.
 let altCtl = false;
 const startShown = () => $('start').style.display !== 'none';
-function startState() { const el = $('start'); el.classList.remove('s-scan', 's-ready', 's-alt'); el.classList.add(phone.on ? 's-ready' : altCtl ? 's-alt' : 's-scan'); }
+function startState() { const el = $('start'); el.classList.remove('s-scan', 's-ready', 's-alt', 's-mob'); el.classList.add(MOB ? 's-mob' : phone.on ? 's-ready' : altCtl ? 's-alt' : 's-scan'); }
 $('usehands').addEventListener('click', () => { altCtl = true; setCtl(true); startState(); });
 $('usekeys').addEventListener('click', () => { altCtl = true; setCtl(false); startState(); });
 $('usephone').addEventListener('click', () => { altCtl = false; startState(); if (!phone.pc) { phone.renew = 0; pairPhone(); } });
@@ -2000,7 +2047,15 @@ $('pwqr').addEventListener('click', () => { if (!phone.on) { phone.renew = 0; pa
 $('daybtn').addEventListener('click', e => { e.stopPropagation(); setDaily(!daily); });
 $('keysbtn').addEventListener('click', e => { e.stopPropagation(); const k = $('keys'); k.style.display = k.style.display === 'block' ? 'none' : 'block'; });
 $('keys').addEventListener('click', e => e.stopPropagation());
-setCtl(useHands); startState(); pairPhone();
+setCtl(useHands); startState(); if (!MOB) pairPhone();
+if (MOB) { document.body.classList.add('mob'); mobHow(mob.how);
+  { const m = document.querySelector('meta[name="viewport"]'); if (m) m.content = 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover'; }
+  for (const ev of ['gesturestart', 'gesturechange', 'dblclick']) document.addEventListener(ev, e => e.preventDefault(), { passive: false });
+  $('mTilt').addEventListener('click', e => { e.stopPropagation(); mobHow('tilt'); }); $('mThumb').addEventListener('click', e => { e.stopPropagation(); mobHow('thumbs'); });
+  for (const ev of ['touchstart', 'touchmove', 'touchend', 'touchcancel']) $('mob').addEventListener(ev, mobTouch, { passive: false });
+  $('mctr').addEventListener('click', e => { e.stopPropagation(); mob.base = null; mob.ang = mob.roll = 0; say('CENTRED'); });
+  $('mgo').addEventListener('click', e => { e.stopPropagation(); goAgain(); });
+  setInterval(() => { const b = document.body.classList; b.toggle('racing', mob.on && (mode === 'run' || mode === 'grid') && !startShown()); b.toggle('grid', mode === 'grid'); }, 100); }
 setDaily(!/[?&]c=/.test(location.search));      /* today's lap unless you came in on a challenge link, which is raced in the dry */
 addEventListener('click', () => { if (mode === 'preview' && prevT > 0.4) endPreview(); if (mode === 'replay' && rT > 0.4) endReplay(); });
 $('hcskip').addEventListener('click', () => endCheck(true));
@@ -2015,13 +2070,14 @@ $('start').addEventListener('click', ev => {
   if (starting || !ev.target.closest('#gobtn')) return;      /* only the START button starts a lap now, not a click anywhere */
   initAudio().catch(e => console.warn('no audio', e));
   const go = () => { starting = false; $('start').style.display = 'none'; $('handmsg').textContent = ''; started = true; toGrid(); };
+  if (MOB) { mobStart(); go(); return; }
   if (!useHands || hand.on || phone.on) { go(); return; }
   starting = true; $('handmsg').textContent = 'Allow the camera when your browser asks...';
   startHands().then(() => { let seen = false; try { seen = localStorage.getItem('goldenlap.hc') === '1'; } catch (e) {} if (seen) return go(); starting = false; $('start').style.display = 'none'; $('handmsg').textContent = ''; started = true; startCheck(); }).catch(err => { stopHands(); go(); say('NO CAMERA: DRIVING WITH THE KEYBOARD'); });     // no camera or not allowed: keys still work
 });
 
 // handle for testing and for scripted B-roll
-window.G = { fw, startState, smudge, brakeLamp, speedProfile, PROFX, DS, get easyPace() { return easyPace; }, set steerOnly(v) { steerOnly = v; }, diag, note, watchHands, phone, pairPhone, closePhone, startReplay, endReplay, TVCAMS, set lastRec(v) { lastRec = v; }, get rT() { return rT; }, applyEnv, setDaily, CONDS, get ENV() { return ENV; }, get daily() { return daily; }, packLap, unpackLap, get rival() { return rival; }, set rival(v) { rival = v; showDare(); }, get mine() { return mine; }, startCheck, hc, get checking() { return checking; }, get ghost() { return ghost; }, set ghost(v) { ghost = v; }, ghostCar, makeCard, shot, progress, selfie, renderSelfie, rearG, camSC, camSW, get gridRev() { return gridRev; }, seg, startSeg, onSeg, paintBackdrop, beep, face, onFace, startFace, drawDriver, snd, car, setEasy, get easy() { return easy; }, hand, onHands, get feel() { return feel; }, toGrid, startPreview, refl, SECTOR_END, get secRows() { return secRows; }, finish, set usedAuto(v) { usedAuto = v; }, get mode() { return mode; }, get board() { return board; }, P, Y, K, tun, city, nearIdx, iTun0, iTun1, iCity0, set portrait(v) { portrait = v; resize(); }, lap, frame, placeOnTrack, CAM, passB, set auto(v) { autopilot = v; }, get auto() { return autopilot; }, N, PROF, TRACK_LEN };
+window.G = { mob, mobHow, fw, startState, smudge, brakeLamp, speedProfile, PROFX, DS, get easyPace() { return easyPace; }, set steerOnly(v) { steerOnly = v; }, diag, note, watchHands, phone, pairPhone, closePhone, startReplay, endReplay, TVCAMS, set lastRec(v) { lastRec = v; }, get rT() { return rT; }, applyEnv, setDaily, CONDS, get ENV() { return ENV; }, get daily() { return daily; }, packLap, unpackLap, get rival() { return rival; }, set rival(v) { rival = v; showDare(); }, get mine() { return mine; }, startCheck, hc, get checking() { return checking; }, get ghost() { return ghost; }, set ghost(v) { ghost = v; }, ghostCar, makeCard, shot, progress, selfie, renderSelfie, rearG, camSC, camSW, get gridRev() { return gridRev; }, seg, startSeg, onSeg, paintBackdrop, beep, face, onFace, startFace, drawDriver, snd, car, setEasy, get easy() { return easy; }, hand, onHands, get feel() { return feel; }, toGrid, startPreview, refl, SECTOR_END, get secRows() { return secRows; }, finish, set usedAuto(v) { usedAuto = v; }, get mode() { return mode; }, get board() { return board; }, P, Y, K, tun, city, nearIdx, iTun0, iTun1, iCity0, set portrait(v) { portrait = v; resize(); }, lap, frame, placeOnTrack, CAM, passB, set auto(v) { autopilot = v; }, get auto() { return autopilot; }, N, PROF, TRACK_LEN };
 })();
 
 }

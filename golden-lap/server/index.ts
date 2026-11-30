@@ -95,7 +95,7 @@ export default capsule({
       const track = trackFor(body?.daily === true);
       const s1 = Math.round(Number(body?.s1)), s2 = Math.round(Number(body?.s2));
       const splitsOk = Number.isFinite(s1) && Number.isFinite(s2) && s1 > 3000 && s2 > s1 && ms > s2;
-      await ctx.db.laps.insert({ name: cleanName(body?.name), ms: pad(ms), s1: splitsOk ? pad(s1) : "", s2: splitsOk ? pad(s2) : "", ctl: ["hands", "keys-simple", "hands-simple", "phone", "phone-simple"].includes(body?.c) ? body.c : "keys", track, owner: String(ctx.auth?.userId ?? "") });
+      await ctx.db.laps.insert({ name: cleanName(body?.name), ms: pad(ms), s1: splitsOk ? pad(s1) : "", s2: splitsOk ? pad(s2) : "", ctl: ["hands", "keys-simple", "hands-simple", "phone", "phone-simple", "tilt", "tilt-simple", "thumbs", "thumbs-simple"].includes(body?.c) ? body.c : "keys", track, owner: String(ctx.auth?.userId ?? "") });
       const rank = (await ctx.db.laps.withIndex("by_ms", (range: any) => range.lt("ms", pad(ms))).collect()).filter((row: any) => row.track === track).length + 1;
       return json({ ok: true, rank, ...(await board(ctx, track)) });
     }),
@@ -121,7 +121,7 @@ export default capsule({
       const letters = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
       let code = "";
       for (let i = 0; i < 6; i++) code += letters[Math.floor(Math.random() * letters.length)];
-      await ctx.db.ghosts.insert({ code, name: cleanName(body?.name), ms: pad(ms), ctl: ["hands", "keys-simple", "hands-simple", "phone", "phone-simple"].includes(body?.c) ? body.c : "keys", track: TRACK, data: JSON.stringify(d.map((value: number) => Math.round(value))) });
+      await ctx.db.ghosts.insert({ code, name: cleanName(body?.name), ms: pad(ms), ctl: ["hands", "keys-simple", "hands-simple", "phone", "phone-simple", "tilt", "tilt-simple", "thumbs", "thumbs-simple"].includes(body?.c) ? body.c : "keys", track: TRACK, data: JSON.stringify(d.map((value: number) => Math.round(value))) });
       return json({ ok: true, code });
     }),
     pairGet: endpoint({ mode: "read", method: "GET", path: "/api/pair" }, async (ctx: any, req: any) => {
