@@ -19,7 +19,7 @@ els, tl = [], []
 for i, (a, b, w) in enumerate(words):
     els.append(f'      <div id="w{i}" class="clip word" data-start="{a}" data-duration="{round(b - a, 2)}" data-track-index="2"><span id="w{i}-in">{w}</span></div>')
     tl.append(f'tl.fromTo("#w{i}-in", {{ opacity: 0, y: 10 }}, {{ opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }}, {a});')
-end = [('t-name', 18.2, 'GOLDEN LAP', 'name'), ('t-line', 19.0, 'One lap. Steered with your bare hands.', 'line'), ('t-board', 19.9, '<b>1</b><i>YOUR NAME</i><u>--:--.---</u>', 'board'), ('t-cap', 20.3, 'ONE WORLD LEADERBOARD. EVERY LAP COUNTS.', 'cap'), ('t-url', 21.0, 'COMING SOON' if SOON else 'golden-lap.space.fast', 'url')]
+end = [('t-name', 18.2, 'GOLDEN LAP', 'name'), ('t-line', 19.0, 'One lap. Make it perfect.', 'line'), ('t-board', 19.9, '<b>1</b><i>YOUR NAME</i><u>--:--.---</u>', 'board'), ('t-cap', 20.3, 'ONE WORLD LEADERBOARD. EVERY LAP COUNTS.', 'cap'), ('t-url', 21.0, 'COMING SOON' if SOON else 'golden-lap.space.fast', 'url')]
 for i, a, w, cls in end:
     els.append(f'      <div id="{i}" class="clip {cls}" data-start="{a}" data-duration="{round(END - a, 2)}" data-track-index="2"><span id="{i}-in">{w}</span></div>')
     tl.append(f'tl.fromTo("#{i}-in", {{ opacity: 0, y: 16 }}, {{ opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }}, {a});')
