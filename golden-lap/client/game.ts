@@ -997,7 +997,7 @@ const phoneLive = () => phone.on && performance.now() - phone.t < 800;
    Touch anywhere to brake. THUMBS: two steering buttons for the left thumb, a brake for the right. The car accelerates for you in both. */
 const mob = { on: false, how: 'tilt', target: 0, steer: 0, ang: 0, roll: 0, base: null, flat: false, brk: 0, L: 0, R: 0, used: false, listening: false };
 try { mob.how = localStorage.getItem('goldenlap.mob') === 'thumbs' ? 'thumbs' : 'tilt'; } catch (e) {}
-function mobMotion(e) { const g = e.accelerationIncludingGravity; if (!g || g.x == null) return;
+function mobMotion(e) { mob.n = (mob.n || 0) + 1; const g = e.accelerationIncludingGravity; if (!g || g.x == null) return; mob.gx = g.x; mob.gy = g.y;
   if (Math.hypot(g.x, g.y) < 3) { mob.flat = true; return; } mob.flat = false;      // lying flat: no reading, hold the last angle
   const a = Math.atan2(g.x, g.y) * 57.2958; if (mob.base == null) mob.base = a; let d = a - mob.base; d = ((d + 540) % 360) - 180; mob.ang += (d - mob.ang) * 0.5;
   const s = clamp(mob.ang / 35, -1, 1); mob.target = Math.sign(s) * Math.pow(Math.max(0, Math.abs(s) - 0.04) / 0.96, 1.2); }
@@ -2051,6 +2051,19 @@ setCtl(useHands); startState(); if (!MOB) pairPhone();
 if (MOB) { document.body.classList.add('mob'); mobHow(mob.how);
   { const m = document.querySelector('meta[name="viewport"]'); if (m) m.content = 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover'; }
   for (const ev of ['gesturestart', 'gesturechange', 'dblclick']) document.addEventListener(ev, e => e.preventDefault(), { passive: false });
+  /* Full screen. Android does it on the START tap. An iPhone never lets a web page hide Safari's bars, but a page added to the home screen
+     opens as an app with no bars at all, so the start screen says how, and the page carries what the home screen needs: app mode and an icon. */
+  { const head = (tag, at) => { const e = document.createElement(tag); for (const k in at) e.setAttribute(k, at[k]); document.head.appendChild(e); };
+    head('meta', { name: 'apple-mobile-web-app-capable', content: 'yes' }); head('meta', { name: 'mobile-web-app-capable', content: 'yes' });
+    head('meta', { name: 'apple-mobile-web-app-status-bar-style', content: 'black-translucent' }); head('meta', { name: 'apple-mobile-web-app-title', content: 'Golden Lap' });
+    const ic = document.createElement('canvas'); ic.width = ic.height = 180; const g = ic.getContext('2d');
+    g.fillStyle = '#15171a'; g.fillRect(0, 0, 180, 180); g.fillStyle = '#f3e36b'; g.font = '700 64px "Courier New", monospace'; g.textAlign = 'center'; g.fillText('GL', 90, 92);
+    for (let i = 0; i < 9; i++) for (let j = 0; j < 2; j++) { g.fillStyle = (i + j) % 2 ? '#f3e6c8' : '#1a1a1a'; g.fillRect(9 + i * 18, 122 + j * 14, 18, 14); }
+    head('link', { rel: 'apple-touch-icon', href: ic.toDataURL('image/png') });
+    const ios = /iPhone|iPod/.test(navigator.userAgent), home = navigator.standalone || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
+    if (ios && !home) $('mfull').style.display = 'block'; }
+  if (/[?&]dbg=1/.test(location.search)) { const d = $('mdbg'); d.style.display = 'block';
+    setInterval(() => { d.textContent = `${mob.how} on:${mob.on ? 1 : 0} events:${mob.n || 0} g:${(mob.gx || 0).toFixed(1)},${(mob.gy || 0).toFixed(1)} turn:${mob.ang.toFixed(1)} level:${(mob.roll * 57.3).toFixed(1)} steer:${mob.target.toFixed(2)} flat:${mob.flat ? 1 : 0}`; }, 150); }
   $('mTilt').addEventListener('click', e => { e.stopPropagation(); mobHow('tilt'); }); $('mThumb').addEventListener('click', e => { e.stopPropagation(); mobHow('thumbs'); });
   for (const ev of ['touchstart', 'touchmove', 'touchend', 'touchcancel']) $('mob').addEventListener(ev, mobTouch, { passive: false });
   $('mctr').addEventListener('click', e => { e.stopPropagation(); mob.base = null; mob.ang = mob.roll = 0; say('CENTRED'); });

@@ -1424,3 +1424,8 @@ James: "do you think its possible to create a mobile version? so folks could pla
 - Laps are tagged TILT or THUMBS on the board. The server now accepts those tags.
 - Tested at iPhone size (844×390) with simulated tilt and touches: tilting left steers left, touch brakes in Pro, both thumbs work together, GO AGAIN returns to the grid, and the portrait message shows. No errors. The laptop game is unchanged. **Not yet tried on a real phone**, so frame rate and how the tilt feels are still to check.
 - Live: https://golden-lap.space.fast/ (v89).
+
+### Phone: full screen on an iPhone, and a tilt readout (30 Nov, v90)
+James, on an iPhone in Safari: "the picture doesnt stay level", and the browser's bars "make it quite narrow". The picture turns with the phone and doesn't turn back.
+- **Full screen.** An iPhone doesn't let a web page hide Safari's bars, but a page added to the Home Screen opens as an app with no bars. In Safari on an iPhone, the start screen now says how ("Share, then Add to Home Screen"). The page sets app mode, a black status bar and a Golden Lap icon for the home screen. Android still goes full screen on the START tap.
+- **Level picture.** In testing the picture does turn back against the tilt, so something on the real iPhone differs. `?dbg=1` adds a line along the top showing what the phone reports: motion events, the gravity reading, the turn, the levelling angle and the steering. That will show where it goes wrong.
