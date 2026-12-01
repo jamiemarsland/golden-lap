@@ -995,14 +995,16 @@ const phoneLive = () => phone.on && performance.now() - phone.t < 800;
    TILT: hold the phone sideways like a wheel. The same reading as the phone wheel: the angle of gravity in the plane of the screen.
    The picture is rolled back by the same angle (see the camera), so the horizon stays level and the phone turns in your hands like a wheel.
    Touch anywhere to brake. THUMBS: two steering buttons for the left thumb, a brake for the right. The car accelerates for you in both. */
-const mob = { on: false, how: 'tilt', target: 0, steer: 0, ang: 0, roll: 0, base: null, flat: false, brk: 0, L: 0, R: 0, used: false, listening: false };
+const mob = { on: false, how: 'tilt', target: 0, steer: 0, ang: 0, roll: 0, base: null, flat: false, brk: 0, gas: 0, L: 0, R: 0, used: false, listening: false };
 try { mob.how = localStorage.getItem('goldenlap.mob') === 'thumbs' ? 'thumbs' : 'tilt'; } catch (e) {}
 function mobMotion(e) { mob.n = (mob.n || 0) + 1; const g = e.accelerationIncludingGravity; if (!g || g.x == null) return; mob.gx = g.x; mob.gy = g.y;
   if (Math.hypot(g.x, g.y) < 3) { mob.flat = true; return; } mob.flat = false;      // lying flat: no reading, hold the last angle
   const a = Math.atan2(g.x, g.y) * 57.2958; if (mob.base == null) mob.base = a; let d = a - mob.base; d = ((d + 540) % 360) - 180; mob.ang += (d - mob.ang) * 0.5;
   const s = clamp(mob.ang / 35, -1, 1); mob.target = Math.sign(s) * Math.pow(Math.max(0, Math.abs(s) - 0.04) / 0.96, 1.2); }
 function mobHow(h) { mob.how = h; try { localStorage.setItem('goldenlap.mob', h); } catch (e) {} $('mTilt').className = h === 'tilt' ? 'on' : ''; $('mThumb').className = h === 'thumbs' ? 'on' : '';
-  document.body.classList.toggle('thumbs', h === 'thumbs'); }
+  document.body.classList.toggle('thumbs', h === 'thumbs'); mobCopy(); }
+function mobCopy() { if (!MOB) return; document.body.classList.toggle('pro', !easy);      /* what Pro means depends on how you steer, so the start screen and the grid say it */
+  $('modeP').querySelector('small').textContent = mob.how === 'tilt' ? 'Gas right, brake left.' : 'Your own gas and brake.'; $('mhint').textContent = easy ? 'TOUCH ANYWHERE TO BRAKE' : 'TILT TO STEER'; }
 function mobStart() {      /* inside the START tap: full screen, landscape, the motion sensors (an iPhone asks), and keep the screen awake */
   try { const d = document.documentElement, f = d.requestFullscreen || d.webkitRequestFullscreen; if (f && !document.fullscreenElement && !document.webkitFullscreenElement) { const r = f.call(d, { navigationUI: 'hide' }); if (r && r.then) r.then(() => { try { screen.orientation.lock('landscape').catch(() => {}); } catch (e) {} }).catch(() => {}); } } catch (e) {}
   try { navigator.wakeLock && navigator.wakeLock.request('screen').catch(() => {}); } catch (e) {}
@@ -1013,11 +1015,12 @@ function mobStart() {      /* inside the START tap: full screen, landscape, the 
       else if (window.DeviceMotionEvent) listen(); else { mobHow('thumbs'); say('NO TILT ON THIS PHONE: THUMBS INSTEAD'); } } catch (e) { mobHow('thumbs'); } } }
 function mobTouch(e) {      /* every touch on the race screen, worked out from where the fingers are now */
   if (e.target.closest && e.target.closest('#mctr')) return; e.preventDefault();
-  const w = innerWidth; let L = 0, R = 0, B = 0;
+  const w = innerWidth; let L = 0, R = 0, B = 0, G = 0; const pro = !easy, by = pro && mob.how !== 'tilt' ? $('mB').getBoundingClientRect().top - 4 : 0;
   for (const t of e.touches) { const x = t.clientX / w;
-    if (mob.how === 'tilt') B = 1; else if (x < 0.19) L = 1; else if (x < 0.4) R = 1; else if (x > 0.62) B = 1; }
-  mob.L = L; mob.R = R; mob.brk = B;
-  $('mL').className = L ? 'on' : ''; $('mR').className = R ? 'on' : ''; $('mB').className = B ? 'on' : ''; }      // no message for most of a second: treat the wheel as let go
+    if (mob.how === 'tilt') { if (pro && x >= 0.5) G = 1; else B = 1; }      /* Beginner: any touch brakes. Pro: the right half goes, the left half stops */
+    else if (x < 0.19) L = 1; else if (x < 0.4) R = 1; else if (x > 0.62) { if (pro && t.clientY < by) G = 1; else B = 1; } }
+  mob.L = L; mob.R = R; mob.brk = B; mob.gas = G;
+  $('mL').className = L ? 'on' : ''; $('mR').className = R ? 'on' : ''; $('mB').className = B ? 'on' : ''; $('mG').className = G ? 'on' : ''; $('mPL').className = B ? 'on' : ''; $('mPR').className = G && !B ? 'on' : ''; }      // no message for most of a second: treat the wheel as let go
 function closePhone() { phone.poll++; if (phone.pc) { try { phone.pc.close(); } catch (e) {} } phone.pc = null; phone.on = false; }
 async function pairPhone() {
   closePhone(); const my = phone.poll, msg = t => { $('pwmsg').textContent = t; };
@@ -1236,7 +1239,7 @@ function readInput(dt) {
     const ax = Math.abs(gp.axes[0]) > 0.06 ? gp.axes[0] : 0, gt = gp.buttons[7] ? gp.buttons[7].value : 0, gb = gp.buttons[6] ? gp.buttons[6].value : 0;
     if (ax || gt || gb) { sIn = -ax; tIn = gt; bIn = gb; analog = true; }
   }
-  if (mob.on && !autopilot) { bIn = mob.brk; tIn = mob.brk ? 0 : 1; if (mode === 'run') mob.used = true;
+  if (mob.on && !autopilot) { bIn = mob.brk; tIn = mob.brk ? 0 : easy ? 1 : mob.gas;      /* Beginner goes by itself. Pro: your thumb is the throttle, and both pedals at once is the brake */ if (mode === 'run') mob.used = true;
     if (mob.how === 'tilt') { analog = true; heavy = true; mob.steer += (mob.target - mob.steer) * Math.min(1, dt * 18); sIn = mob.steer * (1 - 0.4 * Math.min(1, v / 85)); }
     else sIn = mob.L - mob.R; }      /* thumbs are like the arrow keys: a tap is a small correction, a held button winds on */
   else if (phone.on && !autopilot) { analog = true; const live = phoneLive(); phone.steer += ((live ? phone.target : 0) - phone.steer) * Math.min(1, dt * 18); sIn = phone.steer * (1 - 0.4 * Math.min(1, v / 85)); heavy = true; bIn = live ? phone.brk : 0; tIn = live && !phone.brk ? 1 : 0; if (mode === 'run') phone.used = true; }
@@ -1261,7 +1264,7 @@ function readInput(dt) {
     const tv = PROF[(car.idx + 3) % N] * 0.94 * ENV.pace;
     if (!steerOnly) { tIn = v < tv ? 1 : 0; bIn = v > tv + 1.5 ? clamp((v - tv) / 6, 0, 1) : 0; }
   }
-  gridRev = mode === 'grid' ? (mob.on ? mob.brk : phone.on ? (phoneLive() ? phone.brk : 0) : hand.on ? (hand.ok ? hand.rev || 0 : 0) : tIn) : 0;      // revving on the line: stretch the wheel, or press the throttle key
+  gridRev = mode === 'grid' ? (mob.on ? (easy ? mob.brk : mob.gas) : phone.on ? (phoneLive() ? phone.brk : 0) : hand.on ? (hand.ok ? hand.rev || 0 : 0) : tIn) : 0;      // revving on the line: stretch the wheel, or press the throttle key
   if (mode === 'grid') { tIn = 0; bIn = 1; }      /* held on the brake, but the wheel is live: you can feel the steering before the lights go out */
   // Keyboard steering eases in: a tap is a small correction, a held key winds on to full lock. It builds more slowly the faster you go.
   if (!analog) { const dir = Math.sign(sIn); if (dir !== 0 && dir === car.holdDir) car.holdT += dt; else car.holdT = 0; car.holdDir = dir;
@@ -1763,7 +1766,7 @@ function toGrid() {
   $('panel').style.display = 'none'; $('lights').style.display = 'block';
 }
 const tagOf = c => { const t = { tilt: 'TILT, PRO', 'tilt-simple': 'TILT, BEGINNER', thumbs: 'THUMBS, PRO', 'thumbs-simple': 'THUMBS, BEGINNER', phone: 'PHONE, PRO', 'phone-simple': 'PHONE, BEGINNER', hands: 'HANDS, PRO', keys: 'KEYS, PRO', 'keys-simple': 'KEYS, BEGINNER', 'hands-simple': 'HANDS, BEGINNER' }[c]; return t ? ` <small>${t}</small>` : ''; };
-function setEasy(v) { easy = v; try { localStorage.setItem('goldenlap.easy', v ? '1' : '0'); } catch (e) {} $('modeB').className = easy ? 'on' : ''; $('modeP').className = easy ? '' : 'on'; }
+function setEasy(v) { easy = v; try { localStorage.setItem('goldenlap.easy', v ? '1' : '0'); } catch (e) {} $('modeB').className = easy ? 'on' : ''; $('modeP').className = easy ? '' : 'on'; if (typeof mobCopy === 'function') mobCopy(); }
 // Earlier days' boards: small arrows on the TODAY heading step back a day at a time (up to 60 days), showing that day's weather and times.
 let pastDay = null, pastBoard = [];
 function showDay(d) { if (d >= dayNo) { pastDay = null; drawTop(); return; }

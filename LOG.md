@@ -1429,3 +1429,13 @@ James: "do you think its possible to create a mobile version? so folks could pla
 James, on an iPhone in Safari: "the picture doesnt stay level", and the browser's bars "make it quite narrow". The picture turns with the phone and doesn't turn back.
 - **Full screen.** An iPhone doesn't let a web page hide Safari's bars, but a page added to the Home Screen opens as an app with no bars. In Safari on an iPhone, the start screen now says how ("Share, then Add to Home Screen"). The page sets app mode, a black status bar and a Golden Lap icon for the home screen. Android still goes full screen on the START tap.
 - **Level picture.** In testing the picture does turn back against the tilt, so something on the real iPhone differs. `?dbg=1` adds a line along the top showing what the phone reports: motion events, the gravity reading, the turn, the levelling angle and the steering. That will show where it goes wrong.
+
+### Phone: your own pedals in Pro (1 Dec, v91)
+A beta tester: "it accelerates automatically in both modes, right? I'd love to be able to use the phone sideways and accelerate touching the right side of the screen, and brake touching the left side". James wondered about "another level for this". It went on the level that was already there: Pro. A mockup came first (`mobile-mockups/pedals-mockup.jpg`); James: "Build it".
+- **Beginner** on a phone is unchanged: the car accelerates for you and a touch brakes.
+- **Pro + Tilt:** hold the right half of the screen to accelerate and the left half to brake. Let go of both and the car coasts. Both at once is the brake. The side you press glows, green or red. On the grid both sides are labelled (HOLD TO BRAKE, HOLD TO GO) and holding the right side revs the engine.
+- **Pro + Thumbs:** the left thumb is steering, so a GAS pedal sits above BRAKE under the right thumb. Slide between them.
+- The start screen's PRO tile says what it means for the way you steer. CENTRE moved to the bottom middle, out of the pedal zones.
+- Tested at iPhone size with simulated touches: in Pro the car sits still until the gas is held, coasts when released, brakes on the left, and brake wins when both are held; thumbs GAS and BRAKE work, sliding between them; Beginner still drives off by itself. No errors. Not yet tried on a real phone.
+- Boards: Pro phone laps keep the TILT and THUMBS tags, and Beginner ones TILT-SIMPLE and THUMBS-SIMPLE, as before.
+- Live: https://golden-lap.space.fast/ (v91).
