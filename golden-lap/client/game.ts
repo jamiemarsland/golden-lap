@@ -1968,8 +1968,8 @@ function frame(dtForced) {
   fw.forEach((w, i) => {
     w.hub.rotation.y = car.steer; w.spin.rotation.x = car.spin;
     if (i === 0) { const tb = clamp(car.brk, 0, 1); lampV += (tb - lampV) * Math.min(1, dt * (tb > lampV ? 14 : 5)); const b = lampV;      /* quick to light, slower to fade */
-      /* Champion: the same lamp glows green while your throttle is down, so you can see the pedal you can't feel. Red wins when you brake. */
-      const tg = level === 2 && !autopilot && (mode === 'run' || mode === 'grid') ? clamp(mode === 'grid' ? gridRev : car.thr, 0, 1) * (1 - b) : 0; brakeLamp.gv = (brakeLamp.gv || 0) + (tg - (brakeLamp.gv || 0)) * Math.min(1, dt * 12); const g = brakeLamp.gv;
+      /* Pro and Champion: the same lamp glows green while the throttle is down (yours in Champion, the car's in Pro), so you can see the pedal you can't feel. Red wins when you brake. */
+      const tg = level >= 1 && !autopilot && (mode === 'run' || mode === 'grid') ? clamp(mode === 'grid' ? gridRev : car.thr, 0, 1) * (1 - b) : 0; brakeLamp.gv = (brakeLamp.gv || 0) + (tg - (brakeLamp.gv || 0)) * Math.min(1, dt * 12); const g = brakeLamp.gv;
       brakeLamp.material.color.setRGB(0.16 + 0.84 * b + 0.1 * g, 0.03 + 0.25 * b + 0.87 * g, 0.03 + 0.07 * b + 0.25 * g); brakeHalo.material.color.setRGB(b >= g ? 1 : 0.25, b >= g ? 0.16 : 1, b >= g ? 0.06 : 0.3); brakeHalo.material.opacity = Math.max(0.5 * b * b, 0.3 * g * g); brakeHot.material.opacity = 0.8 * b * b * b; }
     // Suspension. The car is drawn as one rigid body tipped to the road under its middle, so over a twisting crest like Eau Rouge,
     // or leaning in a fast corner, the road under a front wheel falls away from it and the tyre hung in the air. Now each front

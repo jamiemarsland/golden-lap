@@ -1476,3 +1476,8 @@ James, in Champion with the phone wheel, in the rain: "im stuck on the grass - t
 - Measured on flat wet grass from a standstill, full throttle: 2.1 km/h after 0.7 s before, 5.1 km/h after. Not measured on a slope.
 - Also: in Champion the "STUCK?" message appeared whenever you stood still, even with no throttle. It now waits until you're on the throttle or against a barrier.
 - Live: https://golden-lap.space.fast/ (v95).
+
+### The green light in Pro too (1 Dec, v96)
+James: "add the green light in pro mode too".
+- In Pro the wheel's lamp is now green whenever the car is on the throttle, and red when you brake. Since the car holds the throttle in Pro, it's green most of the lap. Beginner is unchanged: no green.
+- Live: https://golden-lap.space.fast/ (v96).
