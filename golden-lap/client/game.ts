@@ -960,7 +960,10 @@ function step(dt) {
   let Fx = Fd - PH.m * PH.g * car.slope;
   if (car.vx > 0.3) Fx -= car.brk * PH.mu * grip * (Nf + Nr) * 0.95;
   else if (car.brk > 0 && car.thr < 0.05 && car.vx > -8) Fx -= car.brk * 3500;
-  Fx -= 0.6 * PH.CdA * car.vx * Math.abs(car.vx) + Math.sign(car.vx) * (180 + (car.off ? 2200 + 25 * Math.abs(car.vx) : 0));
+  /* Grass drags hard, to punish running wide. But in the wet, on grass, the tyres can push less than that drag, and a car that stopped there could never
+     pull away again. So below about 30 km/h the drag is held under what the tyres can give: you can always crawl back to the road. At speed it is as before. */
+  const offD = 2200 + 25 * Math.abs(car.vx), offDrag = car.off ? Math.min(offD, 0.4 * maxR + offD * clamp(Math.abs(car.vx) / 8, 0, 1)) : 0;
+  Fx -= 0.6 * PH.CdA * car.vx * Math.abs(car.vx) + Math.sign(car.vx) * (180 + offDrag);
   const Fyf = tyre(af, PH.mu * grip * Nf), Fyr = tyre(ar, maxR) * Math.sqrt(1 - use * use);
   const cs = Math.cos(st), sn = Math.sin(st);
   car.ax = (Fx - Fyf * sn) / PH.m; car.ay = (Fyf * cs + Fyr) / PH.m;
@@ -1946,7 +1949,7 @@ function frame(dtForced) {
     const H = phone.hap || (phone.hap = { g: car.gear, b: 0, k: 0 }), now = performance.now(); let m = '';
     if (car.bump > H.b + 0.12) m = 'b'; else if (car.gear !== H.g) m = 'g'; else if ((car.kerb || car.off) && v > 8 && now - H.k > 95) { m = 'k'; H.k = now; }
     H.b = car.bump; H.g = car.gear; if (m) { try { if (hapTo === 'ch') phone.ch.send('{"h":"' + m + '"}'); else navigator.vibrate(m === 'b' ? [70, 30, 110] : m === 'g' ? 16 : 24); } catch (err) {} phone.hapN = (phone.hapN || 0) + 1; } }
-  if (mode === 'run' && !autopilot && lap.t > 2 && Math.abs(car.vx) < 1.5) { stuckT += dt;      /* going nowhere for a couple of seconds: say how to back out */
+  if (mode === 'run' && !autopilot && lap.t > 2 && Math.abs(car.vx) < 1.5 && (level !== 2 || car.thr > 0.5 || car.bump > 0.02)) { stuckT += dt;      /* Champion: standing still off the throttle is not stuck */      /* going nowhere for a couple of seconds: say how to back out */
     if (stuckT > 2.2 && T - stuckSaid > 4) { stuckSaid = T; say('STUCK?\n' + (mob.on ? 'HOLD THE BRAKE TO REVERSE' : phone.on ? (level === 2 ? 'HOLD THE LEFT SIDE OF THE PHONE TO REVERSE' : 'HOLD THE PHONE SCREEN TO REVERSE') : hand.on ? 'CLENCH BOTH FISTS TO REVERSE' : 'HOLD SPACE TO REVERSE')); } }
   else if (Math.abs(car.vx) > 3) stuckT = 0;
   const rough = sf + (car.kerb ? 1.6 * Math.min(1, v / 15) : 0) + (car.off ? 2.2 * Math.min(1, v / 15) : 0) + car.bump * 4;

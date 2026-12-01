@@ -1468,3 +1468,11 @@ James: "give a little feedback when folks are accelerating - mabye the light in 
 - **No more rolling picture.** Tilt mode used to roll the picture back against the phone, to hold the horizon level. On a real phone that read as the whole world tipping. It's now off: the picture stays fixed to the screen and tilting only steers. `?roll=1` turns the old levelling back on, to compare.
 - Tested: the lamp goes dark, green and red on the keyboard in Champion and stays dark in Pro; on a simulated phone, tilting steers and the picture doesn't roll. No errors. Not yet seen on a real phone.
 - Live: https://golden-lap.space.fast/ (v94).
+
+### Stuck on wet grass (1 Dec, v95)
+James, in Champion with the phone wheel, in the rain: "im stuck on the grass - throttle not working?"
+- Cause: grass drags at 2,380 N to punish running wide. On wet grass the rear tyres can push about 2,680 N, so on the flat the car only just crawled, and facing slightly uphill it couldn't move at all. Until today phone players never met this from a standstill often, because the car held the throttle for them and rarely stopped.
+- Fix: below about 30 km/h the grass drag is held under what the tyres can give (40% of it at a standstill, rising to the full drag by 30 km/h). You can always pull away and crawl back to the road. At speed the grass slows you exactly as before.
+- Measured on flat wet grass from a standstill, full throttle: 2.1 km/h after 0.7 s before, 5.1 km/h after. Not measured on a slope.
+- Also: in Champion the "STUCK?" message appeared whenever you stood still, even with no throttle. It now waits until you're on the throttle or against a barrier.
+- Live: https://golden-lap.space.fast/ (v95).
