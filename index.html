@@ -253,6 +253,7 @@ function phoneWheel(code) {
     <div id="pwag" style="${B};display:none;padding:22px 48px;font-size:26px;letter-spacing:5px;background:#e2562b;color:#f3e6c8">GO AGAIN</div>
     <div id="pwtip" style="font-size:14px;color:#ccc;max-width:420px">Hold the phone sideways like a steering wheel, screen facing you. Turn it to steer. Touch the screen to brake.</div>
     <div id="pwinv" style="font-size:12px;color:#999;text-decoration:underline;display:none">Steering backwards? Tap here</div>
+    <div id="pwsw2" style="font-size:12px;color:#999;text-decoration:underline;display:none">Pedals the wrong way round? Tap here</div>
     <div id="pwhap" style="font-size:12px;color:#999;text-decoration:underline;display:none">Vibration is on. Tap to turn off</div>
     <div id="pwrs" style="font-size:12px;color:#999;text-decoration:underline;display:none">Restart the lap</div>
     <label id="pwsw" style="position:fixed;left:-200px;top:0;opacity:0;pointer-events:none"><input type="checkbox" switch></label>`;
@@ -265,7 +266,7 @@ function phoneWheel(code) {
     for (const ev of ['gesturestart', 'gesturechange', 'dblclick']) document.addEventListener(ev, e => e.preventDefault(), { passive: false }); }
   const goFull = () => { try { const d = document.documentElement, f = d.requestFullscreen || d.webkitRequestFullscreen; if (f && !document.fullscreenElement && !document.webkitFullscreenElement) { const r = f.call(d, { navigationUI: 'hide' }); if (r && r.catch) r.catch(() => {}); } } catch (err) {} };
   const q = id => el.querySelector('#' + id), st = t => { q('pwst').textContent = t; };
-  let ch = null, base = null, inv = 1, brake = 0, ang = 0, lastSend = 0, flat = false, started = false, hapOn = true;
+  let ch = null, base = null, inv = 1, brake = 0, gas = 0, pro = 0, beg = 0, pinv = 1, gx = 0, gy = 0, ang = 0, lastSend = 0, flat = false, started = false, hapOn = true;
   /* The game tells the phone what the car is feeling: 'k' a kerb or the grass, 'b' a barrier, 'g' a gear change.
      Android can vibrate properly. An iPhone gives web pages no vibration. Flipping a hidden switch control used to make it tick (iOS 17.4 to 26.4); Apple closed that in iOS 26.5,
      so on a current iPhone this does nothing. The attempt is left in for older iPhones, where it is harmless. */
@@ -278,24 +279,25 @@ function phoneWheel(code) {
   (async () => {
     try { const j = await fetch('/api/pair?p=' + code, { cache: 'no-store' }).then(r => r.json()); if (!j.ok) return st('THAT CODE HAS EXPIRED: SCAN AGAIN');
       const pc = new RTCPeerConnection(RTC);
-      pc.ondatachannel = e => { ch = e.channel; ch.onmessage = ev => { try { const m = JSON.parse(ev.data); if (m.h) haptic(m.h); if (m.f != null) lapState(m.f); } catch (err) {} }; ch.onopen = () => st(started ? 'CONNECTED' : 'CONNECTED: TAP TO START'); ch.onclose = () => { ch = null; st('DISCONNECTED: SCAN AGAIN'); }; };
+      pc.ondatachannel = e => { ch = e.channel; ch.onmessage = ev => { try { const m = JSON.parse(ev.data); if (m.h) haptic(m.h); if (m.f != null) { lapState(m.f); const was = pro; pro = m.p ? 1 : 0; beg = m.p === 0 ? 1 : 0; if (pro !== was) { brake = gas = 0; q('pwsw2').style.display = pro && started ? 'block' : 'none'; } } } catch (err) {} }; ch.onopen = () => st(started ? 'CONNECTED' : 'CONNECTED: TAP TO START'); ch.onclose = () => { ch = null; st('DISCONNECTED: SCAN AGAIN'); }; };
       await pc.setRemoteDescription({ type: 'offer', sdp: j.offer }); await pc.setLocalDescription(await pc.createAnswer()); await waitIce(pc);
       const a = await postJ('/api/pair-answer', { p: code, answer: pc.localDescription.sdp }); if (!a.ok) return st('COULD NOT CONNECT: SCAN AGAIN');
       setTimeout(() => { if (!ch || ch.readyState !== 'open') st('STILL CONNECTING... SAME WI-FI HELPS'); }, 8000);
     } catch (e) { st('COULD NOT CONNECT: SCAN AGAIN'); }
   })();
   // The angle of gravity in the plane of the screen is how far the phone has been turned, like a wheel. It works on its side or upright.
-  function onMotion(e) { const g = e.accelerationIncludingGravity; if (!g || g.x == null) return;
+  function onMotion(e) { const g = e.accelerationIncludingGravity; if (!g || g.x == null) return; gx = g.x; gy = g.y;
     if (Math.hypot(g.x, g.y) < 3) { flat = true; return; } flat = false;      // lying flat: no reading, hold the last angle
     const a = Math.atan2(g.x, g.y) * 57.2958; if (base == null) base = a; let d = a - base; d = ((d + 540) % 360) - 180; ang += (d - ang) * 0.5;
-    const now = performance.now(); if (ch && ch.readyState === 'open' && now - lastSend > 30) { lastSend = now; ch.send(JSON.stringify({ s: +(ang * inv).toFixed(1), b: brake })); } }
+    const now = performance.now(); if (ch && ch.readyState === 'open' && now - lastSend > 30) { lastSend = now; ch.send(JSON.stringify({ s: +(ang * inv).toFixed(1), b: brake, g: pro ? gas : 1 })); } }
   q('pwgo').addEventListener('click', async e => { e.stopPropagation(); goFull();      /* must be asked for inside the tap itself */
     try { if (window.DeviceMotionEvent && DeviceMotionEvent.requestPermission) { const p = await DeviceMotionEvent.requestPermission(); if (p !== 'granted') return st('MOTION ACCESS WAS REFUSED'); } } catch (err) { return st('MOTION SENSORS NOT AVAILABLE'); }
     if (!started && fState === 0) again();      /* the first TAP TO START also presses START on the computer */
     if (!started) { addEventListener('devicemotion', onMotion); started = true; try { navigator.wakeLock && navigator.wakeLock.request('screen').catch(() => {}); } catch (err) {} }
-    base = null; ang = 0; q('pwgo').textContent = 'RE-CENTRE'; q('pwgo').style.cssText = 'display:inline-block;padding:6px 16px;border:1px solid #f3e36b;color:#f3e36b;font-weight:700;font-size:13px;letter-spacing:2px'; q('pwinv').style.display = 'block'; if (navigator.vibrate || native) q('pwhap').style.display = 'block'; haptic('g');      /* the vibration line only shows where the phone can really vibrate: not on an iPhone */      /* one tick so you know it works */
+    base = null; ang = 0; q('pwgo').textContent = 'RE-CENTRE'; q('pwgo').style.cssText = 'display:inline-block;padding:6px 16px;border:1px solid #f3e36b;color:#f3e36b;font-weight:700;font-size:13px;letter-spacing:2px'; q('pwinv').style.display = 'block'; q('pwsw2').style.display = pro ? 'block' : 'none'; if (navigator.vibrate || native) q('pwhap').style.display = 'block'; haptic('g');      /* the vibration line only shows where the phone can really vibrate: not on an iPhone */      /* one tick so you know it works */
     if (ch && ch.readyState === 'open') st('CONNECTED'); });
   q('pwinv').addEventListener('click', e => { e.stopPropagation(); inv = -inv; q('pwinv').textContent = 'Steering direction switched. Tap to switch back'; });
+  q('pwsw2').addEventListener('click', e => { e.stopPropagation(); pinv = -pinv; q('pwsw2').textContent = 'Pedals switched. Tap to switch back'; });
   q('pwhap').addEventListener('click', e => { e.stopPropagation(); hapOn = !hapOn; q('pwhap').textContent = hapOn ? 'Vibration is on. Tap to turn off' : 'Vibration is off. Tap to turn on'; haptic('g'); });
   /* The game says twice a second whether the lap is over (1), under way (2) or neither (0). Lap over: a big GO AGAIN, so you can play on a projector
      without walking back to the computer. It posts your time under your saved name and puts you back on the grid. Mid-lap: a small restart link.
@@ -306,13 +308,21 @@ function phoneWheel(code) {
   const again = e => { if (e) e.stopPropagation(); if (!ch || ch.readyState !== 'open') return; const msg = JSON.stringify({ a: ++againN + '-' + Math.random().toString(36).slice(2, 6) });
     for (const t of [0, 80, 200]) setTimeout(() => { try { ch && ch.readyState === 'open' && ch.send(msg); } catch (err) {} }, t); haptic('g'); fState = -1; q('pwag').style.display = 'none'; };
   q('pwag').addEventListener('click', again); q('pwrs').addEventListener('click', again);
-  for (const id of ['pwgo', 'pwinv', 'pwhap', 'pwag', 'pwrs']) for (const ev of ['touchstart', 'touchend']) q(id).addEventListener(ev, e => e.stopPropagation(), { passive: true });
-  el.addEventListener('touchstart', e => { brake = 1; e.preventDefault(); }, { passive: false }); el.addEventListener('touchend', e => { if (!e.touches.length) brake = 0; }); el.addEventListener('touchcancel', () => { brake = 0; });
+  for (const id of ['pwgo', 'pwinv', 'pwsw2', 'pwhap', 'pwag', 'pwrs']) for (const ev of ['touchstart', 'touchend']) q(id).addEventListener(ev, e => e.stopPropagation(), { passive: true });
+  /* Beginner: any touch brakes. Pro (the game says which): the right side of the phone, as you hold it, is the throttle and the left side the brake.
+     If the page has turned to landscape with the phone, right is simply the right of the page. If the phone's rotation lock keeps the page upright
+     while the phone is on its side, gravity says which end of the page is on your right. iPhones report gravity with the opposite sign to Android. */
+  const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const onRight = t => { const px = t.clientX - innerWidth / 2, py = innerHeight / 2 - t.clientY; let r = px;
+    if (innerHeight > innerWidth && Math.hypot(gx, gy) > 3) { const k = IOS ? -1 : 1, ux = gx * k, uy = gy * k; r = px * uy - py * ux; }      /* up is (ux, uy); your right is up turned a quarter clockwise */
+    return r * pinv >= 0; };
+  const touches = e => { let b = 0, g = 0; for (const t of e.touches) { if (!pro) b = 1; else if (onRight(t)) g = 1; else b = 1; } brake = b; gas = g; };
+  el.addEventListener('touchstart', e => { touches(e); e.preventDefault(); }, { passive: false }); for (const ev of ['touchmove', 'touchend', 'touchcancel']) el.addEventListener(ev, touches);
   const c = q('pwc').getContext('2d');
   (function draw() { requestAnimationFrame(draw); c.clearRect(0, 0, 200, 200); c.save(); c.translate(100, 100); c.rotate(-ang * 0.01745);
-    c.lineWidth = 16; c.strokeStyle = brake ? '#ff5a3a' : '#f3e36b'; c.beginPath(); c.arc(0, 0, 82, 0, 7); c.stroke(); c.lineWidth = 12; c.beginPath(); c.moveTo(-82, 0); c.lineTo(82, 0); c.moveTo(0, 0); c.lineTo(0, 82); c.stroke();
+    c.lineWidth = 16; c.strokeStyle = brake ? '#ff5a3a' : pro && gas ? '#8fd45a' : '#f3e36b'; c.beginPath(); c.arc(0, 0, 82, 0, 7); c.stroke(); c.lineWidth = 12; c.beginPath(); c.moveTo(-82, 0); c.lineTo(82, 0); c.moveTo(0, 0); c.lineTo(0, 82); c.stroke();
     c.fillStyle = '#15171a'; c.beginPath(); c.arc(0, 0, 20, 0, 7); c.fill(); c.restore();
-    if (started) q('pwtip').textContent = flat ? 'Tilt the screen up to face you: lying flat, the phone cannot tell which way it is turned.' : brake ? 'BRAKING' : 'Turn to steer. Touch the screen to brake.'; })();
+    if (started) q('pwtip').textContent = flat ? 'Tilt the screen up to face you: lying flat, the phone cannot tell which way it is turned.' : brake && !beg ? 'BRAKING' : pro ? (gas ? 'ACCELERATING' : 'PRO: hold the right side to accelerate, the left side to brake.') : (beg ? 'BEGINNER: just steer. The car does the pedals.' : 'Turn to steer. Touch the screen to brake.'); })();
 }
 const V3 = THREE.Vector3;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -1217,7 +1227,7 @@ addEventListener('keydown', e => {
 addEventListener('keyup', e => { keys[e.code] = false; });
 let gridRev = 0;
 // ---------- the computer's end of the phone wheel ----------
-const phone = { on: false, steer: 0, target: 0, brk: 0, t: 0, used: false, pc: null, poll: 0 };
+const phone = { on: false, steer: 0, target: 0, brk: 0, gas: 1, t: 0, used: false, pc: null, poll: 0 };
 const phoneLive = () => phone.on && performance.now() - phone.t < 800;
 /* ---------- a phone on its own ----------
    TILT: hold the phone sideways like a wheel. The same reading as the phone wheel: the angle of gravity in the plane of the screen.
@@ -1232,7 +1242,7 @@ function mobMotion(e) { mob.n = (mob.n || 0) + 1; const g = e.accelerationInclud
 function mobHow(h) { mob.how = h; try { localStorage.setItem('goldenlap.mob', h); } catch (e) {} $('mTilt').className = h === 'tilt' ? 'on' : ''; $('mThumb').className = h === 'thumbs' ? 'on' : '';
   document.body.classList.toggle('thumbs', h === 'thumbs'); mobCopy(); }
 function mobCopy() { if (!MOB) return; document.body.classList.toggle('pro', !easy);      /* what Pro means depends on how you steer, so the start screen and the grid say it */
-  $('modeP').querySelector('small').textContent = mob.how === 'tilt' ? 'Gas right, brake left.' : 'Your own gas and brake.'; $('mhint').textContent = easy ? 'TOUCH ANYWHERE TO BRAKE' : 'TILT TO STEER'; }
+  $('modeP').querySelector('small').textContent = mob.how === 'tilt' ? 'Gas right, brake left.' : 'Your own gas and brake.'; $('mhint').textContent = easy ? 'JUST STEER: THE CAR DOES THE PEDALS' : 'TILT TO STEER'; }
 function mobStart() {      /* inside the START tap: full screen, landscape, the motion sensors (an iPhone asks), and keep the screen awake */
   try { const d = document.documentElement, f = d.requestFullscreen || d.webkitRequestFullscreen; if (f && !document.fullscreenElement && !document.webkitFullscreenElement) { const r = f.call(d, { navigationUI: 'hide' }); if (r && r.then) r.then(() => { try { screen.orientation.lock('landscape').catch(() => {}); } catch (e) {} }).catch(() => {}); } } catch (e) {}
   try { navigator.wakeLock && navigator.wakeLock.request('screen').catch(() => {}); } catch (e) {}
@@ -1255,7 +1265,7 @@ async function pairPhone() {
   $('pwcode').textContent = ''; msg('Making a code...'); $('pwqr').getContext('2d').clearRect(0, 0, 232, 232);
   try {
     const pc = phone.pc = new RTCPeerConnection(RTC), ch = phone.ch = pc.createDataChannel('wheel', { ordered: false, maxRetransmits: 0 });      // late steering is worse than lost steering
-    ch.onmessage = e => { try { const m = JSON.parse(e.data); if (m.a) { if (m.a !== phone.lastA) { phone.lastA = m.a; goAgain(); } return; } let s = clamp(m.s / 35, -1, 1); s = Math.sign(s) * Math.pow(Math.max(0, Math.abs(s) - 0.04) / 0.96, 1.2); phone.target = s; phone.brk = m.b ? 1 : 0; phone.t = performance.now(); } catch (err) {} };
+    ch.onmessage = e => { try { const m = JSON.parse(e.data); if (m.a) { if (m.a !== phone.lastA) { phone.lastA = m.a; goAgain(); } return; } let s = clamp(m.s / 35, -1, 1); s = Math.sign(s) * Math.pow(Math.max(0, Math.abs(s) - 0.04) / 0.96, 1.2); phone.target = s; phone.brk = m.b ? 1 : 0; phone.gas = m.g == null ? 1 : m.g ? 1 : 0;      /* Pro: the phone says whether the throttle side is held. A wheel page from before this sends nothing, and goes by itself as it always did */ phone.t = performance.now(); } catch (err) {} };
     ch.onopen = () => { phone.on = true; phone.t = performance.now(); if (hand.on) stopHands(); msg(''); startState(); };
     ch.onclose = () => { if (phone.pc === pc) { closePhone(); setCtl(useHands); say('PHONE DISCONNECTED: KEYBOARD STEERING'); startState(); if (startShown()) pairPhone(); } };
     await pc.setLocalDescription(await pc.createOffer()); await waitIce(pc);
@@ -1470,7 +1480,7 @@ function readInput(dt) {
   if (mob.on && !autopilot) { bIn = mob.brk; tIn = mob.brk ? 0 : easy ? 1 : mob.gas;      /* Beginner goes by itself. Pro: your thumb is the throttle, and both pedals at once is the brake */ if (mode === 'run') mob.used = true;
     if (mob.how === 'tilt') { analog = true; heavy = true; mob.steer += (mob.target - mob.steer) * Math.min(1, dt * 18); sIn = mob.steer * (1 - 0.4 * Math.min(1, v / 85)); }
     else sIn = mob.L - mob.R; }      /* thumbs are like the arrow keys: a tap is a small correction, a held button winds on */
-  else if (phone.on && !autopilot) { analog = true; const live = phoneLive(); phone.steer += ((live ? phone.target : 0) - phone.steer) * Math.min(1, dt * 18); sIn = phone.steer * (1 - 0.4 * Math.min(1, v / 85)); heavy = true; bIn = live ? phone.brk : 0; tIn = live && !phone.brk ? 1 : 0; if (mode === 'run') phone.used = true; }
+  else if (phone.on && !autopilot) { analog = true; const live = phoneLive(); phone.steer += ((live ? phone.target : 0) - phone.steer) * Math.min(1, dt * 18); sIn = phone.steer * (1 - 0.4 * Math.min(1, v / 85)); heavy = true; bIn = live ? phone.brk : 0; tIn = live && !phone.brk ? (easy ? 1 : phone.gas) : 0; if (mode === 'run') phone.used = true; }
   else if (hand.on && !autopilot) { analog = true; sIn = hand.ok ? hand.steer * (1 - 0.4 * Math.min(1, v / 85)) : 0; heavy = true;      /* the same tilt turns the car less the faster you go, as a real wheel loads up */ tIn = hand.ok ? hand.thr : 0; bIn = hand.ok ? hand.brk : 0; if (mode === 'run') hand.used = true; }
   if (easy && (!autopilot || steerOnly) && mode === 'run') {
     const ub = bIn;      /* what the player is asking of the brake, before Beginner takes the pedals */
@@ -1492,7 +1502,7 @@ function readInput(dt) {
     const tv = PROF[(car.idx + 3) % N] * 0.94 * ENV.pace;
     if (!steerOnly) { tIn = v < tv ? 1 : 0; bIn = v > tv + 1.5 ? clamp((v - tv) / 6, 0, 1) : 0; }
   }
-  gridRev = mode === 'grid' ? (mob.on ? (easy ? mob.brk : mob.gas) : phone.on ? (phoneLive() ? phone.brk : 0) : hand.on ? (hand.ok ? hand.rev || 0 : 0) : tIn) : 0;      // revving on the line: stretch the wheel, or press the throttle key
+  gridRev = mode === 'grid' ? (mob.on ? (easy ? mob.brk : mob.gas) : phone.on ? (phoneLive() ? (easy ? phone.brk : phone.gas) : 0) : hand.on ? (hand.ok ? hand.rev || 0 : 0) : tIn) : 0;      // revving on the line: stretch the wheel, or press the throttle key
   if (mode === 'grid') { tIn = 0; bIn = 1; }      /* held on the brake, but the wheel is live: you can feel the steering before the lights go out */
   // Keyboard steering eases in: a tap is a small correction, a held key winds on to full lock. It builds more slowly the faster you go.
   if (!analog) { const dir = Math.sign(sIn); if (dir !== 0 && dir === car.holdDir) car.holdT += dt; else car.holdT = 0; car.holdDir = dir;
@@ -2149,14 +2159,14 @@ function frame(dtForced) {
   car.axS += (car.ax - car.axS) * Math.min(1, dt * 8); car.ayS += (car.ay - car.ayS) * Math.min(1, dt * 8);
   car.bump *= Math.exp(-dt * 5);
   if (phone.on && phone.ch && phone.ch.readyState === 'open' && performance.now() - (phone.fT || 0) > 400) { phone.fT = performance.now();      /* twice a second: is the lap over (the phone shows GO AGAIN) or under way (a small restart link)? */
-    try { phone.ch.send('{"f":' + (startShown() ? 0 : mode === 'done' || mode === 'replay' ? 1 : mode === 'run' || mode === 'grid' ? 2 : 3) + '}'); } catch (err) {} }
+    try { phone.ch.send('{"f":' + (startShown() ? 0 : mode === 'done' || mode === 'replay' ? 1 : mode === 'run' || mode === 'grid' ? 2 : 3) + ',"p":' + (easy ? 0 : 1) + '}'); } catch (err) {} }
   const hapTo = phone.on && phone.ch && phone.ch.readyState === 'open' ? 'ch' : mob.on && navigator.vibrate ? 'vib' : '';
   if (hapTo && mode === 'run') {      /* tell the phone what the car is feeling, so it can buzz in your hands */
     const H = phone.hap || (phone.hap = { g: car.gear, b: 0, k: 0 }), now = performance.now(); let m = '';
     if (car.bump > H.b + 0.12) m = 'b'; else if (car.gear !== H.g) m = 'g'; else if ((car.kerb || car.off) && v > 8 && now - H.k > 95) { m = 'k'; H.k = now; }
     H.b = car.bump; H.g = car.gear; if (m) { try { if (hapTo === 'ch') phone.ch.send('{"h":"' + m + '"}'); else navigator.vibrate(m === 'b' ? [70, 30, 110] : m === 'g' ? 16 : 24); } catch (err) {} phone.hapN = (phone.hapN || 0) + 1; } }
   if (mode === 'run' && !autopilot && lap.t > 2 && Math.abs(car.vx) < 1.5) { stuckT += dt;      /* going nowhere for a couple of seconds: say how to back out */
-    if (stuckT > 2.2 && T - stuckSaid > 4) { stuckSaid = T; say('STUCK?\n' + (phone.on ? 'HOLD THE PHONE SCREEN TO REVERSE' : hand.on ? 'CLENCH BOTH FISTS TO REVERSE' : 'HOLD SPACE TO REVERSE')); } }
+    if (stuckT > 2.2 && T - stuckSaid > 4) { stuckSaid = T; say('STUCK?\n' + (mob.on ? 'HOLD THE BRAKE TO REVERSE' : phone.on ? (easy ? 'HOLD THE PHONE SCREEN TO REVERSE' : 'HOLD THE LEFT SIDE OF THE PHONE TO REVERSE') : hand.on ? 'CLENCH BOTH FISTS TO REVERSE' : 'HOLD SPACE TO REVERSE')); } }
   else if (Math.abs(car.vx) > 3) stuckT = 0;
   const rough = sf + (car.kerb ? 1.6 * Math.min(1, v / 15) : 0) + (car.off ? 2.2 * Math.min(1, v / 15) : 0) + car.bump * 4;
   carObj.position.set(car.x, car.yS, car.z);

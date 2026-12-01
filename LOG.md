@@ -1432,10 +1432,20 @@ James, on an iPhone in Safari: "the picture doesnt stay level", and the browser'
 
 ### Phone: your own pedals in Pro (1 Dec, v91)
 A beta tester: "it accelerates automatically in both modes, right? I'd love to be able to use the phone sideways and accelerate touching the right side of the screen, and brake touching the left side". James wondered about "another level for this". It went on the level that was already there: Pro. A mockup came first (`mobile-mockups/pedals-mockup.jpg`); James: "Build it".
-- **Beginner** on a phone is unchanged: the car accelerates for you and a touch brakes.
+- **Beginner** on a phone is unchanged: the car works both pedals and you only steer. (A touch only matters when you're nearly stopped, to reverse.) The grid hint used to say "TOUCH ANYWHERE TO BRAKE" in Beginner, which was wrong; it now says "JUST STEER: THE CAR DOES THE PEDALS".
 - **Pro + Tilt:** hold the right half of the screen to accelerate and the left half to brake. Let go of both and the car coasts. Both at once is the brake. The side you press glows, green or red. On the grid both sides are labelled (HOLD TO BRAKE, HOLD TO GO) and holding the right side revs the engine.
 - **Pro + Thumbs:** the left thumb is steering, so a GAS pedal sits above BRAKE under the right thumb. Slide between them.
 - The start screen's PRO tile says what it means for the way you steer. CENTRE moved to the bottom middle, out of the pedal zones.
 - Tested at iPhone size with simulated touches: in Pro the car sits still until the gas is held, coasts when released, brakes on the left, and brake wins when both are held; thumbs GAS and BRAKE work, sliding between them; Beginner still drives off by itself. No errors. Not yet tried on a real phone.
 - Boards: Pro phone laps keep the TILT and THUMBS tags, and Beginner ones TILT-SIMPLE and THUMBS-SIMPLE, as before.
 - Live: https://golden-lap.space.fast/ (v91).
+
+### Laptop: the phone wheel gets Pro pedals too (1 Dec, v92)
+James: "what about when folks are playing on a laptop?" Keyboard and bare-hands players already work their own throttle in Pro. The phone used as a wheel was the one laptop setup that still accelerated by itself.
+- **Pro with the phone wheel:** hold the right side of the phone to accelerate and the left side to brake. Let go to coast. The wheel drawn on the phone turns green or red, and the phone says ACCELERATING or BRAKING. Holding the right side on the grid revs the engine.
+- **Beginner** is unchanged: you only steer. The phone now says so ("BEGINNER: just steer. The car does the pedals.") instead of "Touch the screen to brake".
+- The game tells the phone which level is picked, twice a second, so switching level on the laptop switches the phone.
+- Which side is "right" depends on how the phone's page is turned. If the page has rotated with the phone, it's the right of the page. If rotation lock keeps the page upright while the phone is on its side, gravity says which end is on your right. That uses a known difference between iPhones and Android (they report gravity with opposite signs), which can't be checked without real phones, so in Pro the phone also shows a link: "Pedals the wrong way round? Tap here".
+- A phone still showing an older copy of the wheel page keeps working: it sends no throttle, and the game treats that as accelerating by itself, as before.
+- Tested with the game and the wheel page paired in one browser: in Pro the car sits still until the right side is held, coasts on release, brakes on the left; with the page locked upright and the phone on its side, the correct ends are picked (Android-style gravity), and the swap link reverses them. No errors. Not yet tried on real phones.
+- Live: https://golden-lap.space.fast/ (v92).
