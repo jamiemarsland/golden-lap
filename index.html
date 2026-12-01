@@ -77,7 +77,7 @@
   #gobtn { display: inline-block; margin: 6px 0 10px; padding: 10px 46px; background: #f3e36b; color: #111; font: 700 26px "Courier New", monospace; letter-spacing: 6px; }
   #gobtn:hover { background: #fff; }
   /* The start screen has three states, set as a class on #start: s-scan (waiting for a phone), s-ready (phone connected), s-alt (hands or keyboard chosen). */
-  #start { cursor: default; } #start > div { max-width: 760px; width: 100%; padding: 0 20px; box-sizing: border-box; }
+  #start { cursor: default; } #start > div { max-width: 760px; width: 100%; padding: 0 20px; box-sizing: border-box; position: relative; }
   #start .spane, #sgo, #qscan, #qalt, #qready { display: none; }
   #start.s-scan #sscan, #start.s-ready #sready { display: flex; align-items: center; justify-content: center; gap: 44px; flex-wrap: wrap; text-align: left; margin: 6px 0 4px; }
   #start.s-alt #salt, #start.s-ready #sgo, #start.s-alt #sgo, #start.s-scan #qscan, #start.s-alt #qalt, #start.s-ready #qready { display: block; }
@@ -99,25 +99,54 @@
   #dayhint { display: none; color: #ddd; font-size: 14px; }
   #ctlhint { color: #ddd; font-size: 14px; }
   #keys { display: none; max-width: 640px; margin: 0 auto; font-size: 13px; line-height: 1.5; color: #ddd; }
-  #lb tr:nth-of-type(n+6), #lbAll tr:nth-of-type(n+6) { display: none; }
-  .boards { display: flex; justify-content: center; align-items: flex-start; gap: 10px 44px; flex-wrap: wrap; } .boards .lbt { margin: 14px 0 0; font-size: 15px; } .boards .lbt td { padding: 0 7px; } .boards .lbt caption { white-space: nowrap; } .boards .lbt.dim { opacity: .62; }
-  #wx , #pwx { display: flex; justify-content: center; margin: 4px 0 8px; }
-  #wx .fc , #pwx .fc { width: 88px; padding: 6px 0 7px; border-left: 1px solid rgba(255,255,255,.16); line-height: 1.2; }
-  #wx .fc:first-child , #pwx .fc:first-child { border-left: 0; } #wx .fc i , #pwx .fc i { display: block; font-style: normal; font-size: 12px; color: #bbb; }
-  #wx .fc svg , #pwx .fc svg { width: 34px; height: 34px; display: block; margin: 5px auto 4px; } #wx .fc b , #pwx .fc b { color: #fff; font-size: 12px; font-weight: 400; }
-  #wx .fc.now , #pwx .fc.now { width: 104px; border: 1px solid #f3e36b; border-radius: 4px; background: rgba(243,227,107,.1); } #wx .fc.now + .fc , #pwx .fc.now + .fc { border-left: 0; }
-  #wx .fc.now i, #pwx .fc.now i, #start #wx .fc.now b, #pwx .fc.now b, #pwx .fc.now b { color: #f3e36b; font-weight: 700; } #wx .fc.now svg , #pwx .fc.now svg { width: 42px; height: 42px; margin: 3px auto 2px; }
-  #wx .fc.off , #pwx .fc.off { border-color: rgba(255,255,255,.3); background: none; opacity: .6; }
-  @media (max-width: 700px) { #wx .fc , #pwx .fc { width: 62px; } #wx .fc.now , #pwx .fc.now { width: 76px; } #wx .fc b , #pwx .fc b { font-size: 10px; } #wx .fc:nth-child(n+6) , #pwx .fc:nth-child(n+6) { display: none; } }
+  #lb tr:nth-of-type(n+9), #lbAll tr:nth-of-type(n+9) { display: none; } @media (max-height: 760px) { #lb tr:nth-of-type(n+6), #lbAll tr:nth-of-type(n+6) { display: none; } }
+  .boards .lbt { margin: 0; width: 100%; font-size: 16px; } .boards .lbt td { padding: 2px 10px 2px 0; white-space: nowrap; } .boards .lbt td:first-child { color: #aaa; font-weight: 400; width: 22px; } .boards .lbt td:last-child { padding-right: 0; } .boards .lbt caption { display: none; }
+  .boards.tb-t #lbAll, .boards.tb-a #lb { display: none; } .lbt .tg { color: #aaa; font-weight: 400; font-size: .8em; text-transform: lowercase; letter-spacing: 0; }
+  .btabs { display: flex; gap: 26px; font-size: 13px; letter-spacing: 3px; margin: 0 0 8px; } .btabs span { color: #aaa; cursor: pointer; padding-bottom: 4px; border-bottom: 2px solid transparent; white-space: nowrap; } .btabs span:hover { color: #fff; } .btabs span.on { color: #fff; font-weight: 700; border-color: #fff; }
+  #pwx { display: flex; justify-content: center; margin: 4px 0 8px; }
+  #pwx .fc { width: 88px; padding: 6px 0 7px; border-left: 1px solid rgba(255,255,255,.16); line-height: 1.2; }
+  #pwx .fc:first-child { border-left: 0; } #pwx .fc i { display: block; font-style: normal; font-size: 12px; color: #bbb; }
+  #pwx .fc svg { width: 34px; height: 34px; display: block; margin: 5px auto 4px; } #pwx .fc b { color: #fff; font-size: 12px; font-weight: 400; }
+  #pwx .fc.now { width: 104px; border: 1px solid #f3e36b; border-radius: 4px; background: rgba(243,227,107,.1); } #pwx .fc.now + .fc { border-left: 0; }
+  #pwx .fc.now i, #pwx .fc.now b { color: #f3e36b; font-weight: 700; } #pwx .fc.now svg { width: 42px; height: 42px; margin: 3px auto 2px; }
+  #pwx .fc.off { border-color: rgba(255,255,255,.3); background: none; opacity: .6; }
+  @media (max-width: 700px) { #pwx .fc { width: 62px; } #pwx .fc.now { width: 76px; } #pwx .fc b { font-size: 10px; } #pwx .fc:nth-child(n+6) { display: none; } }
   #pwx { margin: 0 0 4px; text-align: center; } #ptoday { margin: 0 0 18px; text-align: center; font-size: 14px; letter-spacing: 2px; color: #bbb; } #ptoday b { color: #f3e36b; }
   #pbcap { margin: 14px 0 0; font-size: 13px; letter-spacing: 3px; color: #f3e36b; font-weight: 700; }
-  .lbt .dg { font-style: normal; display: inline-block; width: 26px; color: #f3e36b; opacity: .45; cursor: pointer; letter-spacing: 0; } .lbt .dg:hover { opacity: 1; } .lbt .dg.off { visibility: hidden; }
+  .dg { font-style: normal; display: inline-block; width: 22px; text-align: center; color: #fff; opacity: .5; cursor: pointer; letter-spacing: 0; font-weight: 700; } .dg:hover { opacity: 1; } .dg.off { display: none; }
   #lb.past td:last-child { color: #d8cfa0; } #lb.past { opacity: .85; }
   #todayline { color: #fff; font-size: 15px; letter-spacing: 1px; margin: 0 0 10px; } #todayline span { color: #bbb; }
+  /* ---------- the start screen on a computer: two halves. Left is how to join, right is what today is (v98). ---------- */
+  body.atstart #hud, body.atstart #gtag, body.atstart #lbo { visibility: hidden; }      /* the car behind the start screen is scenery: no dashboard until you drive */
+  #wx { display: flex; border-top: 1px solid rgba(255,255,255,.2); border-bottom: 1px solid rgba(255,255,255,.2); margin: 18px 0 26px; }
+  #wx .fc { flex: 1; min-width: 0; text-align: center; padding: 8px 0 7px; line-height: 1.2; } #wx .fc i { display: block; font-style: normal; font-size: 11px; color: #aaa; text-transform: uppercase; letter-spacing: 1px; } #wx .fc i span { display: none; }
+  #wx .fc svg { width: 28px; height: 28px; display: block; margin: 4px auto 2px; } #start #wx .fc b { display: block; color: #aaa; font-size: 10px; font-weight: 400; }
+  #start #wx .fc.now i, #start #wx .fc.now b { color: #fff; font-weight: 700; } #wx .fc.off { opacity: .45; }
+  #wxnow { display: flex; align-items: center; gap: 16px; } #wxnow svg { width: 60px; height: 60px; flex: none; } #wxnow i { display: block; font-style: normal; font-size: 13px; letter-spacing: 3px; color: #aaa; }
+  #start #wxnow b { display: block; font-size: 34px; line-height: 1.1; color: #fff; } #wxnow small { display: block; font-size: 14px; color: #bbb; margin-top: 4px; }
+  .sfoot { display: flex; flex-wrap: wrap; gap: 4px 28px; } #start .sfoot p { margin: 0; }
+  body:not(.mob) #todayline { display: none; }
+  body:not(.mob) #start { background: rgba(0,0,0,.6); }
+  body:not(.mob) #start > .sgrid { max-width: 1240px; height: 100%; padding: max(44px, 8vh) max(40px, 6vw) max(36px, 6vh); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); grid-template-rows: minmax(0, 1fr) auto; row-gap: 20px; text-align: left; overflow-y: auto; }
+  body:not(.mob) .sl { padding-right: 48px; min-width: 0; } body:not(.mob) .sr { border-left: 1px solid rgba(255,255,255,.22); padding-left: 48px; min-width: 0; }
+  body:not(.mob) .sfoot { grid-column: 1 / -1; } body:not(.mob) #qhelp { margin-left: auto; } body:not(.mob) .quiet { font-size: 14px; }
+  body:not(.mob) #start h1 { font-size: 26px; letter-spacing: 10px; margin: 0 0 clamp(28px, 9vh, 84px); text-shadow: 2px 0 0 rgba(255,0,80,.5), -2px 0 0 rgba(0,200,255,.45); }
+  body:not(.mob) #start h2 { font-size: 34px; line-height: 1.2; margin: 0 0 26px; }
+  body:not(.mob) #start.s-scan #sscan { display: block; margin: 0; } body:not(.mob) .srow { display: flex; gap: 32px; align-items: flex-start; } body:not(.mob) .srow .steps { flex: 1; min-width: 0; }
+  body:not(.mob) #pwqr { margin: 0; border-radius: 4px; } body:not(.mob) #start #pwcode { color: #aaa; font-weight: 400; font-size: 13px; margin: 14px 0 0; } body:not(.mob) #start #pwmsg { color: #ddd; font-size: 13px; margin: 4px 0 0; min-height: 1.6em; }
+  body:not(.mob) .steps li { margin: 0 0 14px; } body:not(.mob) .steps li::before { background: none; color: #fff; border: 1px solid rgba(255,255,255,.45); box-sizing: border-box; line-height: 24px; }
+  body:not(.mob) #start.s-ready #sready { justify-content: flex-start; margin: 0 0 18px; } body:not(.mob) #start .sok { color: #fff; font-size: 26px; margin: 0; } body:not(.mob) #swheel { width: 110px; height: 110px; }
+  body:not(.mob) #salt { margin: 0 0 18px; } body:not(.mob) #ctlhint { font-size: 16px; color: #fff; } body:not(.mob) #start #ctlhint b { color: #fff; } body:not(.mob) #dare { margin: 0 0 22px; text-align: center; }
+  body:not(.mob) #start .modes { display: flex; gap: 10px; margin: 0 0 22px; } body:not(.mob) .modes small { display: block; line-height: 1.35; margin-top: 4px; } body:not(.mob) .modes span { flex: 1; width: auto; margin: 0; padding: 11px 14px 12px; border-color: rgba(255,255,255,.35); color: #ddd; min-width: 0; }
+  body:not(.mob) #start .modes span b { color: #fff; letter-spacing: 2px; font-size: 16px; } body:not(.mob) .modes span.on { background: rgba(243,227,107,.12); border-color: #f3e36b; color: #ddd; } body:not(.mob) #start .modes span.on b { color: #f3e36b; }
+  body:not(.mob) #gobtn { margin: 0; padding: 12px 54px; }
+  body:not(.mob) #keys { position: absolute; right: max(40px, 6vw); bottom: calc(max(36px, 6vh) + 34px); width: min(560px, 80%); margin: 0; padding: 14px 20px; background: rgba(0,0,0,.9); border: 1px solid rgba(255,255,255,.3); text-align: left; z-index: 2; }
+  @media (max-width: 900px) { body:not(.mob) #start > .sgrid { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; row-gap: 28px; align-content: start; } body:not(.mob) .sl { padding-right: 0; } body:not(.mob) .sr { border-left: 0; border-top: 1px solid rgba(255,255,255,.22); padding: 26px 0 0; }
+    body:not(.mob) #start h1 { margin-bottom: 28px; } body:not(.mob) #start h2 { font-size: 26px; } body:not(.mob) #qhelp { margin-left: 0; } }
   /* ---------- a phone on its own ---------- */
   #mob, #mrot, #smob, #mgo, #mfull, #mdbg { display: none; }
   #mfull { font-size: 12px; color: #ddd; margin: 2px 0 0; } #mdbg { position: fixed; left: 50%; top: 2px; transform: translateX(-50%); z-index: 30; margin: 0; padding: 3px 8px; background: rgba(0,0,0,.75); color: #cfe; font: 10px Menlo, monospace; pointer-events: none; }
-  #start.s-mob #smob, #start.s-mob #sgo { display: block; }
+  #start.s-mob #smob, #start.s-mob #sgo { display: block; } body.mob .sfoot { justify-content: center; }
   body.mob { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
   body.mob #hud { font-size: 13px; } body.mob #hud .big { font-size: 28px; } body.mob #rev { width: 120px; height: 6px; }
   body.mob #hud .bl { left: max(5vw, calc(env(safe-area-inset-left) + 14px)); bottom: 7vh; } body.mob #hud .tr { right: max(4vw, calc(env(safe-area-inset-right) + 14px)); top: 5vh; }
@@ -128,7 +157,7 @@
   body.mob #frame { box-shadow: inset 0 0 0 7px #fff, inset 0 0 36px 12px rgba(255,255,255,.5); border-radius: 18px; }
   body.mob #start { font-size: 13px; line-height: 1.4; } body.mob #start > div { max-height: 100%; overflow-y: auto; padding: max(10px, env(safe-area-inset-top)) 20px 10px; }
   body.mob #start h1 { font-size: 30px; letter-spacing: 7px; margin: 0 0 2px; } body.mob #start p { margin: 4px 0; } body.mob #todayline { font-size: 12px; margin: 0 0 4px; }
-  body.mob #wx, body.mob .boards, body.mob #keys, body.mob #keysbtn, body.mob #qscan, body.mob #qalt, body.mob #qready { display: none !important; }
+  body.mob #wx, body.mob #wxnow, body.mob .btabs, body.mob .boards, body.mob #keys, body.mob #keysbtn, body.mob #qscan, body.mob #qalt, body.mob #qready { display: none !important; }
   body.mob .modes span { width: 158px; padding: 6px 0 7px; margin: 0 3px; } body.mob .modes span b { font-size: 15px; } body.mob .modes small { font-size: 11px; }
   body.mob #smob .modes span { width: 200px; padding: 9px 0 10px; } body.mob #smob .modes span b { font-size: 18px; }
   body.mob #gobtn { padding: 9px 40px; font-size: 22px; margin: 4px 0 6px; } body.mob #dare { font-size: 12px; padding: 6px 10px; margin: 4px auto; }
@@ -158,6 +187,7 @@
 </style>
 </head>
 <body>
+<script>if (/[?&]mob=1/.test(location.search) || (matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600)) document.body.classList.add('mob');</script>
 <canvas id="c"></canvas>
 <div id="hud">
   <canvas id="map" width="130" height="130"></canvas>
@@ -192,42 +222,53 @@
   <div id="pc"><span id="rpbtn">Watch replay</span> <span id="savebtn">Save picture</span> <span id="chbtn">Challenge a friend</span> <span id="mgo">GO AGAIN</span><input id="chlink" readonly><br><small id="ghostmsg"></small></div>
   <div id="pa"><small>Autopilot was used, so this lap is not on the board. Press R to go again.</small></div>
 </div></div>
-<div id="start"><div>
-  <h1>GOLDEN LAP</h1>
-  <div id="wx"></div>
-  <p id="todayline"></p>
-  <p id="dare"></p>
-  <div id="sscan" class="spane">
-    <div class="scol">
+<div id="start"><div class="sgrid">
+  <div class="sl">
+    <h1>GOLDEN LAP</h1>
+    <p id="todayline"></p>
+    <p id="dare"></p>
+    <div id="sscan" class="spane">
       <h2>Your phone is<br>the steering wheel.</h2>
-      <ol class="steps"><li>Scan the code with your phone's camera</li><li>Hold the phone sideways</li><li>Tap START on your phone</li></ol>
+      <div class="srow">
+        <div class="sqr"><canvas id="pwqr" width="232" height="232" title="Click for a new code"></canvas></div>
+        <ol class="steps"><li>Scan the code with your camera</li><li>Hold the phone sideways</li><li>Tap START on your phone</li></ol>
+      </div>
+      <p id="pwcode"></p><p id="pwmsg"></p>
     </div>
-    <div class="sqr"><canvas id="pwqr" width="232" height="232" title="Click for a new code"></canvas><p id="pwcode"></p><p id="pwmsg"></p></div>
+    <div id="sready" class="spane">
+      <div class="scol"><p class="sok"><i></i>Phone connected</p><p class="ssub">Tilt it. The wheel should follow.</p></div>
+      <canvas id="swheel" width="200" height="200"></canvas>
+    </div>
+    <div id="salt" class="spane"><p id="ctlhint"></p></div>
+    <div id="smob" class="spane"><p class="modes"><span id="mTilt"><b>TILT</b><small>Hold it like a wheel</small></span><span id="mThumb"><b>THUMBS</b><small>Buttons on the screen</small></span></p></div>
+    <div id="sgo">
+      <p class="modes"><span id="modeB"><b>BEGINNER</b><small>You steer. That's it.</small></span><span id="modeP"><b>PRO</b><small>You brake too. Faster.</small></span><span id="modeF"><b>CHAMPION</b><small>Throttle too. All yours.</small></span></p>
+      <p><span id="gobtn">START</span></p>
+      <p id="mfull">Full screen: tap <b>Share</b>, then <b>Add to Home Screen</b>. Open Golden Lap from there.</p>
+    </div>
+    <p id="handmsg"></p>
+    <p id="dayhint"></p>
   </div>
-  <div id="sready" class="spane">
-    <div class="scol"><p class="sok"><i></i>Phone connected</p><p class="ssub">Tilt it. The wheel should follow.</p></div>
-    <canvas id="swheel" width="200" height="200"></canvas>
+  <div class="sr">
+    <div id="wxnow"></div>
+    <div id="wx"></div>
+    <div class="btabs" id="btabs"><span id="tabT" data-tab="t">TODAY</span><span id="tabA" data-tab="a">ALL TIME, DRY</span></div>
+    <div class="boards" id="boards"><table class="lbt" id="lb"></table><table class="lbt" id="lbAll"></table></div>
   </div>
-  <div id="salt" class="spane"><p id="ctlhint"></p></div>
-  <div id="smob" class="spane"><p class="modes"><span id="mTilt"><b>TILT</b><small>Hold it like a wheel</small></span><span id="mThumb"><b>THUMBS</b><small>Buttons on the screen</small></span></p></div>
-  <div id="sgo">
-    <p class="modes"><span id="modeB"><b>BEGINNER</b><small>You steer. That's it.</small></span><span id="modeP"><b>PRO</b><small>You brake too. Faster.</small></span><span id="modeF"><b>CHAMPION</b><small>Throttle too. All yours.</small></span></p>
-    <p><span id="gobtn">START</span></p>
-    <p id="mfull">Full screen: tap <b>Share</b>, then <b>Add to Home Screen</b>. Open Golden Lap from there.</p>
+  <div class="sfoot">
+    <p class="quiet" id="qscan">No phone? <u id="usekeys">Keyboard</u> or <u id="usehands">camera</u></p>
+    <p class="quiet" id="qalt"><u id="usephone">Use your phone instead</u></p>
+    <p class="quiet" id="qready"><u id="dropphone">Disconnect the phone</u></p>
+    <p class="quiet"><u id="prev">Watch a lap</u></p>
+    <p class="quiet"><u id="daybtn">Practice in the dry</u></p>
+    <p class="quiet" id="qhelp"><u id="keysbtn">Help</u></p>
   </div>
-  <p id="handmsg"></p>
-  <p class="quiet" id="qscan">No phone to hand? <u id="usehands">Use your hands on camera</u> &nbsp;·&nbsp; <u id="usekeys">Use the keyboard</u></p>
-  <p class="quiet" id="qalt"><u id="usephone">Use your phone instead</u></p>
-  <p class="quiet" id="qready"><u id="dropphone">Disconnect the phone</u></p>
-  <p class="quiet"><u id="prev">Watch a lap first</u> &nbsp;·&nbsp; <u id="keysbtn">Help</u> &nbsp;·&nbsp; <u id="daybtn">Practice in the dry</u></p>
-  <p id="dayhint"></p>
   <div id="keys">
     <p><b>Hands:</b> on a Mac, turn Centre Stage off (green camera icon in the menu bar) so the camera can see your hands. <b>K</b> switches camera, <b>C</b> turns hand steering on or off.</p>
-    <p><b>Beginner</b> or <b>Pro</b> (<b>X</b>): in Beginner you only steer and the car handles speed and braking. In Pro the pedals are yours, and a very good lap is a few seconds quicker than Beginner can go.</p>
+    <p><b>Beginner</b>, <b>Pro</b> or <b>Champion</b> (<b>X</b>): in Beginner you only steer. In Pro you brake too. In Champion the throttle is yours as well.</p>
     <p><b>R</b> restart the lap &nbsp;·&nbsp; <b>L</b> leaderboard &nbsp;·&nbsp; <b>M</b> mute &nbsp;·&nbsp; <b>[</b> <b>]</b> steering calmer or sharper</p>
     <p><b>V</b> tape filter &nbsp;·&nbsp; <b>P</b> portrait &nbsp;·&nbsp; <b>T</b> autopilot &nbsp;·&nbsp; <b>H</b> hide HUD &nbsp;·&nbsp; <b>E</b> engine recorded or synth</p>
   </div>
-  <div class="boards"><table class="lbt" id="lb"></table><table class="lbt" id="lbAll"></table></div>
 </div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -1280,10 +1321,10 @@ async function pairPhone() {
     const url = location.origin + '/?w=' + j.code, qr = qrcode(0, 'M'); qr.addData(url); qr.make();
     const n = qr.getModuleCount(), g = $('pwqr').getContext('2d'), cell = Math.floor(216 / n), off = Math.floor((232 - cell * n) / 2); g.fillStyle = '#f4f1e6'; g.fillRect(0, 0, 232, 232); g.fillStyle = '#111';
     for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (qr.isDark(y, x)) g.fillRect(off + x * cell, off + y * cell, cell, cell);
-    $('pwcode').textContent = url.replace(/^https?:\/\//, ''); msg('Both on the same Wi-Fi works best.');
+    $('pwcode').textContent = 'or open ' + url.replace(/^https?:\/\//, ''); msg('');
     for (let k = 0; k < 240 && phone.poll === my && pc.signalingState !== 'stable'; k++) { await new Promise(r => setTimeout(r, 1000));
       const a = await fetch('/api/pair?p=' + j.code, { cache: 'no-store' }).then(r => r.json()).catch(() => null);
-      if (a && a.answer && phone.poll === my && pc.signalingState !== 'stable') { await pc.setRemoteDescription({ type: 'answer', sdp: a.answer }); msg('Phone found. Connecting...'); } }
+      if (a && a.answer && phone.poll === my && pc.signalingState !== 'stable') { await pc.setRemoteDescription({ type: 'answer', sdp: a.answer }); msg('Phone found. Connecting...'); setTimeout(() => { if (phone.poll === my && !phone.on) msg('Still connecting. Both on the same Wi-Fi works best.'); }, 6000); } }
     if (phone.poll === my && pc.signalingState !== 'stable') { if (startShown() && (phone.renew = (phone.renew || 0) + 1) < 8) return pairPhone();      /* codes last four minutes: make a fresh one while the start screen is still up */
       msg('This code has expired. Click it for a new one.'); }
   } catch (e) { msg('The phone wheel is not available here. Use your hands or the keyboard below.'); }
@@ -1325,7 +1366,7 @@ const ghostKey = () => 'goldenlap.ghost7' + (daily ? '.d' + dayNo : '');      //
 let ghost = null;
 function loadGhost() { try { ghost = JSON.parse(localStorage.getItem(ghostKey())); if (!ghost || !ghost.s || ghost.s.length < 20) ghost = null; } catch (e) { ghost = null; } }
 loadGhost();
-function setDaily(on) { daily = on; applyEnv(on ? todayKey() : 'dry'); loadGhost();
+function setDaily(on) { daily = on; btab = null; applyEnv(on ? todayKey() : 'dry'); loadGhost(); drawTop();
   const left = 86400000 - Date.now() % 86400000, hh = Math.floor(left / 3600000), mm = Math.floor(left % 3600000 / 60000);
   dayLabels(); board = []; otherBoard = []; if (typeof refreshBoard === 'function') refreshBoard(); }
 // Today's lap is the default: the day's weather, on a board that starts empty every midnight (UTC). The dry lap is "Practice" and feeds the all-time board.
@@ -1338,11 +1379,12 @@ const WXI = {      // little forecast pictures, drawn as SVG so they stay crisp 
 const WXN = { golden: 'Sunny', rain: 'Rain', fog: 'Fog', dusk: 'Clear', raindusk: 'Rain' };      // the weather only, not the time of day (James)
 const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], nth = n => n + (n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th');
 function forecast() { let h = '';
-  for (let i = 0; i < 7; i++) { const d = dayNo + i, k = wxKey(d), dt = new Date(d * 86400000), lbl = i ? DOW[dt.getUTCDay()] + ' ' + nth(dt.getUTCDate()) : 'Today';
+  for (let i = 0; i < 7; i++) { const d = dayNo + i, k = wxKey(d), dt = new Date(d * 86400000), lbl = i ? DOW[dt.getUTCDay()] + '<span> ' + nth(dt.getUTCDate()) + '</span>' : 'Today';
     h += `<div class="fc${i ? '' : ' now'}${!i && !daily ? ' off' : ''}"><i>${lbl}</i><svg viewBox="0 0 40 40">${WXI[k]}</svg><b>${WXN[k]}</b></div>`; }
   $('wx').innerHTML = h; }
 function dayLabels() { forecast(); const left = 86400000 - Date.now() % 86400000, hh = Math.floor(left / 3600000), mm = Math.floor(left % 3600000 / 60000);
   $('todayline').innerHTML = daily ? `<b>TODAY'S LAP: ${WXN[todayKey()].toUpperCase()}</b> <span>&nbsp;·&nbsp; new weather in ${hh} h ${mm} m</span>` : `<b>PRACTICE: DRY</b> <span>&nbsp;·&nbsp; counts for the all-time board</span>`;
+  $('wxnow').innerHTML = daily ? `<svg viewBox="0 0 40 40">${WXI[todayKey()]}</svg><div><i>TODAY'S LAP</i><b>${WXN[todayKey()]}</b><small>New weather in ${hh} h ${mm} m</small></div>` : `<svg viewBox="0 0 40 40">${WXI.golden}</svg><div><i>PRACTICE</i><b>Dry</b><small>Counts for the all-time board</small></div>`;
   $('daybtn').textContent = daily ? 'Practice in the dry' : "Back to today's lap"; $('dayhint').style.display = 'none'; }
 setInterval(() => { if ($('start').style.display !== 'none') dayLabels(); }, 60000);
 let rec = [], recT = 0, gp = 0, gq = 0, wantShot = false;
@@ -2024,17 +2066,19 @@ function showDay(d) { if (d >= dayNo) { pastDay = null; drawTop(); return; }
   pastDay = d; pastBoard = null; drawTop();
   fetch('/api/board?day=' + d, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(o => { if (pastDay === d) { pastBoard = o && Array.isArray(o.all) ? o.all : []; drawTop(); } }).catch(() => { if (pastDay === d) { pastBoard = []; drawTop(); } });
 }
-$('lb').addEventListener('click', e => { const a = e.target.closest('[data-go]'); if (!a) return; e.stopPropagation(); showDay((pastDay ?? dayNo) + +a.dataset.go); });
+let btab = null;      // which board the start screen shows: null follows the lap you are about to drive (today's, or all-time in practice)
+$('btabs').addEventListener('click', e => { e.stopPropagation(); const a = e.target.closest('[data-go]'); if (a) { btab = 't'; return showDay((pastDay ?? dayNo) + +a.dataset.go); } const t = e.target.closest('[data-tab]'); if (t) { btab = t.dataset.tab; drawTop(); } });
 function drawTop() {
   const table = (list, cap, none) => { const rows = list.slice().sort((a, b) => a.t - b.t).slice(0, 10);
-    return '<caption>' + cap + '</caption>' + (rows.length ? rows.map((b, i) => `<tr><td>${i + 1}</td><td>${(b.n || '---').replace(/[<>&]/g, '')}${tagOf(b.c)}</td><td>${fmt(b.t)}</td></tr>`).join('') : `<tr><td>${none}</td></tr>`); };
+    return '<caption>' + cap + '</caption>' + (rows.length ? rows.map((b, i) => `<tr><td>${i + 1}</td><td>${(b.n || '---').replace(/[<>&]/g, '')}</td><td class="tg">${(tagShort(b.c) || '').replace(', ', ' &middot; ')}</td><td>${fmt(b.t)}</td></tr>`).join('') : `<tr><td colspan="4" class="tg">${none}</td></tr>`); };
   const today = table(daily ? board : otherBoard, 'TODAY', 'Nobody yet today. Be first.'), all = table(daily ? otherBoard : board, 'ALL TIME, DRY', 'No times yet.');
-  let shown = today;
+  let shown = today, capT = 'TODAY';
   if (remote) { const d = pastDay ?? dayNo, dt = new Date(d * 86400000), back = d > dayNo - 60 ? '<i class="dg" data-go="-1" title="The day before">&#8249;</i>' : '<i class="dg off">&#8249;</i>',
       fwd = pastDay != null ? '<i class="dg" data-go="1" title="The next day">&#8250;</i>' : '<i class="dg off">&#8250;</i>';
-    if (pastDay == null) shown = today.replace('<caption>TODAY</caption>', `<caption>${back}TODAY${fwd}</caption>`);
-    else shown = table(pastBoard || [], `${back}${DOW[dt.getUTCDay()].toUpperCase()} ${nth(dt.getUTCDate()).toUpperCase()} &middot; ${WXN[wxKey(d)].toUpperCase()}${fwd}`, pastBoard ? 'No laps that day.' : '...'); }
-  $('lb').innerHTML = shown; $('lbAll').innerHTML = all; $('lb').className = 'lbt' + (daily ? '' : ' dim') + (pastDay != null ? ' past' : ''); $('lbAll').className = 'lbt' + (daily ? ' dim' : '');      /* the board you are about to drive on is the bright one */
+    capT = pastDay == null ? `${back}TODAY${fwd}` : `${back}${DOW[dt.getUTCDay()].toUpperCase()} ${nth(dt.getUTCDate()).toUpperCase()} &middot; ${WXN[wxKey(d)].toUpperCase()}${fwd}`;
+    if (pastDay != null) shown = table(pastBoard || [], '', pastBoard ? 'No laps that day.' : '...'); }
+  const tab = btab || (daily ? 't' : 'a');      /* one board at a time: the one you are about to drive on, unless a tab was clicked */
+  $('lb').innerHTML = shown; $('lbAll').innerHTML = all; $('lb').className = 'lbt' + (pastDay != null ? ' past' : ''); $('tabT').innerHTML = capT; $('boards').className = 'boards tb-' + tab; $('tabT').className = tab === 't' ? 'on' : ''; $('tabA').className = tab === 'a' ? 'on' : '';
   $('lb2').innerHTML = daily ? today : all;
 }
 function drawBoard() {
@@ -2296,7 +2340,7 @@ $('usephone').addEventListener('click', () => { altCtl = false; startState(); if
 $('dropphone').addEventListener('click', () => { closePhone(); altCtl = false; startState(); phone.renew = 0; pairPhone(); });
 $('pwqr').addEventListener('click', () => { if (!phone.on) { phone.renew = 0; pairPhone(); } });
 { let a = 0; const c = $('swheel').getContext('2d');      // on the ready screen a wheel follows the phone, so you can see it works before the lights
-  (function turn() { requestAnimationFrame(turn); if (!phone.on || !startShown()) return; const live = phoneLive(); a += ((live ? phone.target : 0) - a) * 0.25;
+  (function turn() { requestAnimationFrame(turn); document.body.classList.toggle('atstart', startShown()); if (!phone.on || !startShown()) return; const live = phoneLive(); a += ((live ? phone.target : 0) - a) * 0.25;
     c.clearRect(0, 0, 200, 200); c.save(); c.translate(100, 100); c.rotate(-a * 0.61); c.strokeStyle = '#f3e36b'; c.lineWidth = 16; c.beginPath(); c.arc(0, 0, 82, 0, 7); c.stroke();
     c.lineWidth = 12; c.beginPath(); c.moveTo(-82, 0); c.lineTo(82, 0); c.moveTo(0, 0); c.lineTo(0, 82); c.stroke(); c.fillStyle = '#15171a'; c.beginPath(); c.arc(0, 0, 22, 0, 7); c.fill();
     c.fillStyle = live && phone.brk ? '#ff3a1c' : '#5a1410'; c.strokeStyle = '#a9a59a'; c.lineWidth = 3; c.beginPath(); c.arc(0, 0, 10, 0, 7); c.fill(); c.stroke(); c.restore(); })(); }

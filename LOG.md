@@ -1489,3 +1489,16 @@ James: "im wondering if it should be slightly less sensitive at low speeds?" Cha
 - Keyboard, thumbs and bare hands are unchanged.
 - Measured at a standstill with the phone turned 15°: the front wheels turn 0.103 rad, where the old sum gives 0.155. The readings on the move were too noisy to compare. Not yet felt on a real phone.
 - Live: https://golden-lap.space.fast/ (v97).
+
+### A cleaner start screen: two halves (1 Dec, v98)
+James: "Can you write a paper with mockups on how we might make this cleaner", then "Build B". The paper marked six things crowding the laptop start screen and mocked up three directions; B was the pick.
+- The laptop start screen is now two halves. Left: how to join (the code, three steps, then the levels and START once a phone connects). Right: what today is (the weather, the week as a strip, one board).
+- The demo car's lap timer, speed, revs and track map are hidden while the start screen is up. They come back when you drive.
+- One board at a time, with TODAY and ALL TIME, DRY as tabs. It opens on the board you are about to drive on. The arrows for earlier days are on the TODAY tab. Up to eight rows, five on a short window.
+- Board tags are small, grey and lower case in their own column ("tilt · beginner").
+- Today's weather is said once. The links are one row along the bottom, with Help on the right; Help opens as a box over the screen.
+- Yellow is now kept for START, the chosen level and lap times. Step numbers are outlined in white.
+- The Wi-Fi tip only shows if the phone is still connecting after six seconds. The web address under the code reads "or open ...".
+- Under 900 px wide the right half drops below the left. A phone on its own keeps its old start screen.
+- Checked in a test browser at 1280, 1440 and 800 wide, the keyboard and practice states, and a phone-sized screen, with a sample board. The phone-connected state was checked by forcing it, since the test has no phone. Not yet seen with a real phone paired.
+- Live: https://golden-lap.space.fast/ (v98).

@@ -1052,10 +1052,10 @@ async function pairPhone() {
     const url = location.origin + '/?w=' + j.code, qr = qrcode(0, 'M'); qr.addData(url); qr.make();
     const n = qr.getModuleCount(), g = $('pwqr').getContext('2d'), cell = Math.floor(216 / n), off = Math.floor((232 - cell * n) / 2); g.fillStyle = '#f4f1e6'; g.fillRect(0, 0, 232, 232); g.fillStyle = '#111';
     for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (qr.isDark(y, x)) g.fillRect(off + x * cell, off + y * cell, cell, cell);
-    $('pwcode').textContent = url.replace(/^https?:\/\//, ''); msg('Both on the same Wi-Fi works best.');
+    $('pwcode').textContent = 'or open ' + url.replace(/^https?:\/\//, ''); msg('');
     for (let k = 0; k < 240 && phone.poll === my && pc.signalingState !== 'stable'; k++) { await new Promise(r => setTimeout(r, 1000));
       const a = await fetch('/api/pair?p=' + j.code, { cache: 'no-store' }).then(r => r.json()).catch(() => null);
-      if (a && a.answer && phone.poll === my && pc.signalingState !== 'stable') { await pc.setRemoteDescription({ type: 'answer', sdp: a.answer }); msg('Phone found. Connecting...'); } }
+      if (a && a.answer && phone.poll === my && pc.signalingState !== 'stable') { await pc.setRemoteDescription({ type: 'answer', sdp: a.answer }); msg('Phone found. Connecting...'); setTimeout(() => { if (phone.poll === my && !phone.on) msg('Still connecting. Both on the same Wi-Fi works best.'); }, 6000); } }
     if (phone.poll === my && pc.signalingState !== 'stable') { if (startShown() && (phone.renew = (phone.renew || 0) + 1) < 8) return pairPhone();      /* codes last four minutes: make a fresh one while the start screen is still up */
       msg('This code has expired. Click it for a new one.'); }
   } catch (e) { msg('The phone wheel is not available here. Use your hands or the keyboard below.'); }
@@ -1097,7 +1097,7 @@ const ghostKey = () => 'goldenlap.ghost7' + (daily ? '.d' + dayNo : '');      //
 let ghost = null;
 function loadGhost() { try { ghost = JSON.parse(localStorage.getItem(ghostKey())); if (!ghost || !ghost.s || ghost.s.length < 20) ghost = null; } catch (e) { ghost = null; } }
 loadGhost();
-function setDaily(on) { daily = on; applyEnv(on ? todayKey() : 'dry'); loadGhost();
+function setDaily(on) { daily = on; btab = null; applyEnv(on ? todayKey() : 'dry'); loadGhost(); drawTop();
   const left = 86400000 - Date.now() % 86400000, hh = Math.floor(left / 3600000), mm = Math.floor(left % 3600000 / 60000);
   dayLabels(); board = []; otherBoard = []; if (typeof refreshBoard === 'function') refreshBoard(); }
 // Today's lap is the default: the day's weather, on a board that starts empty every midnight (UTC). The dry lap is "Practice" and feeds the all-time board.
@@ -1110,11 +1110,12 @@ const WXI = {      // little forecast pictures, drawn as SVG so they stay crisp 
 const WXN = { golden: 'Sunny', rain: 'Rain', fog: 'Fog', dusk: 'Clear', raindusk: 'Rain' };      // the weather only, not the time of day (James)
 const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], nth = n => n + (n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th');
 function forecast() { let h = '';
-  for (let i = 0; i < 7; i++) { const d = dayNo + i, k = wxKey(d), dt = new Date(d * 86400000), lbl = i ? DOW[dt.getUTCDay()] + ' ' + nth(dt.getUTCDate()) : 'Today';
+  for (let i = 0; i < 7; i++) { const d = dayNo + i, k = wxKey(d), dt = new Date(d * 86400000), lbl = i ? DOW[dt.getUTCDay()] + '<span> ' + nth(dt.getUTCDate()) + '</span>' : 'Today';
     h += `<div class="fc${i ? '' : ' now'}${!i && !daily ? ' off' : ''}"><i>${lbl}</i><svg viewBox="0 0 40 40">${WXI[k]}</svg><b>${WXN[k]}</b></div>`; }
   $('wx').innerHTML = h; }
 function dayLabels() { forecast(); const left = 86400000 - Date.now() % 86400000, hh = Math.floor(left / 3600000), mm = Math.floor(left % 3600000 / 60000);
   $('todayline').innerHTML = daily ? `<b>TODAY'S LAP: ${WXN[todayKey()].toUpperCase()}</b> <span>&nbsp;·&nbsp; new weather in ${hh} h ${mm} m</span>` : `<b>PRACTICE: DRY</b> <span>&nbsp;·&nbsp; counts for the all-time board</span>`;
+  $('wxnow').innerHTML = daily ? `<svg viewBox="0 0 40 40">${WXI[todayKey()]}</svg><div><i>TODAY'S LAP</i><b>${WXN[todayKey()]}</b><small>New weather in ${hh} h ${mm} m</small></div>` : `<svg viewBox="0 0 40 40">${WXI.golden}</svg><div><i>PRACTICE</i><b>Dry</b><small>Counts for the all-time board</small></div>`;
   $('daybtn').textContent = daily ? 'Practice in the dry' : "Back to today's lap"; $('dayhint').style.display = 'none'; }
 setInterval(() => { if ($('start').style.display !== 'none') dayLabels(); }, 60000);
 let rec = [], recT = 0, gp = 0, gq = 0, wantShot = false;
@@ -1796,17 +1797,19 @@ function showDay(d) { if (d >= dayNo) { pastDay = null; drawTop(); return; }
   pastDay = d; pastBoard = null; drawTop();
   fetch('/api/board?day=' + d, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(o => { if (pastDay === d) { pastBoard = o && Array.isArray(o.all) ? o.all : []; drawTop(); } }).catch(() => { if (pastDay === d) { pastBoard = []; drawTop(); } });
 }
-$('lb').addEventListener('click', e => { const a = e.target.closest('[data-go]'); if (!a) return; e.stopPropagation(); showDay((pastDay ?? dayNo) + +a.dataset.go); });
+let btab = null;      // which board the start screen shows: null follows the lap you are about to drive (today's, or all-time in practice)
+$('btabs').addEventListener('click', e => { e.stopPropagation(); const a = e.target.closest('[data-go]'); if (a) { btab = 't'; return showDay((pastDay ?? dayNo) + +a.dataset.go); } const t = e.target.closest('[data-tab]'); if (t) { btab = t.dataset.tab; drawTop(); } });
 function drawTop() {
   const table = (list, cap, none) => { const rows = list.slice().sort((a, b) => a.t - b.t).slice(0, 10);
-    return '<caption>' + cap + '</caption>' + (rows.length ? rows.map((b, i) => `<tr><td>${i + 1}</td><td>${(b.n || '---').replace(/[<>&]/g, '')}${tagOf(b.c)}</td><td>${fmt(b.t)}</td></tr>`).join('') : `<tr><td>${none}</td></tr>`); };
+    return '<caption>' + cap + '</caption>' + (rows.length ? rows.map((b, i) => `<tr><td>${i + 1}</td><td>${(b.n || '---').replace(/[<>&]/g, '')}</td><td class="tg">${(tagShort(b.c) || '').replace(', ', ' &middot; ')}</td><td>${fmt(b.t)}</td></tr>`).join('') : `<tr><td colspan="4" class="tg">${none}</td></tr>`); };
   const today = table(daily ? board : otherBoard, 'TODAY', 'Nobody yet today. Be first.'), all = table(daily ? otherBoard : board, 'ALL TIME, DRY', 'No times yet.');
-  let shown = today;
+  let shown = today, capT = 'TODAY';
   if (remote) { const d = pastDay ?? dayNo, dt = new Date(d * 86400000), back = d > dayNo - 60 ? '<i class="dg" data-go="-1" title="The day before">&#8249;</i>' : '<i class="dg off">&#8249;</i>',
       fwd = pastDay != null ? '<i class="dg" data-go="1" title="The next day">&#8250;</i>' : '<i class="dg off">&#8250;</i>';
-    if (pastDay == null) shown = today.replace('<caption>TODAY</caption>', `<caption>${back}TODAY${fwd}</caption>`);
-    else shown = table(pastBoard || [], `${back}${DOW[dt.getUTCDay()].toUpperCase()} ${nth(dt.getUTCDate()).toUpperCase()} &middot; ${WXN[wxKey(d)].toUpperCase()}${fwd}`, pastBoard ? 'No laps that day.' : '...'); }
-  $('lb').innerHTML = shown; $('lbAll').innerHTML = all; $('lb').className = 'lbt' + (daily ? '' : ' dim') + (pastDay != null ? ' past' : ''); $('lbAll').className = 'lbt' + (daily ? ' dim' : '');      /* the board you are about to drive on is the bright one */
+    capT = pastDay == null ? `${back}TODAY${fwd}` : `${back}${DOW[dt.getUTCDay()].toUpperCase()} ${nth(dt.getUTCDate()).toUpperCase()} &middot; ${WXN[wxKey(d)].toUpperCase()}${fwd}`;
+    if (pastDay != null) shown = table(pastBoard || [], '', pastBoard ? 'No laps that day.' : '...'); }
+  const tab = btab || (daily ? 't' : 'a');      /* one board at a time: the one you are about to drive on, unless a tab was clicked */
+  $('lb').innerHTML = shown; $('lbAll').innerHTML = all; $('lb').className = 'lbt' + (pastDay != null ? ' past' : ''); $('tabT').innerHTML = capT; $('boards').className = 'boards tb-' + tab; $('tabT').className = tab === 't' ? 'on' : ''; $('tabA').className = tab === 'a' ? 'on' : '';
   $('lb2').innerHTML = daily ? today : all;
 }
 function drawBoard() {
@@ -2068,7 +2071,7 @@ $('usephone').addEventListener('click', () => { altCtl = false; startState(); if
 $('dropphone').addEventListener('click', () => { closePhone(); altCtl = false; startState(); phone.renew = 0; pairPhone(); });
 $('pwqr').addEventListener('click', () => { if (!phone.on) { phone.renew = 0; pairPhone(); } });
 { let a = 0; const c = $('swheel').getContext('2d');      // on the ready screen a wheel follows the phone, so you can see it works before the lights
-  (function turn() { requestAnimationFrame(turn); if (!phone.on || !startShown()) return; const live = phoneLive(); a += ((live ? phone.target : 0) - a) * 0.25;
+  (function turn() { requestAnimationFrame(turn); document.body.classList.toggle('atstart', startShown()); if (!phone.on || !startShown()) return; const live = phoneLive(); a += ((live ? phone.target : 0) - a) * 0.25;
     c.clearRect(0, 0, 200, 200); c.save(); c.translate(100, 100); c.rotate(-a * 0.61); c.strokeStyle = '#f3e36b'; c.lineWidth = 16; c.beginPath(); c.arc(0, 0, 82, 0, 7); c.stroke();
     c.lineWidth = 12; c.beginPath(); c.moveTo(-82, 0); c.lineTo(82, 0); c.moveTo(0, 0); c.lineTo(0, 82); c.stroke(); c.fillStyle = '#15171a'; c.beginPath(); c.arc(0, 0, 22, 0, 7); c.fill();
     c.fillStyle = live && phone.brk ? '#ff3a1c' : '#5a1410'; c.strokeStyle = '#a9a59a'; c.lineWidth = 3; c.beginPath(); c.arc(0, 0, 10, 0, 7); c.fill(); c.stroke(); c.restore(); })(); }
