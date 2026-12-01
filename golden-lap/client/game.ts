@@ -104,6 +104,7 @@ const rnd = (a, b) => a + Math.random() * (b - a);
 const CAM = { pos: [-0.30, 0.95, 0.20], yaw: -0.12, pitch: -0.16, roll: 0.05, fov: 92 };
 // A phone on its own (no computer): the race and the wheel are the same screen. ?mob=1 forces it, for testing on a computer.
 const MOB = /[?&]mob=1/.test(location.search) || (matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600);
+const ROLL = /[?&]roll=1/.test(location.search);      /* tilting used to roll the picture back against the phone, to hold the horizon level. On a real phone it read as the whole world tipping, so it is off unless asked for */
 const RT_LINES = MOB ? 420 : 600;          // vertical resolution of the "tape". A phone screen is about 390 lines tall, so 420 is plenty and much lighter
 const SKY = 0xf2f3ee, HAZE = 0xe6e8cf;
 const ROAD_HALF = 6, KERB_OUT = 7.4, WALL = 15.5;
@@ -1955,7 +1956,7 @@ function frame(dtForced) {
   const sh = 0.0025 + 0.006 * rough;
   camW.position.set(CAM.pos[0] + ns(T, 53, 97, 131) * 0.002 * rough, CAM.pos[1] + ns(T, 61, 89, 143) * 0.004 * rough, CAM.pos[2]);
   camW.rotation.set(CAM.pitch + ns(T, 47, 83, 127) * sh, CAM.yaw + (portrait ? -0.05 : 0) + ns(T, 43, 79, 113) * sh * 0.6, CAM.roll - car.ayS * 0.0012 + ns(T, 37, 67, 101) * sh * 0.8);
-  if (mob.on && mob.how === 'tilt') { mob.roll += (clamp(mob.ang, -45, 45) * 0.01745 - mob.roll) * Math.min(1, dt * 20); camW.rotation.z += mob.roll; }      /* the phone turns one way, the picture the other: the horizon stays level in your hands */
+  if (ROLL && mob.on && mob.how === 'tilt') { mob.roll += (clamp(mob.ang, -45, 45) * 0.01745 - mob.roll) * Math.min(1, dt * 20); camW.rotation.z += mob.roll; }      /* the phone turns one way, the picture the other: the horizon stays level in your hands */
   camC.position.copy(camW.position); camC.rotation.copy(camW.rotation);
 
   // cockpit animation
@@ -1964,7 +1965,9 @@ function frame(dtForced) {
   fw.forEach((w, i) => {
     w.hub.rotation.y = car.steer; w.spin.rotation.x = car.spin;
     if (i === 0) { const tb = clamp(car.brk, 0, 1); lampV += (tb - lampV) * Math.min(1, dt * (tb > lampV ? 14 : 5)); const b = lampV;      /* quick to light, slower to fade */
-      brakeLamp.material.color.setRGB(0.16 + 0.84 * b, 0.03 + 0.25 * b, 0.03 + 0.07 * b); brakeHalo.material.opacity = 0.5 * b * b; brakeHot.material.opacity = 0.8 * b * b * b; }
+      /* Champion: the same lamp glows green while your throttle is down, so you can see the pedal you can't feel. Red wins when you brake. */
+      const tg = level === 2 && !autopilot && (mode === 'run' || mode === 'grid') ? clamp(mode === 'grid' ? gridRev : car.thr, 0, 1) * (1 - b) : 0; brakeLamp.gv = (brakeLamp.gv || 0) + (tg - (brakeLamp.gv || 0)) * Math.min(1, dt * 12); const g = brakeLamp.gv;
+      brakeLamp.material.color.setRGB(0.16 + 0.84 * b + 0.1 * g, 0.03 + 0.25 * b + 0.87 * g, 0.03 + 0.07 * b + 0.25 * g); brakeHalo.material.color.setRGB(b >= g ? 1 : 0.25, b >= g ? 0.16 : 1, b >= g ? 0.06 : 0.3); brakeHalo.material.opacity = Math.max(0.5 * b * b, 0.3 * g * g); brakeHot.material.opacity = 0.8 * b * b * b; }
     // Suspension. The car is drawn as one rigid body tipped to the road under its middle, so over a twisting crest like Eau Rouge,
     // or leaning in a fast corner, the road under a front wheel falls away from it and the tyre hung in the air. Now each front
     // wheel finds the road beneath itself and rides up or down to meet it, and its arms follow.

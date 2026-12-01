@@ -1461,3 +1461,10 @@ James asked whether Beginner meant "the car accelerate[s], but the human has to 
 - **Board tags** now carry the level: `-simple` Beginner, `-pro` Pro, `-full` Champion (for example `tilt-full`). Older laps have no level in their tag: keyboard and hands laps show as Champion, since those players worked their own throttle, and phone laps show as Pro, since the car accelerated. The server accepts the new tags.
 - Tested: keyboard Pro drives off and Space brakes; keyboard Champion sits still until Up is held; phone alone and the paired wheel in all three levels. No errors. Not yet tried on real phones.
 - Live: https://golden-lap.space.fast/ (v93).
+
+### A green light for the throttle, and the phone picture no longer rolls (1 Dec, v94)
+James: "give a little feedback when folks are accelerating - mabye the light in the steering wheel turns green or something?" And of tilting on a phone: "the whole world tips - i dont want that".
+- **Green light.** In Champion, the lamp in the middle of the steering wheel glows green while your throttle is down, and on the grid while you rev. It still turns red when you brake, and red wins. It's dark when you coast. Only in Champion: in Pro and Beginner the car works the throttle, so the lamp would only say what the car is doing.
+- **No more rolling picture.** Tilt mode used to roll the picture back against the phone, to hold the horizon level. On a real phone that read as the whole world tipping. It's now off: the picture stays fixed to the screen and tilting only steers. `?roll=1` turns the old levelling back on, to compare.
+- Tested: the lamp goes dark, green and red on the keyboard in Champion and stays dark in Pro; on a simulated phone, tilting steers and the picture doesn't roll. No errors. Not yet seen on a real phone.
+- Live: https://golden-lap.space.fast/ (v94).
