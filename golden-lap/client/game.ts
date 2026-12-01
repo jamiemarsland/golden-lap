@@ -1260,10 +1260,11 @@ function readInput(dt) {
     const ax = Math.abs(gp.axes[0]) > 0.06 ? gp.axes[0] : 0, gt = gp.buttons[7] ? gp.buttons[7].value : 0, gb = gp.buttons[6] ? gp.buttons[6].value : 0;
     if (ax || gt || gb) { sIn = -ax; tIn = gt; bIn = gb; analog = true; }
   }
+  const slowK = 0.66 + 0.34 * clamp(v / 16.7, 0, 1);      /* a tilted phone turns the car a third less at walking pace, easing back to full by 60 km/h: crawling off the grass or pulling away was twitchy. The slowest corner is taken at about 95 km/h in the rain, so no corner feels it */
   if (mob.on && !autopilot) { bIn = mob.brk; tIn = mob.brk ? 0 : level === 2 ? mob.gas : 1;      /* Champion: your thumb is the throttle, and both pedals at once is the brake. Below that the car goes by itself */ if (mode === 'run') mob.used = true;
-    if (mob.how === 'tilt') { analog = true; heavy = true; mob.steer += (mob.target - mob.steer) * Math.min(1, dt * 18); sIn = mob.steer * (1 - 0.4 * Math.min(1, v / 85)); }
+    if (mob.how === 'tilt') { analog = true; heavy = true; mob.steer += (mob.target - mob.steer) * Math.min(1, dt * 18); sIn = mob.steer * (1 - 0.4 * Math.min(1, v / 85)) * slowK; }
     else sIn = mob.L - mob.R; }      /* thumbs are like the arrow keys: a tap is a small correction, a held button winds on */
-  else if (phone.on && !autopilot) { analog = true; const live = phoneLive(); phone.steer += ((live ? phone.target : 0) - phone.steer) * Math.min(1, dt * 18); sIn = phone.steer * (1 - 0.4 * Math.min(1, v / 85)); heavy = true; bIn = live ? phone.brk : 0; tIn = live && !phone.brk ? (level === 2 ? phone.gas : 1) : 0; if (mode === 'run') phone.used = true; }
+  else if (phone.on && !autopilot) { analog = true; const live = phoneLive(); phone.steer += ((live ? phone.target : 0) - phone.steer) * Math.min(1, dt * 18); sIn = phone.steer * (1 - 0.4 * Math.min(1, v / 85)) * slowK; heavy = true; bIn = live ? phone.brk : 0; tIn = live && !phone.brk ? (level === 2 ? phone.gas : 1) : 0; if (mode === 'run') phone.used = true; }
   else if (hand.on && !autopilot) { analog = true; sIn = hand.ok ? hand.steer * (1 - 0.4 * Math.min(1, v / 85)) : 0; heavy = true;      /* the same tilt turns the car less the faster you go, as a real wheel loads up */ tIn = hand.ok ? hand.thr : 0; bIn = hand.ok ? hand.brk : 0; if (mode === 'run') hand.used = true; }
   if (level === 1 && !autopilot && mode === 'run') { proUsed = true; if (!mob.on && !phone.on && !hand.on) tIn = bIn > 0.05 ? 0 : 1; }      /* Pro on the keyboard or a gamepad: the car holds the throttle, you brake. (Hands lift off by clenching, as they always did.) */
   if (easy && (!autopilot || steerOnly) && mode === 'run') {

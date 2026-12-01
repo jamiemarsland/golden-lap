@@ -1481,3 +1481,11 @@ James, in Champion with the phone wheel, in the rain: "im stuck on the grass - t
 James: "add the green light in pro mode too".
 - In Pro the wheel's lamp is now green whenever the car is on the throttle, and red when you brake. Since the car holds the throttle in Pro, it's green most of the lap. Beginner is unchanged: no green.
 - Live: https://golden-lap.space.fast/ (v96).
+
+### Softer steering at low speed (1 Dec, v97)
+James: "im wondering if it should be slightly less sensitive at low speeds?" Champion makes low speeds common: pulling away, and crawling back from the grass.
+- With a tilted phone (alone, or as the laptop's wheel), the same tilt now turns the car a third less at a standstill, easing back to the full amount by 60 km/h. Above 60 km/h nothing changes.
+- The slowest corner on the lap is taken at about 110 km/h in the dry and 95 in the rain, so no corner is affected.
+- Keyboard, thumbs and bare hands are unchanged.
+- Measured at a standstill with the phone turned 15°: the front wheels turn 0.103 rad, where the old sum gives 0.155. The readings on the move were too noisy to compare. Not yet felt on a real phone.
+- Live: https://golden-lap.space.fast/ (v97).
