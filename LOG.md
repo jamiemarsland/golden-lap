@@ -1449,3 +1449,15 @@ James: "what about when folks are playing on a laptop?" Keyboard and bare-hands 
 - A phone still showing an older copy of the wheel page keeps working: it sends no throttle, and the game treats that as accelerating by itself, as before.
 - Tested with the game and the wheel page paired in one browser: in Pro the car sits still until the right side is held, coasts on release, brakes on the left; with the page locked upright and the phone on its side, the correct ends are picked (Android-style gravity), and the swap link reverses them. No errors. Not yet tried on real phones.
 - Live: https://golden-lap.space.fast/ (v92).
+
+### Three levels: Beginner, Pro, Champion (1 Dec, v93)
+James asked whether Beginner meant "the car accelerate[s], but the human has to steer and brake". It didn't: in Beginner the car does both pedals. He wanted that as a level, so there are now three. James: "three levels yea - how about beginner, pro, f1 driver (or smth)". The top one is called **Champion** for now; "F1" is a protected name, and the game avoids it everywhere else.
+- **Beginner:** you steer. The car accelerates and brakes. Unchanged.
+- **Pro:** the car accelerates. You steer and brake. On a phone, any touch brakes. On the keyboard the car holds the throttle and Space brakes.
+- **Champion:** all three are yours. On a phone, the right side goes and the left side brakes (v91, v92). On the keyboard, Up is the throttle, as Pro used to be.
+- Bare hands are the same in Pro and Champion: open hands go, a clench lifts off, a fist brakes.
+- The start screen has three tiles everywhere, and **X** cycles through them. Anyone who had picked Pro before stays on Pro, which on the keyboard now accelerates for them.
+- The game tells a paired phone which of the three is picked.
+- **Board tags** now carry the level: `-simple` Beginner, `-pro` Pro, `-full` Champion (for example `tilt-full`). Older laps have no level in their tag: keyboard and hands laps show as Champion, since those players worked their own throttle, and phone laps show as Pro, since the car accelerated. The server accepts the new tags.
+- Tested: keyboard Pro drives off and Space brakes; keyboard Champion sits still until Up is held; phone alone and the paired wheel in all three levels. No errors. Not yet tried on real phones.
+- Live: https://golden-lap.space.fast/ (v93).
