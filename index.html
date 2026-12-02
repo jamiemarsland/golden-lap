@@ -30,11 +30,22 @@
   #panel small { color: #bbb; }
   #dare { display: none; margin: 10px auto; padding: 10px 18px; max-width: 520px; border: 1px solid #f3e36b; background: rgba(0,0,0,.45); letter-spacing: 1px; }
   #panel #chlink { display: none; width: 100%; box-sizing: border-box; margin-top: 8px; font-size: 14px; text-transform: none; }
-  #tv { display: none; position: fixed; inset: 0; z-index: 4; pointer-events: none; font-family: "Courier New", monospace; color: #fff; }
-  #tvbadge { position: absolute; right: 5%; top: 6%; background: #b5391a; padding: 3px 12px; font-weight: 700; letter-spacing: 2px; }
-  #tvbar { position: absolute; left: 5%; bottom: 9%; min-width: 46%; background: rgba(23,24,27,.9); border-left: 8px solid #f3e36b; padding: 8px 16px; display: grid; grid-template-columns: 1fr auto; column-gap: 24px; }
-  #tvname { font-size: 22px; } #tvinfo { grid-column: 1; font-size: 13px; color: #f3e36b; letter-spacing: 1px; } #tvtime { grid-column: 2; grid-row: 1 / span 2; align-self: center; font: 700 28px "Courier New", monospace; color: #f3e36b; font-variant-numeric: tabular-nums; }
-  #tvhint { position: absolute; left: 5%; bottom: 4%; font-size: 12px; opacity: .75; letter-spacing: 1px; }
+  /* Replay (v100): the lap through the game's own camera, with television graphics on top. */
+  #tv { display: none; position: fixed; inset: 0; z-index: 4; pointer-events: none; font-family: "Courier New", monospace; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; --m: max(5vw, env(safe-area-inset-left), env(safe-area-inset-right)); }
+  #tvbadge { position: absolute; right: var(--m); top: 6%; background: #b5391a; padding: 4px 13px; letter-spacing: 3px; display: flex; align-items: center; gap: 9px; }
+  #tvbadge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: tvblink 1.2s steps(2) infinite; } @keyframes tvblink { 50% { opacity: .25; } }
+  #tvcam { position: absolute; right: var(--m); top: calc(6% + 34px); font-size: 11px; letter-spacing: 2px; background: rgba(23,24,27,.8); padding: 3px 9px; }
+  #tvleft { position: absolute; left: var(--m); bottom: 9%; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+  #tvsecs { display: flex; gap: 5px; } #tvsecs span { background: rgba(23,24,27,.9); padding: 4px 10px; font-size: 13px; color: #ddd; border-bottom: 2px solid transparent; }
+  #tvsecs .gold { color: #f3e36b; } #tvsecs .green { color: #6fe08e; } #tvsecs .now { color: #fff; border-bottom-color: #f3e36b; } #tvsecs .wait { color: #777; }
+  #tvbar { background: rgba(23,24,27,.9); border-left: 8px solid #f3e36b; padding: 8px 18px 9px; display: flex; align-items: center; gap: 26px; }
+  #tvname { display: block; font-size: 22px; } #tvinfo { display: block; font-size: 12px; font-weight: 400; color: #c9c9c9; letter-spacing: 1px; margin-top: 2px; } #tvtime { font-style: normal; font-size: 30px; color: #f3e36b; }
+  #tvspd { position: absolute; right: var(--m); bottom: 9%; min-width: 132px; text-align: right; background: rgba(23,24,27,.9); padding: 7px 16px 10px; }
+  #tvkmh { display: block; font-size: 36px; line-height: 1; color: #f3e36b; } #tvgear { font-size: 12px; font-weight: 400; letter-spacing: 1px; }
+  #tvped { display: flex; gap: 4px; margin-top: 6px; } #tvped i { flex: 1; height: 6px; background: #3a3a3a; } #tvped i.on { background: #48d06c; } #tvped.brk i.on { background: #e0452a; }
+  #tvhint { position: absolute; left: var(--m); bottom: 3.5%; font-size: 12px; font-weight: 400; opacity: .75; letter-spacing: 1px; }
+  body.mob #tvleft, body.mob #tvspd { bottom: 12%; } body.mob #tvname { font-size: 16px; } body.mob #tvtime { font-size: 22px; } body.mob #tvkmh { font-size: 26px; } body.mob #tvbar { padding: 6px 13px 7px; gap: 16px; border-left-width: 6px; }
+  body.mob #tvsecs span { font-size: 11px; padding: 3px 7px; } body.mob #tvinfo, body.mob #tvgear, body.mob #tvhint { font-size: 10px; } body.mob #tvbadge { font-size: 12px; padding: 3px 10px; } body.mob #tvcam { top: calc(6% + 27px); font-size: 9px; } body.mob #tvspd { min-width: 104px; padding: 5px 11px 8px; }
   body.tv .bl, body.tv .tr, body.tv #map, body.tv #cam, body.tv #cap { visibility: hidden; }
   #savebtn, #rpbtn, #chbtn, #hcskip, #hckeys { display: inline-block; margin-top: 8px; padding: 5px 14px; border: 1px solid #f3e36b; color: #f3e36b; font: 700 15px "Courier New", monospace; cursor: pointer; }
   #savebtn:hover, #rpbtn:hover, #chbtn:hover, #hcskip:hover, #hckeys:hover { background: #f3e36b; color: #111; }
@@ -212,7 +223,7 @@
 <div id="frame"></div>
 <div id="cap"></div>
 <div id="lights"></div>
-<div id="tv"><div id="tvbadge">REPLAY</div><div id="tvbar"><b id="tvname"></b><span id="tvinfo"></span><i id="tvtime"></i></div><div id="tvhint">Click or press Enter to go back</div></div>
+<div id="tv"><div id="tvbadge">REPLAY</div><div id="tvcam"></div><div id="tvleft"><div id="tvsecs"></div><div id="tvbar"><div><b id="tvname"></b><span id="tvinfo"></span></div><i id="tvtime"></i></div></div><div id="tvspd"><b id="tvkmh"></b><span id="tvgear"></span><div id="tvped"><i></i><i></i><i></i><i></i></div></div><div id="tvhint"></div></div>
 <div id="hc"><div class="in">
   <h2>HAND CHECK</h2>
   <div id="hcl"></div>
@@ -1442,7 +1453,8 @@ box(ghostCar, 1.0, 0.05, 0.32, 0, 0.98, 2.05, ghostM); box(ghostCar, 0.3, 0.4, 0
 for (const [x, z, w] of [[-0.8, -1.3, 0.3], [0.8, -1.3, 0.3], [-0.8, 1.55, 0.44], [0.8, 1.55, 0.44]]) box(ghostCar, w, 0.66, 0.66, x, 0.33, z, ghostM);
 function progress() { const i = car.idx; let p = i + ((car.x - P[i].x) * TAN[i].x + (car.z - P[i].z) * TAN[i].z) / DS;
   if (!lap.half && p > N * 0.8) p -= N; if (lap.half && p < N * 0.2) p += N; return p; }
-const sample = p => [+lap.t.toFixed(3), +car.x.toFixed(2), +car.z.toFixed(2), +car.h.toFixed(3), +car.yS.toFixed(2), +p.toFixed(2), +car.lat.toFixed(1)];
+/* Seven numbers place the car (they are also the ghost). The rest are for the replay: steering, throttle, brake, speed and how hard the tyres were sliding. */
+const sample = p => [+lap.t.toFixed(3), +car.x.toFixed(2), +car.z.toFixed(2), +car.h.toFixed(3), +car.yS.toFixed(2), +p.toFixed(2), +car.lat.toFixed(1), +car.steer.toFixed(3), +clamp(car.thr, 0, 1).toFixed(2), +clamp(car.brk, 0, 1).toFixed(2), +car.vx.toFixed(1), +(car.slip || 0).toFixed(2)];
 let gside = 0, gsaid = -99;
 const gv = new V3(); let ghostHints = 0; try { ghostHints = +localStorage.getItem('goldenlap.gh') || 0; } catch (e) {}
 function tickGhost(dt) {
@@ -1475,45 +1487,44 @@ function tickGhost(dt) {
   const el = $('gap'); el.style.display = Math.abs(gap) < 10 ? 'block' : 'none'; el.style.color = gap <= 0 ? '#8fe08a' : '#ff8c6e';
   el.innerHTML = (gap <= 0 ? '-' : '+') + Math.abs(gap).toFixed(2) + ' <small>VS ' + (rival ? rival.n : 'YOUR BEST') + '</small>';      // a quiet line under the lap time, and nothing at all once the gap is past ten seconds
 }
-// ---------- television replay: the lap you just drove, from cameras beside the track ----------
-let lastRec = null, rT = 0, rp = 0, tvCam = null, tvFov = 30;
-const camRW = new THREE.PerspectiveCamera(30, 16 / 9, 0.3, 2500), camRC = new THREE.PerspectiveCamera(30, 16 / 9, 0.3, 800), tvLook = new V3(), _m4 = new THREE.Matrix4();
-W.add(camRW); C.add(camRC);
-// Sixteen cameras: fourteen spread evenly round the lap, plus two inside the tunnel so the car is never seen through a wall.
-const TVCAMS = [];
-{ const put = (i, side) => { i = ((Math.round(i) % N) + N) % N; { const a = P[(i + N - 8) % N], b = P[(i + 8) % N], ins = ((a.x + b.x) / 2 - P[i].x) * R[i].x + ((a.z + b.z) / 2 - P[i].z) * R[i].z; if (Math.abs(ins) > 0.25) side = -Math.sign(ins); }      // on a bend, stand on the outside: nothing on the inside can get between camera and car
-    if (inR(i, iHar0 - 8, iHar1 + 8)) side = -1;      // on the waterfront, shoot from the quay so the city is behind the car, not open water
-    const lat = (tun[i] ? 5.6 : city[i] ? WO[i] - 0.6 : WO[i] + 2.5) * side, h = tun[i] ? 2.4 : city[i] ? 4.6 : 4.2;
-    TVCAMS.push({ i, tun: tun[i], pos: new V3(P[i].x + R[i].x * lat, Y[i] + h, P[i].z + R[i].z * lat) }); };
-  for (let k = 0; k < 14; k++) put(N * (k + 0.35) / 14, k % 2 ? 1 : -1);
-  put(iTun0 + (iTun1 - iTun0) * 0.3, 1); put(iTun0 + (iTun1 - iTun0) * 0.8, -1); }
+// ---------- replay: the lap you just drove, through the camera you drove it with, and television graphics on top ----------
+let lastRec = null, lastLap = null, rT = 0, rp = 0, rcam = 0, rcamT = 0;
+// Three cameras, all on the car. ONBOARD is the game's own view and takes most of the lap; the other two are short cutaways.
+const RCAMS = [Object.assign({ name: 'ONBOARD' }, CAM), { name: 'NOSE', pos: [0, 0.40, -2.5], yaw: 0, pitch: -0.03, roll: 0, fov: 84 }, { name: 'OVER THE HELMET', pos: [0, 1.5, 0.45], yaw: 0, pitch: -0.6, roll: 0, fov: 86 }];
+const tvPut = (id, v, html) => { const e = $(id); if (e._v !== v) { e._v = v; if (html) e.innerHTML = v; else e.textContent = v; } };
 function startReplay() {
   if (!lastRec || lastRec.length < 20 || mode !== 'done') return;
-  mode = 'replay'; rT = 0; rp = 0; tvCam = null; autopilot = true; $('panel').style.display = 'none'; document.body.classList.add('tv');
-  $('tvname').textContent = ($('name').value || 'YOUR LAP').toUpperCase(); $('tv').style.display = 'block';
+  mode = 'replay'; rT = 0; rp = 0; rcam = 0; rcamT = 0; autopilot = true; $('panel').style.display = 'none'; document.body.classList.add('tv');
+  tvPut('tvname', (($('name').value || '').replace(/[<>&‹›]/g, '').trim() || 'YOUR LAP').toUpperCase());
+  tvPut('tvhint', MOB ? 'Tap to go back' : 'Click or press Enter to go back'); $('tv').style.display = 'block';
 }
-function endReplay() { if (mode !== 'replay') return; mode = 'done'; document.body.classList.remove('tv'); $('tv').style.display = 'none'; $('panel').style.display = 'flex'; car.vx = 45; car.vy = 0; car.r = 0; }
+function endReplay() { if (mode !== 'replay') return; mode = 'done'; rcam = 0; document.body.classList.remove('tv'); $('tv').style.display = 'none'; $('panel').style.display = 'flex'; car.vx = 45; car.vy = 0; car.r = 0; car.thr = 0.15; car.brk = 0; car.steer = 0; car.slip = 0; }
 function replayStep(dt) {
   const S = lastRec, end = S[S.length - 1][0]; rT += dt; if (rT > end + 1.2) { endReplay(); return; }
   const t = Math.min(rT, end); while (rp < S.length - 2 && S[rp + 1][0] <= t) rp++;
   const a = S[rp], b = S[rp + 1], span = Math.max(1e-3, b[0] - a[0]), u = clamp((t - a[0]) / span, 0, 1); let dh = b[3] - a[3]; dh = Math.atan2(Math.sin(dh), Math.cos(dh));
-  const sp = Math.hypot(b[1] - a[1], b[2] - a[2]) / span;
-  car.thr = sp > car.vx + 0.05 ? 1 : 0.15; car.brk = 0; car.vx += (sp - car.vx) * Math.min(1, dt * 8); car.vy = 0; car.r = 0; car.steer = 0;
+  const mix = (k, d) => a[k] == null ? d : b[k] == null ? a[k] : a[k] + (b[k] - a[k]) * u;      // the last sample of a lap, and laps from before v100, carry only the car's place
+  const path = Math.hypot(b[1] - a[1], b[2] - a[2]) / span, sp = mix(10, path), was = car.vx;
+  car.vx += (sp - car.vx) * Math.min(1, dt * 14); car.vy = 0; car.r = 0;
+  car.steer = mix(7, 0); car.thr = mix(8, sp > was + 0.05 ? 1 : 0.15); car.brk = mix(9, 0); car.slip = mix(11, 0);      // the wheel, the pedals and the lamp do what they did on the lap
+  car.ax = clamp(a[10] != null && b[10] != null ? (b[10] - a[10]) / span : 0, -45, 20); car.ay = clamp(sp * dh / span, -45, 45);      // so the driver's head leans and the car rolls as it did
   car.x = a[1] + (b[1] - a[1]) * u; car.z = a[2] + (b[2] - a[2]) * u; car.h = a[3] + dh * u;
+  // which camera: start and finish onboard, a few seconds on the nose when flat out, a few over the helmet in the slow corners
+  rcamT += dt; const kmh = car.vx * 3.6; let want = rcam;
+  if (rcam === 0) { if (rcamT > 8 && t > 5) want = kmh > 235 && car.thr > 0.8 ? 1 : kmh < 125 ? 2 : 0; }
+  else if (rcamT > 6 || (rcamT > 3 && (rcam === 1 ? kmh < 170 : kmh > 190))) want = 0;
+  if (t > end - 5) want = 0;
+  if (want !== rcam) { rcam = want; rcamT = 0; }
+  // the graphics
   let sec = SECTIONS[0]; for (const q of SECTIONS) if (car.idx >= q[0]) sec = q; if (car.idx > N - 25) sec = SECTIONS[0];
-  $('tvinfo').textContent = 'REPLAY · ' + sec[1] + ' · ' + Math.round(car.vx * 3.6) + ' KM/H'; $('tvtime').textContent = fmt(t);
-}
-function aimTV(dt) {
-  let best = null, bd = 1e9; const here = tun[car.idx];
-  for (const c of TVCAMS) { let d = Math.abs(((car.idx - c.i + N * 1.5) % N) - N / 2); if (c.tun !== here) d += N; if (d < bd) { bd = d; best = c; } }
-  const cut = best !== tvCam; tvCam = best;
-  _v.set(car.x, car.yS + 0.6, car.z); const dist = best.pos.distanceTo(_v);
-  if (cut) tvLook.copy(_v); else tvLook.lerp(_v, Math.min(1, dt * (12 + 400 / Math.max(dist, 4))));      // the operator follows a fraction late, but keeps up when the car is close
-  const want = clamp(2 * Math.atan(6.5 / Math.max(dist, 4)) * 57.3, 7, 52); tvFov = cut ? want : tvFov + (want - tvFov) * Math.min(1, dt * 2.5);      // zooms in as the car goes away
-  camRW.position.copy(best.pos); camRW.position.y += ns(T, 2.1, 3.3, 5.2) * 0.02; camRW.lookAt(tvLook);
-  for (const c of [camRW, camRC]) { c.fov = tvFov; c.aspect = camW.aspect; c.updateProjectionMatrix(); }
-  camRW.updateMatrixWorld(); carObj.updateMatrixWorld();
-  _m4.copy(carObj.matrixWorld).invert().multiply(camRW.matrixWorld).decompose(camRC.position, camRC.quaternion, camRC.scale);      // the same camera, as seen from the car: the car model lives in its own scene
+  const L = lastLap || {}, cum = L.cum || [];
+  tvPut('tvcam', RCAMS[rcam].name); tvPut('tvinfo', sec[1] + (L.tag ? ' · ' + L.tag : '')); tvPut('tvtime', fmt(t));
+  tvPut('tvkmh', '' + Math.round(Math.abs(car.vx) * 3.6)); tvPut('tvgear', 'KM/H · GEAR ' + (car.gear + 1));
+  const braking = car.brk > 0.08, lit = Math.round(clamp(braking ? car.brk : car.thr, 0, 1) * 4), ped = (braking ? 'b' : 't') + lit;
+  if ($('tvped')._v !== ped) { $('tvped')._v = ped; $('tvped').className = braking ? 'brk' : ''; [...$('tvped').children].forEach((e, i) => { e.className = i < lit ? 'on' : ''; }); }
+  let h = ''; if (cum[0] != null && cum[1] != null) for (let k = 0; k < 3; k++) { const from = k ? cum[k - 1] : 0;
+    h += t >= cum[k] ? `<span class="${(L.cls && L.cls[k]) || 'plain'}">S${k + 1} ${(cum[k] - from).toFixed(3)}</span>` : t >= from ? `<span class="now">S${k + 1} ${(t - from).toFixed(1)}</span>` : `<span class="wait">S${k + 1} --.-</span>`; }
+  tvPut('tvsecs', h, true);
 }
 // ---------- finish card: a picture of the lap to keep or post ----------
 const shot = { game: document.createElement('canvas'), cam: null };
@@ -2123,11 +2134,11 @@ function finish() {
   $('pn').querySelector('small').textContent = MOB ? 'then GO AGAIN to post your time' : phone.on ? 'Enter, or GO AGAIN on your phone, to post your time and go again' : 'Enter to post your time and go again';
   if (!usedAuto) { let n = ''; try { n = localStorage.getItem('goldenlap.name') || ''; } catch (e) {}
     mine = { n: n || 'YOU', t: +lap.last.toFixed(3), d: Date.now(), c: (mob.used ? mob.how : phone.used ? 'phone' : hand.used ? 'hands' : 'keys') + (easyUsed ? '-simple' : proUsed ? '-pro' : '-full'), s: splits.length >= 2 ? [+splits[0].toFixed(3), +splits[1].toFixed(3)] : null }; mine.tr = []; mine.daily = daily; board.push(mine); saveBoard(); $('name').value = n; setTimeout(() => $('name').focus(), 50); }
-  $('pc').style.display = usedAuto ? 'none' : ''; $('ghostmsg').textContent = ''; if (!usedAuto) lastRec = rec;
+  $('pc').style.display = usedAuto ? 'none' : ''; $('ghostmsg').textContent = ''; if (!usedAuto) { lastRec = rec; lastLap = { cum: [splits[0], splits[1], lap.last], cls: secRows.map(r => r && r.cls), tag: tagShort(mine.c).toLowerCase().replace(', ', ' \u00b7 ') }; }
   if (!usedAuto) { wantShot = true; rec.push([+lap.last.toFixed(3), +car.x.toFixed(2), +car.z.toFixed(2), +car.h.toFixed(3), +car.yS.toFixed(2), N]);
     for (const q of rec) mine.tr.push(Math.round(q[0] * 1000), Math.round(q[5] * 10));      // time in ms, distance in tenths of a track sample: what the server checks
     mine.pk = packLap(rec); $('chbtn').textContent = 'Challenge a friend'; $('chbtn').style.display = remote && !daily ? '' : 'none'; $('chlink').style.display = 'none';
-    if (!ghost || lap.last < ghost.t) { $('ghostmsg').textContent = ghost ? 'You beat your ghost. This lap is the new one.' : 'Next lap you race the ghost of this one.'; ghost = { t: lap.last, s: rec }; try { localStorage.setItem(ghostKey(), JSON.stringify(ghost)); } catch (e) {} } }
+    if (!ghost || lap.last < ghost.t) { $('ghostmsg').textContent = ghost ? 'You beat your ghost. This lap is the new one.' : 'Next lap you race the ghost of this one.'; ghost = { t: lap.last, s: rec }; try { localStorage.setItem(ghostKey(), JSON.stringify({ t: ghost.t, s: rec.map(q => q.slice(0, 7)) })); } catch (e) {} } }
   if (!usedAuto && rival) $('ghostmsg').textContent = lap.last < rival.t ? `You beat ${rival.n} by ${(rival.t - lap.last).toFixed(3)}. Send one back.` : `${rival.n} is still ${(lap.last - rival.t).toFixed(3)} ahead.`;
   drawBoard();
 }
@@ -2251,8 +2262,9 @@ function frame(dtForced) {
   carObj.rotation.set(Math.atan(car.slopeS) + car.axS * 0.0008 + ns(T, 31, 57, 83) * 0.0015 * rough, car.h, -car.ayS * 0.0012 + ns(T, 27, 49, 71) * 0.002 * rough - (car.bankS || 0));
   carObj.updateMatrixWorld();      // the front wheels below need where the car is this frame
   const sh = 0.0025 + 0.006 * rough;
-  camW.position.set(CAM.pos[0] + ns(T, 53, 97, 131) * 0.002 * rough, CAM.pos[1] + ns(T, 61, 89, 143) * 0.004 * rough, CAM.pos[2]);
-  camW.rotation.set(CAM.pitch + ns(T, 47, 83, 127) * sh, CAM.yaw + (portrait ? -0.05 : 0) + ns(T, 43, 79, 113) * sh * 0.6, CAM.roll - car.ayS * 0.0012 + ns(T, 37, 67, 101) * sh * 0.8);
+  const VW = mode === 'replay' ? RCAMS[rcam] : CAM;      /* the replay can also look from the nose or from over the helmet */
+  camW.position.set(VW.pos[0] + ns(T, 53, 97, 131) * 0.002 * rough, VW.pos[1] + ns(T, 61, 89, 143) * 0.004 * rough, VW.pos[2]);
+  camW.rotation.set(VW.pitch + ns(T, 47, 83, 127) * sh, VW.yaw + (portrait ? -0.05 : 0) + ns(T, 43, 79, 113) * sh * 0.6, VW.roll - car.ayS * 0.0012 + ns(T, 37, 67, 101) * sh * 0.8);
   if (ROLL && mob.on && mob.how === 'tilt') { mob.roll += (clamp(mob.ang, -45, 45) * 0.01745 - mob.roll) * Math.min(1, dt * 20); camW.rotation.z += mob.roll; }      /* the phone turns one way, the picture the other: the horizon stays level in your hands */
   camC.position.copy(camW.position); camC.rotation.copy(camW.rotation);
 
@@ -2263,7 +2275,7 @@ function frame(dtForced) {
     w.hub.rotation.y = car.steer; w.spin.rotation.x = car.spin;
     if (i === 0) { const tb = clamp(car.brk, 0, 1); lampV += (tb - lampV) * Math.min(1, dt * (tb > lampV ? 14 : 5)); const b = lampV;      /* quick to light, slower to fade */
       /* Pro and Champion: the same lamp glows green while the throttle is down (yours in Champion, the car's in Pro), so you can see the pedal you can't feel. Red wins when you brake. */
-      const tg = level >= 1 && !autopilot && (mode === 'run' || mode === 'grid') ? clamp(mode === 'grid' ? gridRev : car.thr, 0, 1) * (1 - b) : 0; brakeLamp.gv = (brakeLamp.gv || 0) + (tg - (brakeLamp.gv || 0)) * Math.min(1, dt * 12); const g = brakeLamp.gv;
+      const tg = level >= 1 && (mode === 'replay' || (!autopilot && (mode === 'run' || mode === 'grid'))) ? clamp(mode === 'grid' ? gridRev : car.thr, 0, 1) * (1 - b) : 0; brakeLamp.gv = (brakeLamp.gv || 0) + (tg - (brakeLamp.gv || 0)) * Math.min(1, dt * 12); const g = brakeLamp.gv;
       brakeLamp.material.color.setRGB(0.16 + 0.84 * b + 0.1 * g, 0.03 + 0.25 * b + 0.87 * g, 0.03 + 0.07 * b + 0.25 * g); brakeHalo.material.color.setRGB(b >= g ? 1 : 0.25, b >= g ? 0.16 : 1, b >= g ? 0.06 : 0.3); brakeHalo.material.opacity = Math.max(0.5 * b * b, 0.3 * g * g); brakeHot.material.opacity = 0.8 * b * b * b; }
     // Suspension. The car is drawn as one rigid body tipped to the road under its middle, so over a twisting crest like Eau Rouge,
     // or leaning in a fast corner, the road under a front wheel falls away from it and the tyre hung in the air. Now each front
@@ -2291,7 +2303,7 @@ function frame(dtForced) {
   camW.getWorldPosition(_v); _v.x += wx * 100; _v.z += wz * 100; _v.y = car.yS + 0.5 + car.slopeS * 100; _v.project(camW);
   passA.uniforms.vp.value.set(clamp(_v.x * 0.5 + 0.5, -0.3, 1.3), clamp(_v.y * 0.5 + 0.5, 0.2, 1.0));
   passA.uniforms.blur.value = 0.03 * sf + 0.3 * Math.pow(sf, 2.2);      // gentle at town speeds, heavy smear flat out
-  { const f = (portrait ? 112 : CAM.fov) + 9 * sf * sf; if (Math.abs(camW.fov - f) > 0.05) { camW.fov = camC.fov = f; camW.updateProjectionMatrix(); camC.updateProjectionMatrix(); } }   // view widens with speed passA.uniforms.shake.value = 0.0012 * rough; passA.uniforms.time.value = T % 50;
+  { const f = (portrait ? 112 : VW.fov) + 9 * sf * sf; if (Math.abs(camW.fov - f) > 0.05) { camW.fov = camC.fov = f; camW.updateProjectionMatrix(); camC.updateProjectionMatrix(); } }   // view widens with speed passA.uniforms.shake.value = 0.0012 * rough; passA.uniforms.time.value = T % 50;
   passB.uniforms.time.value = T;
   { const S = smudge, u3 = passB.uniforms;       /* every so often something lands on the lens, sits for a moment, and the airflow drags it off the edge */
     if (!S.on && (S.force || (mode === 'run' && T > S.next && v > 35 && car.tun < 0.1 && !ENV.rain))) { S.force = false; S.on = true; S.t0 = T;
@@ -2306,10 +2318,9 @@ function frame(dtForced) {
   // render: world, cockpit, composite, tape
   renderer.setClearColor(0x000000, 0);
   if (hand.on && (hand.shed || 0) < 2 && selfie.n++ % (hand.shed ? 6 : 2) === 0) renderSelfie();
-  const tv = mode === 'replay';
-  if (tv) { aimTV(dt); rearG.visible = true; passA.uniforms.blur.value = 0.012; passA.uniforms.vp.value.set(0.5, 0.5); passA.uniforms.shake.value = 0; passA.uniforms.ghost.value = 0.12; passB.uniforms.soft.value = 0.3; passK.uniforms.amt.value = 0.4; }
+  rearG.visible = mode === 'replay' && rcam === 2;      /* from over the helmet you can see the back of the car, which the driver never does */
   reflU.uReflOn.value = 0;
-  if (!tv && rtR && rainU.uRain.value > 0.3) {
+  if (rtR && rainU.uRain.value > 0.3) {
     if (!roadMeshes) { roadMeshes = []; W.traverse(o => { if (o.material === mRoad) roadMeshes.push(o); }); }
     const y0 = car.yS; camW.updateMatrixWorld(); camW.getWorldPosition(_v); const d = new V3(); camW.getWorldDirection(d); const up = new V3(0, 1, 0).applyQuaternion(camW.getWorldQuaternion(new THREE.Quaternion()));
     camM.position.set(_v.x, 2 * y0 - _v.y, _v.z); camM.up.set(up.x, -up.y, up.z); camM.lookAt(_v.x + d.x * 10, 2 * y0 - (_v.y + d.y * 10), _v.z + d.z * 10);
@@ -2320,9 +2331,9 @@ function frame(dtForced) {
     renderer.setRenderTarget(rtR); renderer.render(W, camM);
     roadMeshes.forEach(m => m.visible = true); rainMesh.visible = rv; renderer.clippingPlanes = []; reflU.uReflOn.value = 1;
   }
-  renderer.setRenderTarget(rtW); renderer.render(W, tv ? camRW : camW);
-  renderer.setRenderTarget(rtC); renderer.render(C, tv ? camRC : camC);
-  if (tv) rearG.visible = false;
+  renderer.setRenderTarget(rtW); renderer.render(W, camW);
+  renderer.setRenderTarget(rtC); renderer.render(C, camC);
+  rearG.visible = false;
   passA.uniforms.tW.value = rtW.texture; passA.uniforms.tC.value = rtC.texture; passA.uniforms.tP.value = rtP.texture;
   quad.material = passA; renderer.setRenderTarget(rtM); renderer.render(quadScene, quadCam);
   passK.uniforms.t.value = rtM.texture; quad.material = passK; renderer.setRenderTarget(rtK); renderer.render(quadScene, quadCam);
@@ -2337,7 +2348,7 @@ function frame(dtForced) {
   $('lap').textContent = 'LAP ' + fmt(lap.t);
   $('last').textContent = board.length ? 'P1 ' + fmt(board[0].t) : 'NO TIMES YET';
   if (flashT > 0) { flashT -= dt; if (flashT <= 0) $('flash').style.display = 'none'; }
-  $('auto').textContent = autopilot ? 'AUTOPILOT' : 'BEGINNER · PACE ' + Math.round(easyPace * 100) + '%'; $('auto').style.display = (autopilot || easy) && started && mode !== 'done' ? 'block' : 'none';
+  $('auto').textContent = autopilot ? 'AUTOPILOT' : 'BEGINNER · PACE ' + Math.round(easyPace * 100) + '%'; $('auto').style.display = (autopilot || easy) && started && mode !== 'done' && mode !== 'replay' ? 'block' : 'none';
   mapC.clearRect(0, 0, 130, 130); mapC.drawImage(mapBase.c, 0, 0);
   for (const rv of rivals) { const [x, y] = mapBase.f(rv.mesh.position.x, rv.mesh.position.z); mapC.fillStyle = '#fff'; mapC.fillRect(x - 2, y - 2, 4, 4); }
   { const [x, y] = mapBase.f(car.x, car.z); mapC.fillStyle = '#ff3b3b'; mapC.fillRect(x - 3, y - 3, 6, 6); }
@@ -2426,7 +2437,7 @@ $('start').addEventListener('click', ev => {
 });
 
 // handle for testing and for scripted B-roll
-window.G = { get level() { return level; }, setLevel, mob, mobHow, fw, startState, smudge, brakeLamp, speedProfile, PROFX, DS, get easyPace() { return easyPace; }, set steerOnly(v) { steerOnly = v; }, diag, note, watchHands, phone, pairPhone, closePhone, startReplay, endReplay, TVCAMS, set lastRec(v) { lastRec = v; }, get rT() { return rT; }, applyEnv, setDaily, CONDS, get ENV() { return ENV; }, get daily() { return daily; }, packLap, unpackLap, get rival() { return rival; }, set rival(v) { rival = v; showDare(); }, get mine() { return mine; }, startCheck, hc, get checking() { return checking; }, get ghost() { return ghost; }, set ghost(v) { ghost = v; }, ghostCar, makeCard, shot, progress, selfie, renderSelfie, rearG, camSC, camSW, get gridRev() { return gridRev; }, seg, startSeg, onSeg, paintBackdrop, beep, face, onFace, startFace, drawDriver, snd, car, setEasy: v => setLevel(v ? 0 : 2), get easy() { return easy; }, hand, onHands, get feel() { return feel; }, toGrid, startPreview, refl, SECTOR_END, get secRows() { return secRows; }, finish, set usedAuto(v) { usedAuto = v; }, get mode() { return mode; }, get board() { return board; }, P, Y, K, tun, city, nearIdx, iTun0, iTun1, iCity0, set portrait(v) { portrait = v; resize(); }, lap, frame, placeOnTrack, CAM, passB, set auto(v) { autopilot = v; }, get auto() { return autopilot; }, N, PROF, TRACK_LEN };
+window.G = { get level() { return level; }, setLevel, mob, mobHow, fw, startState, smudge, brakeLamp, speedProfile, PROFX, DS, get easyPace() { return easyPace; }, set steerOnly(v) { steerOnly = v; }, diag, note, watchHands, phone, pairPhone, closePhone, startReplay, endReplay, RCAMS, get rcam() { return rcam; }, set rcam(v) { rcam = v; rcamT = -1e9; }, get lastRec() { return lastRec; }, set lastRec(v) { lastRec = v; }, set lastLap(v) { lastLap = v; }, get rT() { return rT; }, applyEnv, setDaily, CONDS, get ENV() { return ENV; }, get daily() { return daily; }, packLap, unpackLap, get rival() { return rival; }, set rival(v) { rival = v; showDare(); }, get mine() { return mine; }, startCheck, hc, get checking() { return checking; }, get ghost() { return ghost; }, set ghost(v) { ghost = v; }, ghostCar, makeCard, shot, progress, selfie, renderSelfie, rearG, camSC, camSW, get gridRev() { return gridRev; }, seg, startSeg, onSeg, paintBackdrop, beep, face, onFace, startFace, drawDriver, snd, car, setEasy: v => setLevel(v ? 0 : 2), get easy() { return easy; }, hand, onHands, get feel() { return feel; }, toGrid, startPreview, refl, SECTOR_END, get secRows() { return secRows; }, finish, set usedAuto(v) { usedAuto = v; }, get mode() { return mode; }, set mode(v) { mode = v; }, get board() { return board; }, P, Y, K, tun, city, nearIdx, iTun0, iTun1, iCity0, set portrait(v) { portrait = v; resize(); }, lap, frame, placeOnTrack, CAM, passB, set auto(v) { autopilot = v; }, get auto() { return autopilot; }, N, PROF, TRACK_LEN };
 })();
 </script>
 </body>

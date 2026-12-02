@@ -1514,3 +1514,14 @@ James: "if folks are visiting just on their phone is a way for them to add to ho
 - The icons are in icons/ and served by the game at /api/icon-192 and /api/icon-512; the manifest is at /api/manifest.
 - Checked in a simulated phone: the button, the guide at two phone sizes, the finish offer's layout, and INSTALL with a stand-in for Chrome's prompt. The manifest and icons answer on the live site. Not yet tried on a real iPhone or a real Android phone, so two things are open: whether the Share step matches the newest Safari, and whether Chrome offers the install.
 - Live: https://golden-lap.space.fast/ (v99).
+
+### The replay, from the driver's seat (2 Dec, v100)
+James, with a screenshot of the old trackside replay: "also the watch reply is kinda crappy - any ideas? a different approach or smth? i want the graphics to be like the game ideally". Mockup first (mobile-mockups/replay-mockup.jpg), then "Build the replay".
+- The replay now runs through the game's own onboard camera, so it looks like the game. The sixteen trackside cameras are gone.
+- The lap now records what the driver did as well as where the car went: steering, throttle, brake, speed and tyre slip, twenty times a second. In the replay the wheel turns, the lamp lights, the head leans and the engine sounds as they did on the lap.
+- Television graphics sit on top: REPLAY and the camera's name, the driver's name, the part of the circuit, how the lap was driven, the lap clock, the three sector times as they are set, speed, gear, and a four-block bar that is green for throttle and red for brake.
+- Two more cameras on the car cut in for a few seconds at a time: NOSE when flat out, OVER THE HELMET in the slow corners. The lap starts and ends onboard. On the test lap the onboard camera had 74% of the time.
+- Fixed: the AUTOPILOT label showed during the replay. Fixed: stray characters after the name ("JAMIE M‹‹‹"); the name is now cleaned before it is shown.
+- The ghost saved on the device still holds only the car's place, so it is no bigger than before.
+- Checked in a test browser at laptop and phone size with a lap driven by the autopilot and recorded the same way the game records: all three cameras, the graphics, the camera cuts across a whole lap, and Enter to go back. Not yet seen after a lap driven by a person, and the sound was not listened to.
+- Live: https://golden-lap.space.fast/ (v100).
