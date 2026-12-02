@@ -144,8 +144,19 @@
   @media (max-width: 900px) { body:not(.mob) #start > .sgrid { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; row-gap: 28px; align-content: start; } body:not(.mob) .sl { padding-right: 0; } body:not(.mob) .sr { border-left: 0; border-top: 1px solid rgba(255,255,255,.22); padding: 26px 0 0; }
     body:not(.mob) #start h1 { margin-bottom: 28px; } body:not(.mob) #start h2 { font-size: 26px; } body:not(.mob) #qhelp { margin-left: 0; } }
   /* ---------- a phone on its own ---------- */
-  #mob, #mrot, #smob, #mgo, #mfull, #mdbg { display: none; }
-  #mfull { font-size: 12px; color: #ddd; margin: 2px 0 0; } #mdbg { position: fixed; left: 50%; top: 2px; transform: translateX(-50%); z-index: 30; margin: 0; padding: 3px 8px; background: rgba(0,0,0,.75); color: #cfe; font: 10px Menlo, monospace; pointer-events: none; }
+  #mob, #mrot, #smob, #mgo, #mdbg, #fsg, #fso, .fsb { display: none; }
+  /* Full screen on a phone (v99): a button beside START, a three-picture guide for iPhones, and the same offer once after the first lap. */
+  body.mob .gorow { display: flex; justify-content: center; align-items: stretch; gap: 10px; margin: 4px 0 6px; } body.mob .gorow #gobtn { margin: 0; }
+  body.mob .fsb.show { display: inline-flex; align-items: center; gap: 8px; padding: 0 14px; border: 2px solid #fff; color: #fff; background: rgba(0,0,0,.35); font: 700 13px "Courier New", monospace; letter-spacing: 2px; cursor: pointer; white-space: nowrap; }
+  .fsb svg { width: 16px; height: 16px; flex: none; }
+  body.mob #fso.show { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 10px 0 0; padding: 8px 10px 8px 14px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.06); text-align: left; font-size: 12px; color: #ddd; }
+  #fso b { display: block; color: #fff; font-size: 13px; } body.mob #fso .fsb.show { padding: 8px 12px; }
+  #fsg.show { display: flex; position: fixed; inset: 0; z-index: 19; background: rgba(8,8,10,.94); color: #fff; align-items: center; justify-content: center; text-align: center; font: 13px/1.35 "Courier New", monospace; }
+  #fsg .fin { width: min(720px, 94vw); padding: 0 max(0px, env(safe-area-inset-left)); } #fsg h3 { margin: 0 0 3px; font-size: 20px; letter-spacing: 2px; } #fsg p { margin: 0; color: #bbb; } #fssub { margin-bottom: 14px !important; } #fsfoot { margin-top: 12px !important; font-size: 12px; }
+  .fss { display: flex; gap: 10px; } .fss > div { flex: 1; min-width: 0; border: 1px solid rgba(255,255,255,.3); padding: 10px 8px 11px; display: flex; flex-direction: column; align-items: center; gap: 7px; }
+  .fss i { font-style: normal; font-weight: 700; width: 22px; height: 22px; line-height: 20px; border-radius: 50%; border: 1px solid rgba(255,255,255,.5); box-sizing: border-box; } .fss svg, .fss img { width: 42px; height: 42px; } .fss img { border-radius: 10px; border: 1px solid #555; } .fss b { color: #fff; }
+  #fsx { position: absolute; right: max(18px, env(safe-area-inset-right)); top: 14px; padding: 6px 12px; border: 1px solid rgba(255,255,255,.4); color: #ddd; font-weight: 700; cursor: pointer; }
+  #mdbg { position: fixed; left: 50%; top: 2px; transform: translateX(-50%); z-index: 30; margin: 0; padding: 3px 8px; background: rgba(0,0,0,.75); color: #cfe; font: 10px Menlo, monospace; pointer-events: none; }
   #start.s-mob #smob, #start.s-mob #sgo { display: block; } body.mob .sfoot { justify-content: center; }
   body.mob { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
   body.mob #hud { font-size: 13px; } body.mob #hud .big { font-size: 28px; } body.mob #rev { width: 120px; height: 6px; }
@@ -211,6 +222,16 @@
 <div id="flash"></div>
 <div id="mob"><span id="mL">&#9664;</span><span id="mR">&#9654;</span><span id="mPL"><i>HOLD TO BRAKE</i></span><span id="mPR"><i>HOLD TO GO</i></span><span id="mG">GAS</span><span id="mB">BRAKE</span><span id="mctr">CENTRE</span><span id="mhint">TOUCH ANYWHERE TO BRAKE</span></div>
 <pre id="mdbg"></pre>
+<div id="fsg"><div class="fin">
+  <span id="fsx">CLOSE</span>
+  <h3>PLAY FULL SCREEN</h3><p id="fssub">Add Golden Lap to your Home Screen. It takes ten seconds.</p>
+  <div class="fss">
+    <div><i>1</i><svg viewBox="0 0 48 48"><path d="M24 30V7M15 15l9-9 9 9M16 21h-5v20h26V21h-5" fill="none" stroke="#4aa3ff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tap <b>Share</b> in Safari's toolbar</span></div>
+    <div><i>2</i><svg viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="32" rx="8" fill="none" stroke="#fff" stroke-width="3.2"/><path d="M24 16v16M16 24h16" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg><span>Scroll down and tap <b>Add to Home Screen</b></span></div>
+    <div><i>3</i><img id="fsicon" alt=""><span>Open <b>Golden Lap</b> from your Home Screen</span></div>
+  </div>
+  <p id="fsfoot">No Share button? Tap &middot;&middot;&middot; first.</p>
+</div></div>
 <div id="mrot"><div><b>&#8635;</b>Turn your phone sideways</div></div>
 <pre id="dbg"></pre>
 <div id="panel"><div class="in">
@@ -220,6 +241,7 @@
   <p id="pbcap"></p><table id="pb"></table>
   <div id="pn">Name <input id="name" maxlength="12" autocomplete="off"> <small>Enter to post your time and go again</small></div>
   <div id="pc"><span id="rpbtn">Watch replay</span> <span id="savebtn">Save picture</span> <span id="chbtn">Challenge a friend</span> <span id="mgo">GO AGAIN</span><input id="chlink" readonly><br><small id="ghostmsg"></small></div>
+  <div id="fso"><span><b>Better with no browser bars.</b>Play it full screen next time.</span><span id="fsbtn2" class="fsb"></span></div>
   <div id="pa"><small>Autopilot was used, so this lap is not on the board. Press R to go again.</small></div>
 </div></div>
 <div id="start"><div class="sgrid">
@@ -243,8 +265,7 @@
     <div id="smob" class="spane"><p class="modes"><span id="mTilt"><b>TILT</b><small>Hold it like a wheel</small></span><span id="mThumb"><b>THUMBS</b><small>Buttons on the screen</small></span></p></div>
     <div id="sgo">
       <p class="modes"><span id="modeB"><b>BEGINNER</b><small>You steer. That's it.</small></span><span id="modeP"><b>PRO</b><small>You brake too. Faster.</small></span><span id="modeF"><b>CHAMPION</b><small>Throttle too. All yours.</small></span></p>
-      <p><span id="gobtn">START</span></p>
-      <p id="mfull">Full screen: tap <b>Share</b>, then <b>Add to Home Screen</b>. Open Golden Lap from there.</p>
+      <p class="gorow"><span id="gobtn">START</span><span id="fsbtn" class="fsb"></span></p>
     </div>
     <p id="handmsg"></p>
     <p id="dayhint"></p>
@@ -2094,7 +2115,7 @@ function finish() {
   if (!usedAuto && secRows.length === 3) { pb = pb && pb.sec ? pb : { sec: [1e9, 1e9, 1e9] }; pb.sec = pb.sec.map((v, k) => Math.min(v, secRows[k].sec)); try { localStorage.setItem('goldenlap.pb6', JSON.stringify(pb)); } catch (e) {} }
   $('cap').style.display = 'none';
   lap.last = lap.t; mode = 'done'; autopilot = true;
-  $('pt').textContent = fmt(lap.last); $('panel').style.display = 'flex';
+  $('pt').textContent = fmt(lap.last); $('panel').style.display = 'flex'; fullOffer();
   $('pn').style.display = usedAuto ? 'none' : ''; $('pa').style.display = usedAuto ? '' : 'none';
   dayLabels(); $('pwx').innerHTML = $('wx').innerHTML; $('ptoday').innerHTML = $('todayline').innerHTML;      /* the week's weather and the board, so you can see what's next without going back to the start screen */
   $('pbcap').textContent = daily ? `TODAY'S BOARD · ${WXN[todayKey()].toUpperCase()}` : 'ALL TIME · DRY';
@@ -2327,6 +2348,7 @@ loop();
 
 $('prev').addEventListener('click', e => { e.stopPropagation(); startPreview(); });
 [$('modeB'), $('modeP'), $('modeF')].forEach((el, n) => el.addEventListener('click', e => { e.stopPropagation(); setLevel(n); })); setLevel(level);
+let fullOffer = () => {};
 let useHands = true; try { useHands = localStorage.getItem('goldenlap.ctl') !== 'keys'; } catch (e) {}
 function setCtl(h) { useHands = h; try { localStorage.setItem('goldenlap.ctl', h ? 'hands' : 'keys'); } catch (e) {}
   $('ctlhint').innerHTML = h ? 'Hold your hands up like a steering wheel. Tilt to steer, clench your fists to brake.' : '<b>Arrows</b> or <b>WASD</b> to drive, <b>Space</b> to brake.'; }
@@ -2359,9 +2381,23 @@ if (MOB) { document.body.classList.add('mob'); mobHow(mob.how);
     const ic = document.createElement('canvas'); ic.width = ic.height = 180; const g = ic.getContext('2d');
     g.fillStyle = '#15171a'; g.fillRect(0, 0, 180, 180); g.fillStyle = '#f3e36b'; g.font = '700 64px "Courier New", monospace'; g.textAlign = 'center'; g.fillText('GL', 90, 92);
     for (let i = 0; i < 9; i++) for (let j = 0; j < 2; j++) { g.fillStyle = (i + j) % 2 ? '#f3e6c8' : '#1a1a1a'; g.fillRect(9 + i * 18, 122 + j * 14, 18, 14); }
-    head('link', { rel: 'apple-touch-icon', href: ic.toDataURL('image/png') });
-    const ios = /iPhone|iPod/.test(navigator.userAgent), home = navigator.standalone || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
-    if (ios && !home) $('mfull').style.display = 'block'; }
+    head('link', { rel: 'apple-touch-icon', href: ic.toDataURL('image/png') }); head('link', { rel: 'manifest', href: '/api/manifest' }); $('fsicon').src = ic.toDataURL('image/png');
+    // Two ways to the home screen. An iPhone can only be shown how (FULL SCREEN opens the guide). Chrome on Android hands over an install prompt, so INSTALL is one tap.
+    const ua = navigator.userAgent, ios = /iPhone|iPod/.test(ua) || /[?&]ios=1/.test(location.search), home = navigator.standalone || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
+    const inApp = /Instagram|FBAN|FBAV|FB_IAB|Twitter|Line\/|LinkedInApp|Snapchat|TikTok|musical_ly|GSA\//.test(ua);      // a browser inside another app has no Add to Home Screen
+    const FULL = '<svg viewBox="0 0 20 20"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>', DOWN = '<svg viewBox="0 0 20 20"><path d="M10 2v11M5 9l5 5 5-5M3 18h14" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    let kind = ios && !home ? 'guide' : '', prompt = null;
+    const paint = () => { $('fsbtn').innerHTML = kind === 'install' ? DOWN + 'INSTALL' : FULL + 'FULL SCREEN'; $('fsbtn2').innerHTML = kind === 'install' ? DOWN + 'INSTALL' : FULL + 'SHOW ME HOW';
+      $('fsbtn').classList.toggle('show', !!kind); $('fsbtn2').classList.toggle('show', !!kind); if (!kind) $('fso').classList.remove('show'); };
+    const act = e => { e.stopPropagation(); e.preventDefault(); if (kind === 'install' && prompt) { const p = prompt; prompt = null; p.prompt(); if (p.userChoice) p.userChoice.then(c => { if (c && c.outcome === 'accepted') { kind = ''; paint(); } else prompt = p; }).catch(() => {}); } else if (kind === 'guide') $('fsg').classList.add('show'); };
+    $('fsbtn').addEventListener('click', act); $('fsbtn2').addEventListener('click', act);
+    $('fsx').addEventListener('click', e => { e.stopPropagation(); $('fsg').classList.remove('show'); }); $('fsg').addEventListener('click', e => { e.stopPropagation(); if (e.target === $('fsg')) $('fsg').classList.remove('show'); });
+    if (inApp) { $('fssub').textContent = 'First open this page in Safari: tap the menu, then Open in Safari or Open in browser.'; $('fsfoot').textContent = 'Then, in Safari:'; $('fsfoot').parentNode.insertBefore($('fsfoot'), $('fsfoot').previousElementSibling); }
+    addEventListener('beforeinstallprompt', e => { e.preventDefault(); prompt = e; if (!home) { kind = 'install'; paint(); } });
+    addEventListener('appinstalled', () => { kind = ''; prompt = null; paint(); });
+    paint();
+    // after a lap is when someone is most likely to bother: offer it once on the finish screen
+    fullOffer = () => { let seen = false; try { seen = localStorage.getItem('goldenlap.fso') === '1'; } catch (e) {} const on = !!kind && !seen; $('fso').classList.toggle('show', on); if (on) try { localStorage.setItem('goldenlap.fso', '1'); } catch (e) {} }; }
   if (/[?&]dbg=1/.test(location.search)) { const d = $('mdbg'); d.style.display = 'block';
     setInterval(() => { d.textContent = `${mob.how} on:${mob.on ? 1 : 0} events:${mob.n || 0} g:${(mob.gx || 0).toFixed(1)},${(mob.gy || 0).toFixed(1)} turn:${mob.ang.toFixed(1)} level:${(mob.roll * 57.3).toFixed(1)} steer:${mob.target.toFixed(2)} flat:${mob.flat ? 1 : 0}`; }, 150); }
   $('mTilt').addEventListener('click', e => { e.stopPropagation(); mobHow('tilt'); }); $('mThumb').addEventListener('click', e => { e.stopPropagation(); mobHow('thumbs'); });

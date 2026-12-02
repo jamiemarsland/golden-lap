@@ -1825,7 +1825,7 @@ function finish() {
   if (!usedAuto && secRows.length === 3) { pb = pb && pb.sec ? pb : { sec: [1e9, 1e9, 1e9] }; pb.sec = pb.sec.map((v, k) => Math.min(v, secRows[k].sec)); try { localStorage.setItem('goldenlap.pb6', JSON.stringify(pb)); } catch (e) {} }
   $('cap').style.display = 'none';
   lap.last = lap.t; mode = 'done'; autopilot = true;
-  $('pt').textContent = fmt(lap.last); $('panel').style.display = 'flex';
+  $('pt').textContent = fmt(lap.last); $('panel').style.display = 'flex'; fullOffer();
   $('pn').style.display = usedAuto ? 'none' : ''; $('pa').style.display = usedAuto ? '' : 'none';
   dayLabels(); $('pwx').innerHTML = $('wx').innerHTML; $('ptoday').innerHTML = $('todayline').innerHTML;      /* the week's weather and the board, so you can see what's next without going back to the start screen */
   $('pbcap').textContent = daily ? `TODAY'S BOARD · ${WXN[todayKey()].toUpperCase()}` : 'ALL TIME · DRY';
@@ -2058,6 +2058,7 @@ loop();
 
 $('prev').addEventListener('click', e => { e.stopPropagation(); startPreview(); });
 [$('modeB'), $('modeP'), $('modeF')].forEach((el, n) => el.addEventListener('click', e => { e.stopPropagation(); setLevel(n); })); setLevel(level);
+let fullOffer = () => {};
 let useHands = true; try { useHands = localStorage.getItem('goldenlap.ctl') !== 'keys'; } catch (e) {}
 function setCtl(h) { useHands = h; try { localStorage.setItem('goldenlap.ctl', h ? 'hands' : 'keys'); } catch (e) {}
   $('ctlhint').innerHTML = h ? 'Hold your hands up like a steering wheel. Tilt to steer, clench your fists to brake.' : '<b>Arrows</b> or <b>WASD</b> to drive, <b>Space</b> to brake.'; }
@@ -2090,9 +2091,23 @@ if (MOB) { document.body.classList.add('mob'); mobHow(mob.how);
     const ic = document.createElement('canvas'); ic.width = ic.height = 180; const g = ic.getContext('2d');
     g.fillStyle = '#15171a'; g.fillRect(0, 0, 180, 180); g.fillStyle = '#f3e36b'; g.font = '700 64px "Courier New", monospace'; g.textAlign = 'center'; g.fillText('GL', 90, 92);
     for (let i = 0; i < 9; i++) for (let j = 0; j < 2; j++) { g.fillStyle = (i + j) % 2 ? '#f3e6c8' : '#1a1a1a'; g.fillRect(9 + i * 18, 122 + j * 14, 18, 14); }
-    head('link', { rel: 'apple-touch-icon', href: ic.toDataURL('image/png') });
-    const ios = /iPhone|iPod/.test(navigator.userAgent), home = navigator.standalone || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
-    if (ios && !home) $('mfull').style.display = 'block'; }
+    head('link', { rel: 'apple-touch-icon', href: ic.toDataURL('image/png') }); head('link', { rel: 'manifest', href: '/api/manifest' }); $('fsicon').src = ic.toDataURL('image/png');
+    // Two ways to the home screen. An iPhone can only be shown how (FULL SCREEN opens the guide). Chrome on Android hands over an install prompt, so INSTALL is one tap.
+    const ua = navigator.userAgent, ios = /iPhone|iPod/.test(ua) || /[?&]ios=1/.test(location.search), home = navigator.standalone || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
+    const inApp = /Instagram|FBAN|FBAV|FB_IAB|Twitter|Line\/|LinkedInApp|Snapchat|TikTok|musical_ly|GSA\//.test(ua);      // a browser inside another app has no Add to Home Screen
+    const FULL = '<svg viewBox="0 0 20 20"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>', DOWN = '<svg viewBox="0 0 20 20"><path d="M10 2v11M5 9l5 5 5-5M3 18h14" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    let kind = ios && !home ? 'guide' : '', prompt = null;
+    const paint = () => { $('fsbtn').innerHTML = kind === 'install' ? DOWN + 'INSTALL' : FULL + 'FULL SCREEN'; $('fsbtn2').innerHTML = kind === 'install' ? DOWN + 'INSTALL' : FULL + 'SHOW ME HOW';
+      $('fsbtn').classList.toggle('show', !!kind); $('fsbtn2').classList.toggle('show', !!kind); if (!kind) $('fso').classList.remove('show'); };
+    const act = e => { e.stopPropagation(); e.preventDefault(); if (kind === 'install' && prompt) { const p = prompt; prompt = null; p.prompt(); if (p.userChoice) p.userChoice.then(c => { if (c && c.outcome === 'accepted') { kind = ''; paint(); } else prompt = p; }).catch(() => {}); } else if (kind === 'guide') $('fsg').classList.add('show'); };
+    $('fsbtn').addEventListener('click', act); $('fsbtn2').addEventListener('click', act);
+    $('fsx').addEventListener('click', e => { e.stopPropagation(); $('fsg').classList.remove('show'); }); $('fsg').addEventListener('click', e => { e.stopPropagation(); if (e.target === $('fsg')) $('fsg').classList.remove('show'); });
+    if (inApp) { $('fssub').textContent = 'First open this page in Safari: tap the menu, then Open in Safari or Open in browser.'; $('fsfoot').textContent = 'Then, in Safari:'; $('fsfoot').parentNode.insertBefore($('fsfoot'), $('fsfoot').previousElementSibling); }
+    addEventListener('beforeinstallprompt', e => { e.preventDefault(); prompt = e; if (!home) { kind = 'install'; paint(); } });
+    addEventListener('appinstalled', () => { kind = ''; prompt = null; paint(); });
+    paint();
+    // after a lap is when someone is most likely to bother: offer it once on the finish screen
+    fullOffer = () => { let seen = false; try { seen = localStorage.getItem('goldenlap.fso') === '1'; } catch (e) {} const on = !!kind && !seen; $('fso').classList.toggle('show', on); if (on) try { localStorage.setItem('goldenlap.fso', '1'); } catch (e) {} }; }
   if (/[?&]dbg=1/.test(location.search)) { const d = $('mdbg'); d.style.display = 'block';
     setInterval(() => { d.textContent = `${mob.how} on:${mob.on ? 1 : 0} events:${mob.n || 0} g:${(mob.gx || 0).toFixed(1)},${(mob.gy || 0).toFixed(1)} turn:${mob.ang.toFixed(1)} level:${(mob.roll * 57.3).toFixed(1)} steer:${mob.target.toFixed(2)} flat:${mob.flat ? 1 : 0}`; }, 150); }
   $('mTilt').addEventListener('click', e => { e.stopPropagation(); mobHow('tilt'); }); $('mThumb').addEventListener('click', e => { e.stopPropagation(); mobHow('thumbs'); });

@@ -1502,3 +1502,15 @@ James: "Can you write a paper with mockups on how we might make this cleaner", t
 - Under 900 px wide the right half drops below the left. A phone on its own keeps its old start screen.
 - Checked in a test browser at 1280, 1440 and 800 wide, the keyboard and practice states, and a phone-sized screen, with a sample board. The phone-connected state was checked by forcing it, since the test has no phone. Not yet seen with a real phone paired.
 - Live: https://golden-lap.space.fast/ (v98).
+
+### Getting people to full screen on a phone (2 Dec, v99)
+James: "if folks are visiting just on their phone is a way for them to add to home screen more easily - its so much better when its full screen on the phone". Mockup first (mobile-mockups/fullscreen-mockup.jpg), then "Full screen first".
+- An iPhone can't be sent to the Home Screen by a web page: the person has to tap Share, then Add to Home Screen. So the job on iPhone is to make that hard to miss.
+- iPhone: a FULL SCREEN button now sits beside START, in place of the small grey line. It opens three pictures: tap Share, tap Add to Home Screen, open Golden Lap from the Home Screen. The third picture is the game's own icon.
+- iPhone: the same offer shows once on the finish screen after a lap ("Better with no browser bars"), with a SHOW ME HOW button.
+- Inside another app's browser (Instagram, X and the like) there is no Add to Home Screen, so the guide first says to open the page in Safari.
+- Android: the game now has a manifest and icons, so Chrome can offer a real install. When it does, an INSTALL button shows beside START: one tap, one confirm. START already went full screen on Android.
+- None of this shows once the game has been added, or on a computer.
+- The icons are in icons/ and served by the game at /api/icon-192 and /api/icon-512; the manifest is at /api/manifest.
+- Checked in a simulated phone: the button, the guide at two phone sizes, the finish offer's layout, and INSTALL with a stand-in for Chrome's prompt. The manifest and icons answer on the live site. Not yet tried on a real iPhone or a real Android phone, so two things are open: whether the Share step matches the newest Safari, and whether Chrome offers the install.
+- Live: https://golden-lap.space.fast/ (v99).
