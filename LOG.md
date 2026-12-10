@@ -1546,4 +1546,4 @@ On this branch, the two dusk weathers (DUSK and RAINY DUSK) get:
 
 The other weathers are unchanged, and going back to them restores the normal light. Nothing is built until a dusk weather is first chosen.
 
-Tested in a test browser on autopilot laps in both dusk weathers and switching back to dry, with no errors. Not tested: a phone, the frame rate, the tunnel and city sections, the replay and the finish card. Left out on purpose: the verge grass and the reflective bodywork from the mockup, which cost the most and showed the least under the tape look.
+Tested in a test browser on autopilot laps in both dusk weathers and switching back to dry, with no errors. Checked afterwards, in a test browser: the tunnel (no lamps inside, its own lights as before), the city section in both dusk weathers, the phone-sized layout, and the finish panel. The frame rate held at 60 on a laptop, the same as in the dry. Not tested: a real phone, the replay (an autopilot lap has none) and the finish card. Left out on purpose: the verge grass and the reflective bodywork from the mockup, which cost the most and showed the least under the tape look.
