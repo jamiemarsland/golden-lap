@@ -1525,3 +1525,9 @@ James, with a screenshot of the old trackside replay: "also the watch reply is k
 - The ghost saved on the device still holds only the car's place, so it is no bigger than before.
 - Checked in a test browser at laptop and phone size with a lap driven by the autopilot and recorded the same way the game records: all three cameras, the graphics, the camera cuts across a whole lap, and Enter to go back. Not yet seen after a lap driven by a person, and the sound was not listened to.
 - Live: https://golden-lap.space.fast/ (v100).
+
+### Tried and dropped: a TV broadcast look (6 to 10 Dec)
+
+James: "id like to start a branch experiment to see if we can create another version with tv type graphics". On a branch, `tv-graphics`, the tape look was swapped for a clean picture, a camera above the helmet and a broadcast timing card, then a halo, stronger drops on the lens and tyre spray. He compared it with an F1 game built in Unreal Engine: "i wanted to try and match the quality, which we are miles away from". Then: "i dont like this branch ... lets stcik with what we have live".
+
+Nothing from the branch is in the game. What the comparison showed: the tape look is what makes this game's simple models work; a clean picture only shows how simple they are. Matching that clip would need shadows, reflective materials and a detailed car model brought in from outside.
