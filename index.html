@@ -418,7 +418,7 @@ const W = new THREE.Scene();           // world
 W.background = new THREE.Color(SKY);
 W.fog = new THREE.FogExp2(HAZE, 0.0017);
 const C = new THREE.Scene();           // cockpit, drawn over the world
-W.add(new THREE.HemisphereLight(0xffffff, 0x556644, 0.95));
+const hemiW = new THREE.HemisphereLight(0xffffff, 0x556644, 0.95); W.add(hemiW);
 // ---------- today's lap: the same circuit under a different sky each day ----------
 // tint is applied to the finished picture, so every surface darkens together whatever it is made of.
 const CONDS = {
@@ -426,8 +426,10 @@ const CONDS = {
   golden:   { name: 'GOLDEN HOUR',  sky: 0xf7deaa, haze: 0xf0c486, fog: 0.0026, sun: 0xffb060, tint: [1.07, 0.97, 0.8],  rain: 0, grip: 1,    pace: 1,    road: 0xffecd2, expo: 1.06 },
   rain:     { name: 'RAIN',         sky: 0xb7bdc5, haze: 0xb2bac3, fog: 0.0045, sun: 0xdfe6f0, tint: [0.9, 0.95, 1.03],  rain: 1, grip: 0.8,  pace: 0.86, road: 0x858b96, expo: 0.95 },
   fog:      { name: 'FOG',          sky: 0xdcdedd, haze: 0xd9dcda, fog: 0.012,  sun: 0xffffff, tint: [1, 1, 1],          rain: 0, grip: 0.96, pace: 0.97, road: 0xe2e2e2, expo: 1 },
-  dusk:     { name: 'DUSK',         sky: 0x8a86ad, haze: 0xd39a7e, fog: 0.0028, sun: 0xff9a6a, tint: [0.86, 0.72, 0.84], rain: 0, grip: 1,    pace: 1,    road: 0xc6bccb, expo: 1 },
-  raindusk: { name: 'RAINY DUSK',   sky: 0x5d6280, haze: 0x7f8196, fog: 0.0048, sun: 0xc9b0c0, tint: [0.74, 0.76, 0.9],  rain: 1, grip: 0.8,  pace: 0.86, road: 0x767a8a, expo: 0.95 },
+  dusk:     { name: 'DUSK',         sky: 0x8a86ad, haze: 0xd39a7e, fog: 0.0028, sun: 0xff9a6a, tint: [0.86, 0.72, 0.84], rain: 0, grip: 1,    pace: 1,    road: 0xc6bccb, expo: 1,
+              lamp: { top: 0x2a2350, hemi: 0.78, hc: 0xffffff, hg: 0x556644, sun: 0.42, hemiC: 0.8, sunC: 0.45, storm: false } },
+  raindusk: { name: 'RAINY DUSK',   sky: 0x566585, haze: 0x6b7c98, fog: 0.0058, sun: 0x9fb0d8, tint: [0.86, 0.9, 1.0],   rain: 1, grip: 0.8,  pace: 0.86, road: 0x6c7282, expo: 1.12,
+              lamp: { top: 0x141b2c, hemi: 0.3, hc: 0x8fa2cc, hg: 0x3a4660, sun: 0.22, hemiC: 0.6, sunC: 0.3, storm: true } },
 };
 const DAILY = ['golden', 'rain', 'fog', 'dusk', 'raindusk'];
 let ENV = CONDS.dry, envKey = 'dry', mRoad = null;
@@ -2149,6 +2151,65 @@ drawTop(); setInterval(() => { if (mode !== 'run') refreshBoard(); }, 30000);   
 
 // ---------- main loop ----------
 let T = 0, acc = 0, lastNow = performance.now();
+// ---------- dusk: a painted sky, street lamps and red barrier lights ----------
+// Only in the two dusk weathers. Everything is built the first time one of them is chosen.
+const dusk = { key: null, grp: null, lamps: [], skies: {}, pl: null };
+function duskSky(storm) {      // sky, cloud, four ranges of hills fading into mist, the lights of a far town
+  const t = tex(2048, 512, (g, w, h) => { const hz = h * 0.6, u = w / 4096; let rs = storm ? 11 : 29; const r = () => (rs = (rs * 16807) % 2147483647) / 2147483647;
+    const gr = g.createLinearGradient(0, 0, 0, hz); (storm ? [[0, '#141b2c'], [0.45, '#33415c'], [0.8, '#62718e'], [1, '#8b93a6']] : [[0, '#2a2350'], [0.45, '#5d4f86'], [0.8, '#b98490'], [1, '#e8ad8a']]).forEach(c => gr.addColorStop(c[0], c[1])); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    const glow = g.createRadialGradient(w * 0.3, hz, 5, w * 0.3, hz, w * (storm ? 0.22 : 0.3)), gc = storm ? '226,170,128' : '255,186,120'; glow.addColorStop(0, `rgba(${gc},${storm ? 0.55 : 0.8})`); glow.addColorStop(1, `rgba(${gc},0)`); g.fillStyle = glow; g.fillRect(0, 0, w, hz);
+    for (let i = 0; i < (storm ? 420 : 150); i++) { const x = r() * w, y = hz * (1 - Math.pow(r(), 1.7) * 0.95), rx = (70 + r() * 260) * u, ry = (3 + r() * 16 * (1 - y / hz) + 2) * u * 1.4, dk = r() < 0.6, c = g.createRadialGradient(0, 0, 0, 0, 0, 1);
+      c.addColorStop(0, storm ? (dk ? 'rgba(18,24,40,.34)' : 'rgba(150,160,186,.2)') : (dk ? 'rgba(60,44,96,.32)' : 'rgba(255,190,150,.26)')); c.addColorStop(1, 'rgba(60,70,95,0)');
+      g.save(); g.translate(x, y); g.scale(rx, ry); g.fillStyle = c; g.beginPath(); g.arc(0, 0, 1, 0, 7); g.fill(); if (x < rx) { g.translate(w / rx, 0); g.beginPath(); g.arc(0, 0, 1, 0, 7); g.fill(); } g.restore(); }
+    const cols = storm ? ['#77839c', '#5d6a84', '#45516a', '#2f394d'] : ['#b68a94', '#8f6f8c', '#685478', '#473d5e'], mist = storm ? '140,150,172' : '222,164,136';
+    for (let L = 0; L < 4; L++) { const base = hz + (-22 + L * 9) * u, amp = (95 - L * 20) * u, ph = [r() * 9, r() * 9, r() * 9], k = [3 + L, 7 + 2 * L, 17 + 3 * L];
+      const yy = x => { const a = x / w * Math.PI * 2; return base - amp * (0.5 + 0.3 * Math.sin(a * k[0] + ph[0]) + 0.14 * Math.sin(a * k[1] + ph[1]) + 0.06 * Math.sin(a * k[2] + ph[2])); };
+      g.fillStyle = cols[L]; g.beginPath(); g.moveTo(0, h); for (let x = 0; x <= w; x += 2) g.lineTo(x, yy(x)); g.lineTo(w, h); g.fill();
+      if (L === 1 || L === 2) for (let i = 0; i < 130; i++) { const x = r() * w; if (Math.sin(x / w * 40 + L) < 0.2) continue; g.fillStyle = r() < 0.15 ? 'rgba(255,120,90,.9)' : 'rgba(255,214,150,.85)'; g.fillRect(x, yy(x) + (6 + r() * 16) * u, 1.5, 1.5); }
+      const m = g.createLinearGradient(0, base - 3, 0, base + 8); m.addColorStop(0, `rgba(${mist},0)`); m.addColorStop(1, `rgba(${mist},.5)`); g.fillStyle = m; g.fillRect(0, base - 3, w, 11); }
+    const hazeC = storm ? '107,124,152' : '211,154,126', lo = g.createLinearGradient(0, hz + 10, 0, h); lo.addColorStop(0, `rgba(${hazeC},.75)`); lo.addColorStop(0.5, `rgba(${hazeC},1)`); g.fillStyle = lo; g.fillRect(0, hz + 10, w, h); });
+  t.wrapT = THREE.ClampToEdgeWrapping; t.anisotropy = 4; return t;
+}
+function duskBuild() {
+  const grp = dusk.grp = new THREE.Group(); W.add(grp);
+  dusk.dome = new THREE.Mesh(new THREE.CylinderGeometry(2100, 2100, 3600, 48, 1, true), new THREE.MeshBasicMaterial({ side: THREE.BackSide, fog: false, depthWrite: false })); dusk.dome.renderOrder = -10; dusk.dome.frustumCulled = false; grp.add(dusk.dome);
+  // street lamps every 42 m, on alternate sides: a pole and an arm, a glowing head, and a warm pool on the road. None in the tunnel.
+  const dm = new THREE.Object3D(), list = []; for (let i = 0; i < N; i += 14) if (!tun[i]) list.push(i);
+  const dark = new THREE.MeshBasicMaterial({ color: 0x14171d }), poles = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.08, 0.13, 7.6, 6), dark, list.length), arms = new THREE.InstancedMesh(new THREE.BoxGeometry(2.7, 0.09, 0.09), dark, list.length);
+  const pg = new THREE.CircleGeometry(1, 20); pg.rotateX(-Math.PI / 2);
+  const poolT = tex(64, 64, (g, w) => { const c = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); c.addColorStop(0, 'rgba(255,255,255,1)'); c.addColorStop(0.35, 'rgba(255,255,255,.5)'); c.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = c; g.fillRect(0, 0, w, w); });
+  const pools = new THREE.InstancedMesh(pg, new THREE.MeshBasicMaterial({ map: poolT, color: 0xffab5e, transparent: true, opacity: 0.3, blending: THREE.AdditiveBlending, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }), list.length);
+  const gp = [], gc = [], gs = [], put = (x, y, z, r, g2, b, sz) => { gp.push(x, y, z); gc.push(r, g2, b); gs.push(sz); };
+  list.forEach((i, n) => { const sd = n % 2 ? 1 : -1, o = Math.min(9.2, WO[i] + 0.45), rx = R[i].x * sd, rz = R[i].z * sd, y0 = P[i].y + BH(i, sd * Math.min(o, WO[i]));
+    dm.rotation.order = 'XYZ'; dm.rotation.set(0, 0, 0); dm.scale.set(1, 1, 1); dm.position.set(P[i].x + rx * o, y0 + 3.8, P[i].z + rz * o); dm.updateMatrix(); poles.setMatrixAt(n, dm.matrix);
+    dm.position.set(P[i].x + rx * (o - 1.3), y0 + 7.5, P[i].z + rz * (o - 1.3)); dm.rotation.y = -Math.atan2(rz, rx); dm.updateMatrix(); arms.setMatrixAt(n, dm.matrix);
+    const bx = P[i].x + rx * (o - 2.6), bz = P[i].z + rz * (o - 2.6), by = y0 + 7.35; dusk.lamps.push({ x: bx, y: by, z: bz });
+    put(bx, by, bz, 1, 0.6, 0.26, 7); put(bx, by, bz, 1, 0.93, 0.78, 1.3);
+    dm.rotation.order = 'YXZ'; dm.rotation.set(-Math.atan(SL[i]), Math.atan2(TAN[i].x, TAN[i].z), 0); dm.position.set(P[i].x + rx * (o - 4.4), P[i].y + BH(i, sd * (o - 4.4)) + 0.14, P[i].z + rz * (o - 4.4)); dm.scale.set(8, 1, 12); dm.updateMatrix(); pools.setMatrixAt(n, dm.matrix); });
+  [poles, arms, pools].forEach(m => { m.frustumCulled = false; grp.add(m); }); pools.renderOrder = 2;
+  // a small red light on top of the barrier every 21 m, both sides: they pick out the shape of the corner ahead
+  for (let i = 3; i < N; i += 7) if (!tun[i]) for (const sd of [-1, 1]) { const o = WO[i], x = P[i].x + R[i].x * sd * o, y = P[i].y + BH(i, sd * o) + 1.2, z = P[i].z + R[i].z * sd * o; put(x, y, z, 1, 0.16, 0.12, 1.5); put(x, y, z, 1, 0.5, 0.4, 0.4); }
+  const gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.Float32BufferAttribute(gp, 3)); gg.setAttribute('color', new THREE.Float32BufferAttribute(gc, 3)); gg.setAttribute('aS', new THREE.Float32BufferAttribute(gs, 1));
+  const glow = new THREE.Points(gg, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uPx: { value: RT_LINES * 0.5 } },
+    vertexShader: 'uniform float uPx; attribute float aS; attribute vec3 color; varying vec3 vC; varying float vF; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * mv; float d = max(0.5, -mv.z), px = aS * uPx * projectionMatrix[1][1] / d; gl_PointSize = max(2.5, px); vC = color; vF = exp(-d * 0.0022) * min(1., px / 2.5 + 0.35); }',
+    fragmentShader: 'varying vec3 vC; varying float vF; void main(){ float r = length(gl_PointCoord - .5) * 2.; float a = pow(max(0., 1. - r), 2.2); gl_FragColor = vec4(vC * a * vF * 1.25, 1.); }' }));
+  glow.frustumCulled = false; glow.renderOrder = 5; grp.add(glow);
+}
+dusk.pl = new THREE.PointLight(0xffb060, 0, 26, 1.6); C.add(dusk.pl);      /* the lamp you are passing lights the car and the helmet. Always in the scene, so no shader is rebuilt when dusk comes on */
+function duskTick() {
+  const L = ENV.lamp;
+  if (dusk.key !== envKey) { dusk.key = envKey;
+    if (L && !dusk.grp) duskBuild();
+    if (dusk.grp) dusk.grp.visible = !!L;
+    if (L) { const k = L.storm ? 'storm' : 'clear'; dusk.dome.material.map = dusk.skies[k] || (dusk.skies[k] = duskSky(L.storm)); dusk.dome.material.needsUpdate = true; }
+    hemiW.intensity = L ? L.hemi : 0.95; hemiW.color.setHex(L ? L.hc : 0xffffff); hemiW.groundColor.setHex(L ? L.hg : 0x556644); sun.intensity = L ? L.sun : 0.5;
+    hemiC.intensity = L ? L.hemiC : 0.9; hemiC.color.setHex(L ? L.hc : 0xffffff); sunC.intensity = L ? L.sunC : 0.55; dusk.pl.intensity = 0; }
+  if (!L) return;
+  W.background.setHex(L.top);      /* above the painted sky */
+  camW.getWorldPosition(_v); dusk.dome.position.set(_v.x, car.yS + 360, _v.z);
+  let b = null, bd = 1e9; for (const l of dusk.lamps) { const d = (l.x - car.x) ** 2 + (l.z - car.z) ** 2; if (d < bd) { bd = d; b = l; } }
+  if (b) { _v.set(b.x, b.y, b.z); carObj.worldToLocal(_v); dusk.pl.position.copy(_v); dusk.pl.intensity = 0.45 * Math.exp(-bd / 500) * (1 - car.tun); }
+}
 const _v = new V3();
 const ns = (t, a, b, c) => Math.sin(t * a) * 0.6 + Math.sin(t * b + 1.3) * 0.3 + Math.sin(t * c + 4.1) * 0.25;
 placeOnTrack(N - 14, 0);
@@ -2319,6 +2380,7 @@ function frame(dtForced) {
   renderer.setClearColor(0x000000, 0);
   if (hand.on && (hand.shed || 0) < 2 && selfie.n++ % (hand.shed ? 6 : 2) === 0) renderSelfie();
   rearG.visible = mode === 'replay' && rcam === 2;      /* from over the helmet you can see the back of the car, which the driver never does */
+  duskTick();
   reflU.uReflOn.value = 0;
   if (rtR && rainU.uRain.value > 0.3) {
     if (!roadMeshes) { roadMeshes = []; W.traverse(o => { if (o.material === mRoad) roadMeshes.push(o); }); }

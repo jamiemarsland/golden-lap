@@ -1531,3 +1531,19 @@ James, with a screenshot of the old trackside replay: "also the watch reply is k
 James: "id like to start a branch experiment to see if we can create another version with tv type graphics". On a branch, `tv-graphics`, the tape look was swapped for a clean picture, a camera above the helmet and a broadcast timing card, then a halo, stronger drops on the lens and tyre spray. He compared it with an F1 game built in Unreal Engine: "i wanted to try and match the quality, which we are miles away from". Then: "i dont like this branch ... lets stcik with what we have live".
 
 Nothing from the branch is in the game. What the comparison showed: the tape look is what makes this game's simple models work; a clean picture only shows how simple they are. Matching that clip would need shadows, reflective materials and a detailed car model brought in from outside.
+
+### Experiment: lamps and a painted sky at dusk (11 Dec, branch `dusk-lights`)
+
+James sent a post of a web car game on a wet night road, built by agents from a reference picture, and asked: "anything of value here". Its look came from night, mist, lamps as the light, and a painted far horizon. After mockups on a clean picture and then under the tape look, he said: "build it on the branch".
+
+On this branch, the two dusk weathers (DUSK and RAINY DUSK) get:
+
+- **A painted sky.** Cloud, four ranges of hills fading into mist, and the lights of a far town, drawn once in code and wrapped round the horizon. Storm blue for RAINY DUSK, purple and orange for DUSK.
+- **Street lamps.** One every 42 m on alternate sides, each a pole, an arm and a glowing head, with a warm pool on the road. None in the tunnel.
+- **Red barrier lights.** A small red light on the barrier every 21 m, both sides, which pick out the corner ahead.
+- **A glint on the car.** The lamp you are passing lights the cockpit and the helmet.
+- **RAINY DUSK is darker and mistier**, so the lamps carry the picture. Its fog is a little heavier (0.0058, was 0.0048).
+
+The other weathers are unchanged, and going back to them restores the normal light. Nothing is built until a dusk weather is first chosen.
+
+Tested in a test browser on autopilot laps in both dusk weathers and switching back to dry, with no errors. Not tested: a phone, the frame rate, the tunnel and city sections, the replay and the finish card. Left out on purpose: the verge grass and the reflective bodywork from the mockup, which cost the most and showed the least under the tape look.
