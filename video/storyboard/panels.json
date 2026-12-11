@@ -310,8 +310,8 @@
   "dec": [
    8
   ],
-  "screen": "The hands explainer (raw/demos-hands.mp4): two hands held up in a webcam frame; 21 dots appear on each, counting up; the two knuckle points light gold and a line joins them; the hands turn like a wheel, the angle readout and the car's wheel turning with them; fists close and the wheel's hub lights red, BRAKING. Then you, in the helmet. TO SHOOT: your real hands on the webcam (shot list C1).",
-  "vo": "Quarter past twelve. So I gambled on a slightly silly idea. What if I just held my hands up, like a wheel? The webcam finds twenty-one points on each hand. Draw a line between your knuckles, and the angle of that line is the steering. Everything in between, at last. Squeeze your fists, and it brakes. If this didn't work, I'd just thrown away hours I didn't have.",
+  "screen": "The hands explainer (raw/demos-hands.mp4): two hands held up in a webcam frame; 21 dots appear on each, counting up; the two knuckle points light gold and a line joins them; the hands turn like a wheel, the angle readout and the car's wheel turning with them; Then you, in the helmet. (The fist brake is held back for the brother panel, where it is his idea.) TO SHOOT: your real hands on the webcam (shot list C1).",
+  "vo": "Quarter past twelve. So I gambled on a slightly silly idea. What if I just held my hands up, like a wheel? The webcam finds twenty-one points on each hand. Draw a line between your knuckles, and the angle of that line is the steering. Everything in between, at last. If this didn't work, I'd just thrown away hours I didn't have.",
   "snd": "Ticking under; engine revving on the grid with the hands.",
   "grade": "mid"
  },
@@ -343,8 +343,8 @@
    8,
    9
   ],
-  "screen": "TO SHOOT: your brother at the laptop, hands up, the car in the wall again and again. If there is no footage, you on camera telling it, cut against the camera view and the car sliding off. His three notes slammed up in red marker: TOO ABRUPT. TOO SENSITIVE. \"CAN I SQUEEZE TO BRAKE?\"",
-  "vo": "Quarter past two. So I got my brother to try it. And it was horrible to watch. Too sensitive. Too abrupt. The car in the wall, again, and again. Clever? Yes. Usable? No. He did have one good idea though. Squeeze your fists to brake, like you would on a real wheel. So we built that, calmed the steering down, and added a Beginner mode where the car sorts out its own speed. Better. But still not something you'd hand to your mum.",
+  "screen": "TO SHOOT: your brother at the webcam, the car in the wall. Then the hands explainer's last beat: fists close and the wheel's hub lights red, BRAKING. Then the start screen's three tiles, BEGINNER, PRO, CHAMPION, lighting in turn (to capture from v101).",
+  "vo": "Quarter past two. So I got my brother to try it. And it was horrible to watch. Too sensitive. Too abrupt. The car in the wall, again, and again. Clever? Yes. Usable? No. He did have one good idea though. Squeeze your fists to brake, like you would on a real wheel. So we built that, calmed the steering down, and made three levels. Beginner: you just steer. Pro: you brake too. Champion: it's all yours. Better. But still not something you'd hand to your mum.",
   "snd": "Engine stuttering and crashing; ticking loud.",
   "grade": "mid"
  },
@@ -390,8 +390,8 @@
   "dec": [
    11
   ],
-  "screen": "TO SHOOT: scan the code, the phone becomes a wheel, the car turns on the projector as the phone tilts (shot list B2, D3). Graphic: an arrow showing which way is down inside the phone, tilting as the phone tilts.",
-  "vo": "Four o'clock. Two hours left. Hands were clever, but hard work for anyone else. So we used the thing everyone already has in their pocket. Scan a code, and your phone becomes the wheel. It always knows which way is down, so tilting it is turning the wheel. Touch the screen to brake. And when the lap's done, tap GO AGAIN from across the room.",
+  "screen": "TO SHOOT: scan the code, the phone becomes a wheel, the car turns on the projector as the phone tilts (shot list B2, D3). Graphic: an arrow showing which way is down inside the phone, tilting as the phone tilts. Then the phone's two halves glowing green (go) and red (brake), and the lamp on the car's wheel turning green with it. TO SHOOT: the game played on a phone alone, held sideways (new shot, D4).",
+  "vo": "Four o'clock. Two hours left. Hands were clever, but hard work for anyone else. So we used the thing everyone already has in their pocket. Scan a code, and your phone becomes the wheel. It always knows which way is down, so tilting it is turning the wheel. In Champion, the right side of the screen is the throttle, and the left is the brake. And if there's no laptop at all? Open it on your phone, turn it sideways, and the whole game is in your hands.",
   "snd": "Ticking stops dead on the first tilt.",
   "mile": "PHONE",
   "grade": "mid"
@@ -484,8 +484,8 @@
    "we dont need to say dusk, just the weather",
    "golden should say sunny"
   ],
-  "screen": "The start screen with its seven-day forecast (stills/start-forecast). Then the finish panel: the forecast on top, today's board underneath (stills/finish-board). The weather grid cycles behind: sunny, rain, fog, clear, rainy dusk.",
-  "vo": "Twenty-five to six. Should the leaderboard start again every day? Now there's today's lap: the same circuit, under a different sky every day, the same sky for everyone in the world. And because the weather comes from the date, the game knows what's coming. So it shows a forecast, like the telly.",
+  "screen": "The start screen: today's weather and the week as a strip. The same corner in sun, rain, fog and golden hour. Then DUSK and RAINY DUSK from v101: the orange sunset, the lamps, the red barrier lights, the lamp glinting on the helmet (to capture from v101).",
+  "vo": "Twenty-five to six. Should the leaderboard start again every day? Now there's today's lap: the same circuit, under a different sky every day, the same sky for everyone in the world. And because the weather comes from the date, the game knows what's coming. So it shows a forecast, like the telly. And some evenings, it's dusk. The street lamps come on, and little red lights mark the barriers.",
   "snd": "Music lifts; engine low.",
   "mile": "DAILY"
  },
@@ -505,8 +505,8 @@
    "on eau rouge the front left tyre kinda looks like its floating in mid air",
    "we cant really read it, so im minded to remove it"
   ],
-  "screen": "The clock red, the last ten minutes ticking. Three last note cards over full-speed footage, each answered: lens smudges in the game; the front tyre pinned to the road at Eau Rouge (before and after); the Spacefast banner going by as a blur, then gone.",
-  "vo": "Ten to six. Ten minutes left. Last notes. The smudges on the lens: put them in the game. At Eau Rouge, the front tyre looks like it's floating: pin it to the road. And the sponsor banner I wanted? Cut it. At two hundred and eighty, nobody can read it.",
+  "screen": "The clock red, the last ten minutes ticking. Four last note cards over full-speed footage, each answered: lens smudges in the game; the START \u00b7 FINISH gantry going overhead; the replay from the driver's seat with its TV graphics; the Spacefast banner going by as a blur, then gone. (Gantry and replay to capture from v101.)",
+  "vo": "Ten to six. Ten minutes left. Last notes. The smudges on the lens: put them in the game. You can't see the finish line from the car: build a gantry over it. The replay looks nothing like the game: film it from the driver's seat. And the sponsor banner I wanted? Cut it. At two hundred and eighty, nobody can read it.",
   "snd": "Engine and music together, the loudest moment, with the ticking on top."
  },
  {

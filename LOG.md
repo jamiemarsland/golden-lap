@@ -1551,3 +1551,17 @@ Tested in a test browser on autopilot laps in both dusk weathers and switching b
 James drove both versions side by side and said: "so could we just use teh new weathers on the live main branch? i quite like them". The branch was merged into main.
 
 - Live: https://golden-lap.space.fast/ (v101).
+
+### The film's script, brought up to v101 (11 Dec)
+James: "where are we at for my youtube video - is it ready for me to voice over". It wasn't: the script was written at v86, on 29 Nov, and the game has had fifteen versions since. Then: "Yes, update it".
+
+- Five panels have new lines (in `video/storyboard/final.py`; storyboard and `panels.json` rebuilt):
+  - **Bare hands (20).** "Squeeze your fists, and it brakes" is gone. Two panels later the fist brake is the brother's idea, so the film was saying it twice.
+  - **My brother (22).** "A Beginner mode" is now the three levels: Beginner, you just steer; Pro, you brake too; Champion, it's all yours.
+  - **The phone (25).** "Touch the screen to brake" was only ever true of the old Pro. Now: in Champion the right side is the throttle and the left is the brake, and with no laptop the whole game plays on the phone alone.
+  - **A different sky (30).** Adds dusk: the lamps come on and red lights mark the barriers.
+  - **Final notes (31).** The floating tyre is swapped for two later notes: the gantry over the finish line, and the replay from the driver's seat.
+- The other 29 panels are unchanged.
+- `video/voiceover-script.md` is now the script to record: 34 numbered panels in six sections, one take each, directions marked, the five changed panels flagged. 1,877 words. It replaces the eleven-scene draft from the first cut.
+- Not done: the animatic is not re-rendered, so `golden-lap-animatic.mp4` still has the old guide voice and old lines on those five panels. New footage is needed from v101 for the levels, the phone alone, dusk, the gantry and the replay. The online storyboard is not republished. Three of the four trailers still end on the old line.
+
