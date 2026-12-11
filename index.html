@@ -2151,7 +2151,7 @@ drawTop(); setInterval(() => { if (mode !== 'run') refreshBoard(); }, 30000);   
 
 // ---------- main loop ----------
 let T = 0, acc = 0, lastNow = performance.now();
-// ---------- dusk: a painted sky, street lamps and red barrier lights ----------
+// ---------- dusk (v101): a painted sky, street lamps and red barrier lights ----------
 // Only in the two dusk weathers. Everything is built the first time one of them is chosen.
 const dusk = { key: null, grp: null, lamps: [], skies: {}, pl: null };
 function duskSky(storm) {      // sky, cloud, four ranges of hills fading into mist, the lights of a far town

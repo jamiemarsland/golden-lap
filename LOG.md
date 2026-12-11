@@ -1532,11 +1532,11 @@ James: "id like to start a branch experiment to see if we can create another ver
 
 Nothing from the branch is in the game. What the comparison showed: the tape look is what makes this game's simple models work; a clean picture only shows how simple they are. Matching that clip would need shadows, reflective materials and a detailed car model brought in from outside.
 
-### Experiment: lamps and a painted sky at dusk (11 Dec, branch `dusk-lights`)
+### Lamps and a painted sky at dusk (11 Dec, v101)
 
 James sent a post of a web car game on a wet night road, built by agents from a reference picture, and asked: "anything of value here". Its look came from night, mist, lamps as the light, and a painted far horizon. After mockups on a clean picture and then under the tape look, he said: "build it on the branch".
 
-On this branch, the two dusk weathers (DUSK and RAINY DUSK) get:
+It was built on a branch (`dusk-lights`) first. The two dusk weathers (DUSK and RAINY DUSK) get:
 
 - **A painted sky.** Cloud, four ranges of hills fading into mist, and the lights of a far town, drawn once in code and wrapped round the horizon. Storm blue for RAINY DUSK, purple and orange for DUSK.
 - **Street lamps.** One every 42 m on alternate sides, each a pole, an arm and a glowing head, with a warm pool on the road. None in the tunnel.
@@ -1547,3 +1547,7 @@ On this branch, the two dusk weathers (DUSK and RAINY DUSK) get:
 The other weathers are unchanged, and going back to them restores the normal light. Nothing is built until a dusk weather is first chosen.
 
 Tested in a test browser on autopilot laps in both dusk weathers and switching back to dry, with no errors. Checked afterwards, in a test browser: the tunnel (no lamps inside, its own lights as before), the city section in both dusk weathers, the phone-sized layout, and the finish panel. The frame rate held at 60 on a laptop, the same as in the dry. Not tested: a real phone, the replay (an autopilot lap has none) and the finish card. Left out on purpose: the verge grass and the reflective bodywork from the mockup, which cost the most and showed the least under the tape look.
+
+James drove both versions side by side and said: "so could we just use teh new weathers on the live main branch? i quite like them". The branch was merged into main.
+
+- Live: https://golden-lap.space.fast/ (v101).
