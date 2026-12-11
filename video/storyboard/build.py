@@ -117,7 +117,7 @@ P = [
   vo='So we tried the thing everyone already has in their pocket. Scan a code, and your phone becomes the steering wheel. Tilt it to steer. Touch the screen to brake. And when the lap is done, tap GO AGAIN from across the room. The hands are still in there, for show-offs like me. But the phone is how everyone else drives it.',
   snd='Ticking stops dead on the first tilt.'),
  dict(t='0', d=26, clock='00:50:00', k='action', beat='And', title='And the last fifty minutes: final notes', im='golden', dec=[12],
-  notes=["those smudges are great, lets add to the game", "on eau rouge the front left tyre kinda looks like its floating in mid air", "we cant really read it, so im minded to remove it"],
+  notes=["those smudges are great, lets add to the game", "we kinda need a finish line - could you mock one up", "the watch reply is kinda crappy ... i want the graphics to be like the game ideally", "we cant really read it, so im minded to remove it"],
   screen='The clock runs on from SUN 07:00, red, the time left ticking under it. Three last note cards over full-speed footage, each answered: lens smudges in the game; the front tyre pinned to the road at Eau Rouge (before and after); the Spacefast banner going by as a blur, then gone.',
   vo='Fifty minutes left, and the notes kept coming. Those smudges on the lens in the trailer? Put them in the game. At Eau Rouge, the front tyre looks like it\'s floating. Pin it to the road. And a sponsor banner, which I cut, because at two hundred and eighty, nobody can read it.',
   snd='Engine and music together, the loudest moment, with the ticking on top.'),

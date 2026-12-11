@@ -5,7 +5,7 @@ shots still to film show a TO SHOOT slate. Run from video/:  python3 build_anima
 import json, os, re, subprocess, html
 ROOT = os.path.dirname(os.path.abspath(__file__)); A = os.path.join(ROOT, 'animatic', 'assets')
 P = json.load(open(os.path.join(ROOT, 'storyboard', 'panels.json')))
-SRC = {'film': 'film/assets/clips', 'tricks': 'raw/tricks', 'camera': 'raw/camera', 'stills': 'film/assets/stills', 'raw': 'raw', 'top': '..', 'papers': 'raw/papers', 'early': 'raw/early'}
+SRC = {'film': 'film/assets/clips', 'tricks': 'raw/tricks', 'camera': 'raw/camera', 'stills': 'film/assets/stills', 'raw': 'raw', 'top': '..', 'papers': 'raw/papers', 'early': 'raw/early', 'v101': 'raw/v101'}
 def asset(where, name):      # hard-link a source file into the project once
     dst = os.path.join(A, name)
     if not os.path.exists(dst): os.link(os.path.join(ROOT, SRC[where], name), dst)
@@ -39,11 +39,11 @@ SHOTS = {
  'Why is it so watchable?': [('raw', 'demos-golden.mp4', 0, 'abs', 25, {'grade': None})],
  'The box of tricks': [('tricks', 'tree-ball.mp4', 0.5, 1), ('tricks', 'forest-grows.mp4', 2, 1), ('tricks', 'car-apart-wire.mp4', 1, 1), ('tricks', 'textures-sheet.png', 0, 0.7)],
  'Online, with a leaderboard': [('film', 'laphud.mp4', 55, 1), ('raw', 'demos-spacefast.mp4', 0, 'abs', 26, {'grade': None})], 'The sound is the speed': [('raw', 'demos-engine.mp4', 0, 'abs', 31, {'grade': None})], 'Rain, by taste': [('film', 'swooprain.mp4', 4, 1), ('tricks', 'puddle-compare.png', 0, 0.8), ('film', 'raintunnel.mp4', 6, 1)],
- 'A different sky every day': [('stills', 'start-forecast.png', 0, 1), ('film', 'weather.mp4', 0.5, 1), ('stills', 'finish-board.png', 0, 1)],
+ 'A different sky every day': [('stills', 'start-forecast.png', 0, 0.6), ('film', 'weather.mp4', 0.5, 1), ('v101', 'dusk.mp4', 0, 1.1), ('v101', 'raindusk.mp4', 0, 0.6)],
  'But nobody can drive it': [('film', 'laphud.mp4', 6, 1)],
  'So I raced with my bare hands': [('raw', 'demos-hands.mp4', 0, 'abs', 28, {'grade': None}), ('stills', 'helmet-live.png', 0, 1)], 'And it drives': [('film', 'lapgolden.mp4', 60, 1)],
- 'But then it breaks': [('film', 'newcorners.mp4', 4, 1)], 'So Claude built a black box': [('stills', 'diagnostics.png', 0, 1)], 'But then my brother tried it': [('stills', 'helmet-live.png', 0, 1)],
- 'So your phone is the wheel': [('stills', 'start.png', 0, 1)], 'And the last hours: final notes': [('top', 'golden-lap-trailer-smudge.mp4', 2, 1), ('raw', 'nose-before.png', 0, 0.7), ('film', 'swoop.mp4', 4.6, 1)],
+ 'But then it breaks': [('film', 'newcorners.mp4', 4, 1)], 'So Claude built a black box': [('stills', 'diagnostics.png', 0, 1)], 'But then my brother tried it': [('stills', 'helmet-live.png', 0, 1), ('v101', 'levels.mp4', 0, 0.9, {'grade': None})],
+ 'So your phone is the wheel': [('stills', 'start.png', 0, 1), ('v101', 'phone.mp4', 0, 1, {'grade': None})], 'And the last hours: final notes': [('top', 'golden-lap-trailer-smudge.mp4', 2, 0.8), ('v101', 'gantry.mp4', 0, 1), ('v101', 'replay.mp4', 0, 1.2), ('film', 'swoop.mp4', 4.6, 0.8)],
  'The clock runs out': [('film', 'lapgolden.mp4', 74, 1)], 'Payoff: back to the tape': [('stills', 'finish-board.png', 0, 0.8), ('top', T, 17.7, 1.2)],
 }
 FIXED = {'Hook: Lights out': 17.7, 'Title card': 6.5}                     # the trailer runs its own length; the title card is short

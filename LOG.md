@@ -1563,5 +1563,15 @@ James: "where are we at for my youtube video - is it ready for me to voice over"
   - **Final notes (31).** The floating tyre is swapped for two later notes: the gantry over the finish line, and the replay from the driver's seat.
 - The other 29 panels are unchanged.
 - `video/voiceover-script.md` is now the script to record: 34 numbered panels in six sections, one take each, directions marked, the five changed panels flagged. 1,877 words. It replaces the eleven-scene draft from the first cut.
-- Not done: the animatic is not re-rendered, so `golden-lap-animatic.mp4` still has the old guide voice and old lines on those five panels. New footage is needed from v101 for the levels, the phone alone, dusk, the gantry and the replay. The online storyboard is not republished. Three of the four trailers still end on the old line.
+- Not done at the time (the animatic and footage were done later the same day, below): the animatic is not re-rendered, so `golden-lap-animatic.mp4` still has the old guide voice and old lines on those five panels. New footage is needed from v101 for the levels, the phone alone, dusk, the gantry and the replay. The online storyboard is not republished. Three of the four trailers still end on the old line.
+
+### Animatic v9: the five rewritten panels, with footage from v101 (11 Dec)
+James: "Yes, re-render".
+
+- **New footage** from the game at v101, filmed by `video/record-v101.mjs` into `video/raw/v101/`: the three level tiles lighting in turn; DUSK (24 s) and RAINY DUSK (16 s) with the lamps and red lights; the gantry from the grid; the game at phone size on a dark ground; the replay from the driver's seat with its TV graphics. These film the whole page, so the tiles and graphics show; they have no sound.
+- The replay clip is a lap driven by the autopilot and sampled the way the game samples a driven lap. Its sector times are stand-ins, and it is labelled YOUR LAP.
+- **Cut in** (`video/build_animatic.py`): the levels in the brother panel, the phone game in the phone panel, dusk and rainy dusk in the sky panel, the gantry and replay in the final notes.
+- **Note cards.** The final-notes panel showed the floating-tyre note while the voice said the new lines. It now shows James's own words for the gantry ("we kinda need a finish line - could you mock one up") and the replay ("the watch reply is kinda crappy ... i want the graphics to be like the game ideally").
+- `golden-lap-animatic.mp4` is replaced: 12:41, the Mac guide voice reading the new lines. Checked by looking at frames from the four changed stretches. Not watched end to end, and the sound was not listened to.
+- Still to do: James's voice and his camera shots (the phone held sideways is a new one), the online storyboard, and three trailers with the old end line.
 
